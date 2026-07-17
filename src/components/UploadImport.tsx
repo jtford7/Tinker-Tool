@@ -1,13 +1,30 @@
 import { useState } from "react";
 import { CLUB_TYPES, type ClubType } from "../types/club";
-import { parseTrackmanPdf, type ParsedTrackmanClub } from "../lib/parsers/trackmanPdf";
+import type { ShotEntry } from "../types/shot";
+import { parseTrackmanPdf } from "../lib/parsers/trackmanPdf";
+import { parseTrackmanTabular } from "../lib/parsers/trackmanTabular";
+import { parseForesightTabular } from "../lib/parsers/foresightTabular";
+
+interface ParsedClub {
+  rawName: string;
+  club: ClubType | null;
+  shots: ShotEntry[];
+}
+
+type Source = "trackman" | "foresight";
+
+const ACCEPTED_EXT: Record<Source, string> = {
+  trackman: ".pdf,.csv,.xlsx",
+  foresight: ".csv,.xlsx",
+};
 
 interface UploadImportProps {
-  onImport: (imports: { club: ClubType; shots: ParsedTrackmanClub["shots"] }[]) => void;
+  onImport: (imports: { club: ClubType; shots: ShotEntry[] }[]) => void;
 }
 
 export function UploadImport({ onImport }: UploadImportProps) {
-  const [parsed, setParsed] = useState<ParsedTrackmanClub[] | null>(null);
+  const [source, setSource] = useState<Source>("trackman");
+  const [parsed, setParsed] = useState<ParsedClub[] | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -18,12 +35,21 @@ export function UploadImport({ onImport }: UploadImportProps) {
     setLoading(true);
     setFileName(file.name);
     try {
-      if (!file.name.toLowerCase().endsWith(".pdf")) {
-        throw new Error(
-          "Only TrackMan Report PDF exports are supported right now — .csv/.xlsx and Foresight parsing need a sample export to build against.",
-        );
+      const ext = file.name.toLowerCase().split(".").pop();
+      let result: { clubs: ParsedClub[]; warnings: string[] };
+
+      if (source === "trackman" && ext === "pdf") {
+        result = await parseTrackmanPdf(file);
+      } else if (source === "trackman" && (ext === "csv" || ext === "xlsx")) {
+        result = await parseTrackmanTabular(file);
+      } else if (source === "foresight" && (ext === "csv" || ext === "xlsx")) {
+        result = await parseForesightTabular(file);
+      } else if (source === "foresight" && ext === "pdf") {
+        throw new Error("Foresight PDF import isn't built yet — no sample export was available to match the layout against. Try a CSV/XLSX export instead.");
+      } else {
+        throw new Error(`Unsupported file type "${ext}" for ${source === "trackman" ? "TrackMan" : "Foresight"}.`);
       }
-      const result = await parseTrackmanPdf(file);
+
       setParsed(result.clubs);
       setWarnings(result.warnings);
     } catch (e) {
@@ -53,27 +79,46 @@ export function UploadImport({ onImport }: UploadImportProps) {
 
   return (
     <div className="mb-4 rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-zinc-100">Import from file</h3>
-        <label className="cursor-pointer rounded bg-purple-600/80 px-2 py-1 text-xs text-white hover:bg-purple-600">
-          {loading ? "Parsing…" : "Choose PDF…"}
-          <input
-            type="file"
-            accept=".pdf"
-            className="hidden"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) handleFile(file);
-              e.target.value = "";
-            }}
-          />
-        </label>
+        <div className="flex items-center gap-2">
+          <select
+            value={source}
+            onChange={(e) => setSource(e.target.value as Source)}
+            className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs text-zinc-200"
+          >
+            <option value="trackman">TrackMan</option>
+            <option value="foresight">Foresight</option>
+          </select>
+          <label className="cursor-pointer rounded bg-purple-600/80 px-2 py-1 text-xs text-white hover:bg-purple-600">
+            {loading ? "Parsing…" : "Choose file…"}
+            <input
+              type="file"
+              accept={ACCEPTED_EXT[source]}
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) handleFile(file);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        </div>
       </div>
-      <p className="text-xs text-zinc-500">
-        Supports TrackMan Report PDF exports. CSV/XLSX and Foresight support are on the roadmap —
-        we need a sample export of each to match the real column layout before building those
-        parsers.
-      </p>
+
+      {source === "trackman" ? (
+        <p className="text-xs text-zinc-500">
+          TrackMan Report PDF and full-session CSV/XLSX are supported, verified against real
+          sample exports. Iron/wedge club-name spelling in the CSV/XLSX path is inferred from the
+          PDF report's naming convention (not confirmed against a real multi-club file).
+        </p>
+      ) : (
+        <p className="text-xs text-amber-400">
+          ⚠️ Foresight CSV/XLSX support is best-effort and unverified — no real Foresight export
+          was available to build against, so the column layout is reconstructed from secondhand
+          descriptions. Double-check results carefully, and send a real export to fix this.
+        </p>
+      )}
 
       {error && (
         <p className="mt-2 rounded border border-red-800 bg-red-950/30 px-2 py-1.5 text-xs text-red-300">

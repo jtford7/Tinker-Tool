@@ -19,13 +19,25 @@ Built per the project spec's stated build order:
 2. ✅ Manual entry UI + fitting analysis engine (driver, irons, wedges, ball-fit, bag-level gapping)
 3. ✅ Equipment dropdown selectors (current vs. candidate bag) with seeded JSON database
 4. ✅ Report/output view with color-coded flags, verdicts, and recommendation plan
-5. 🟡 File upload + parser — **TrackMan Report PDF is built**, matched against a real sample
-   export (per-club tables: Club/Ball Speed, Smash Factor, Attack/Launch Angle, Spin Rate, Height,
-   Landing Angle, Carry, Total). That report format doesn't carry spin axis, club path, face angle,
-   dynamic loft, spin loft, or curve/side, so those fields import as "not available" and the
-   analysis engine skips the checks that depend on them rather than fabricating flags off zeroed
-   data — see "Data Coverage" notes in the report. CSV/XLSX (TrackMan or Foresight) and Foresight
-   PDF are still unbuilt; send a sample of each to unblock.
+5. 🟡 File upload + parser:
+   - **TrackMan Report PDF** — built and verified against a real sample export (per-club tables:
+     Club/Ball Speed, Smash Factor, Attack/Launch Angle, Spin Rate, Height, Landing Angle, Carry,
+     Total). That report format doesn't carry spin axis, club path, face angle, dynamic loft, spin
+     loft, or curve/side, so those fields import as "not available" and the analysis engine skips
+     the checks that depend on them rather than fabricating flags off zeroed data — see "Data
+     Coverage" notes in the report.
+   - **TrackMan CSV/XLSX** — built and verified against a real full-session TrackMan Performance
+     Studio CSV export (found publicly on GitHub — [tim-blackmore/launch-monitor-regression](https://github.com/tim-blackmore/launch-monitor-regression)),
+     which carries the fuller column set (face angle, club path, dynamic loft, spin axis, curve,
+     etc.) the PDF report lacks. That sample only contained Driver shots, so iron/wedge club-name
+     spelling in this format is *inferred* from the PDF's naming convention, not confirmed — flagged
+     as such in the UI.
+   - **Foresight CSV/XLSX** — best-effort and explicitly unverified. No real Foresight GCQuad/GC3
+     export could be found (forums/blogs describing the column layout all blocked automated
+     fetching, and no downloadable sample turned up), so this parser is reconstructed from
+     secondhand column-name summaries only. It's wired up and won't crash, but treat its output with
+     real skepticism until corrected against a real export — the UI shows a persistent warning.
+   - **Foresight PDF** — not built; no sample or even a secondhand format description available.
 
 ## Development
 
@@ -43,7 +55,8 @@ src/
   types/        Core schema: shots, clubs, equipment, analysis results
   lib/           Stats/aggregation, derived-field calc, fitting analysis engine
     analysis/    Per-category heuristics: driver, irons/wedges, gapping, ball-fit, impact
-    parsers/     File import parsers (TrackMan Report PDF) + club-name normalization
+    parsers/     File import parsers (TrackMan PDF/CSV/XLSX, best-effort Foresight CSV/XLSX)
+                 + shared tabular-grid engine + club-name normalization
   data/          Seeded equipment JSON (heads, shafts, balls) + lookup helpers
   hooks/         Session and equipment-set state
   components/    Reusable UI pieces (entry table cells, equipment selects, flag badges, upload/preview)
