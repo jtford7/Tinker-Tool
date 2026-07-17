@@ -1,0 +1,15 @@
+[
+  { "id": "titleist-provx", "brand": "Titleist", "model": "Pro V1x", "compression": 100, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "titleist-prov1", "brand": "Titleist", "model": "Pro V1", "compression": 87, "driverSpinTendency": "low", "shortGameSpinTendency": "high" },
+  { "id": "titleist-avx", "brand": "Titleist", "model": "AVX", "compression": 80, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "tm-tp5x", "brand": "TaylorMade", "model": "TP5x", "compression": 97, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "tm-tp5", "brand": "TaylorMade", "model": "TP5", "compression": 85, "driverSpinTendency": "low", "shortGameSpinTendency": "high" },
+  { "id": "callaway-chrome-tour-x", "brand": "Callaway", "model": "Chrome Tour X", "compression": 100, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "callaway-chrome-soft", "brand": "Callaway", "model": "Chrome Soft", "compression": 75, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "bridgestone-tour-bx", "brand": "Bridgestone", "model": "Tour B X", "compression": 96, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "bridgestone-tour-brx", "brand": "Bridgestone", "model": "Tour B RX", "compression": 60, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "srixon-zstar", "brand": "Srixon", "model": "Z-Star", "compression": 95, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "srixon-zstar-xv", "brand": "Srixon", "model": "Z-Star XV", "compression": 102, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "vice-pro-plus", "brand": "Vice", "model": "Pro Plus", "compression": 90, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "vice-pro-soft", "brand": "Vice", "model": "Pro Soft", "compression": 60, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" }
+]

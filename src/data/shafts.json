@@ -1,0 +1,23 @@
+[
+  { "id": "fuji-ventus-black", "brand": "Fujikura", "model": "Ventus Black", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 76], "torqueRangeDeg": [2.9, 4.0], "launchProfile": "low", "spinProfile": "low" },
+  { "id": "fuji-ventus-blue", "brand": "Fujikura", "model": "Ventus Blue", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 75], "torqueRangeDeg": [3.2, 4.3], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "fuji-ventus-red", "brand": "Fujikura", "model": "Ventus Red", "category": "wood", "flexOptions": ["A", "R", "S", "X"], "weightRangeGrams": [50, 68], "torqueRangeDeg": [3.6, 4.8], "launchProfile": "high", "spinProfile": "mid" },
+
+  { "id": "mit-diamana-dplus", "brand": "Mitsubishi", "model": "Diamana D+ Limited", "category": "wood", "flexOptions": ["S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [3.0, 3.9], "launchProfile": "low", "spinProfile": "low" },
+  { "id": "mit-tensei-av-blue", "brand": "Mitsubishi", "model": "Tensei AV Blue", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 75], "torqueRangeDeg": [3.3, 4.5], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "mit-tensei-av-white", "brand": "Mitsubishi", "model": "Tensei AV White", "category": "wood", "flexOptions": ["A", "R", "S"], "weightRangeGrams": [45, 65], "torqueRangeDeg": [4.0, 5.2], "launchProfile": "high", "spinProfile": "mid" },
+
+  { "id": "projectx-hzrdus-black", "brand": "Project X", "model": "HZRDUS Black", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [3.0, 4.0], "launchProfile": "low", "spinProfile": "low" },
+  { "id": "projectx-evenflow-riptide", "brand": "Project X", "model": "Even Flow Riptide", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [50, 70], "torqueRangeDeg": [3.5, 4.6], "launchProfile": "mid", "spinProfile": "mid" },
+
+  { "id": "aldila-rogue-white", "brand": "Aldila", "model": "Rogue White", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [3.2, 4.2], "launchProfile": "mid", "spinProfile": "low" },
+  { "id": "gd-tour-ad-di", "brand": "Graphite Design", "model": "Tour AD DI", "category": "wood", "flexOptions": ["S", "X"], "weightRangeGrams": [55, 68], "torqueRangeDeg": [3.4, 4.3], "launchProfile": "mid", "spinProfile": "mid" },
+
+  { "id": "kbs-tour", "brand": "KBS", "model": "Tour", "category": "iron", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [115, 130], "torqueRangeDeg": [2.0, 2.6], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "kbs-tour-105", "brand": "KBS", "model": "Tour 105", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [100, 110], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "tt-dg-tour-issue", "brand": "True Temper", "model": "Dynamic Gold Tour Issue", "category": "iron", "flexOptions": ["S", "X"], "weightRangeGrams": [120, 132], "torqueRangeDeg": [1.8, 2.2], "launchProfile": "low", "spinProfile": "mid" },
+  { "id": "tt-dg-105", "brand": "True Temper", "model": "Dynamic Gold 105", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [100, 110], "torqueRangeDeg": [2.2, 2.6], "launchProfile": "low", "spinProfile": "mid" },
+  { "id": "projectx-lz", "brand": "Project X", "model": "LZ", "category": "iron", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [105, 125], "torqueRangeDeg": [2.1, 2.7], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "mit-mmt-105", "brand": "Mitsubishi", "model": "MMT 105", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [95, 110], "torqueRangeDeg": [2.4, 3.0], "launchProfile": "high", "spinProfile": "mid" },
+  { "id": "nspro-modus3-tour105", "brand": "NS Pro", "model": "Modus3 Tour 105", "category": "iron", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [100, 112], "torqueRangeDeg": [2.2, 2.7], "launchProfile": "mid", "spinProfile": "mid" }
+]

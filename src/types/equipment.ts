@@ -1,0 +1,56 @@
+import type { ClubType } from "./club";
+
+export type ShaftFlex = "L" | "A" | "R" | "S" | "X";
+
+export type LaunchSpinProfile = "low" | "mid" | "high";
+
+export interface HeadSpec {
+  id: string;
+  brand: string;
+  model: string;
+  category: "driver" | "wood" | "hybrid" | "iron" | "wedge";
+  year?: number;
+  loftOptions?: number[]; // available lofts, deg
+  image?: string; // path under /equipment-images/, falls back to category silhouette
+}
+
+export interface ShaftSpec {
+  id: string;
+  brand: string;
+  model: string;
+  category: "wood" | "iron"; // driver/wood shafts vs iron shafts (weight/torque ranges differ)
+  flexOptions: ShaftFlex[];
+  weightRangeGrams: [number, number];
+  torqueRangeDeg: [number, number];
+  launchProfile: LaunchSpinProfile;
+  spinProfile: LaunchSpinProfile;
+  image?: string;
+}
+
+export interface BallSpec {
+  id: string;
+  brand: string;
+  model: string;
+  compression?: number;
+  driverSpinTendency: LaunchSpinProfile; // relative to field
+  shortGameSpinTendency: LaunchSpinProfile;
+  image?: string;
+}
+
+export interface ClubBuild {
+  headId?: string;
+  shaftId?: string;
+  shaftFlex?: ShaftFlex;
+  shaftWeightGrams?: number;
+  gripModel?: string;
+}
+
+export interface BagEquipment {
+  builds: Partial<Record<ClubType, ClubBuild>>;
+  ballId?: string;
+}
+
+export interface EquipmentSet {
+  current: BagEquipment;
+  candidate: BagEquipment;
+}

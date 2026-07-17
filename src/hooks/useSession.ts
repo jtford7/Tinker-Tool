@@ -1,0 +1,165 @@
+import { useCallback, useState } from "react";
+import type { ClubType } from "../types/club";
+import type { Session, ShotEntry, ShotMetrics } from "../types/shot";
+import { newShot } from "../lib/newShot";
+import { calcSmashFactor, calcSpinLoft } from "../lib/derive";
+
+function blankSession(): Session {
+  return {
+    id: crypto.randomUUID(),
+    name: "New Session",
+    date: new Date().toISOString().slice(0, 10),
+    clubs: [],
+  };
+}
+
+export function useSession() {
+  const [session, setSession] = useState<Session>(blankSession);
+
+  const addClub = useCallback((club: ClubType) => {
+    setSession((s) => {
+      if (s.clubs.some((c) => c.club === club)) return s;
+      return {
+        ...s,
+        clubs: [...s.clubs, { id: crypto.randomUUID(), club, shots: [newShot(club)] }],
+      };
+    });
+  }, []);
+
+  const removeClub = useCallback((clubEntryId: string) => {
+    setSession((s) => ({ ...s, clubs: s.clubs.filter((c) => c.id !== clubEntryId) }));
+  }, []);
+
+  const addShot = useCallback((clubEntryId: string) => {
+    setSession((s) => ({
+      ...s,
+      clubs: s.clubs.map((c) =>
+        c.id === clubEntryId ? { ...c, shots: [...c.shots, newShot(c.club)] } : c,
+      ),
+    }));
+  }, []);
+
+  const removeShot = useCallback((clubEntryId: string, shotId: string) => {
+    setSession((s) => ({
+      ...s,
+      clubs: s.clubs.map((c) =>
+        c.id === clubEntryId ? { ...c, shots: c.shots.filter((sh) => sh.id !== shotId) } : c,
+      ),
+    }));
+  }, []);
+
+  /** Updates a single metric field. Ball/club speed cascade into smash factor (unless overridden);
+   *  dynamic loft/attack angle cascade into spin loft (unless overridden); editing smash factor or
+   *  spin loft directly marks that field overridden so the auto-calc stops clobbering it. */
+  const updateShot = useCallback(
+    (clubEntryId: string, shotId: string, field: keyof ShotMetrics, value: number) => {
+      setSession((s) => ({
+        ...s,
+        clubs: s.clubs.map((c) =>
+          c.id === clubEntryId
+            ? {
+                ...c,
+                shots: c.shots.map((sh) => {
+                  if (sh.id !== shotId) return sh;
+                  const metrics = { ...sh.metrics, [field]: value };
+                  let smashFactorOverridden = sh.smashFactorOverridden;
+                  let spinLoftOverridden = sh.spinLoftOverridden;
+
+                  if (field === "smashFactor") smashFactorOverridden = true;
+                  if (field === "spinLoft") spinLoftOverridden = true;
+                  if (
+                    (field === "ballSpeed" || field === "clubSpeed") &&
+                    !smashFactorOverridden
+                  ) {
+                    metrics.smashFactor = calcSmashFactor(metrics.ballSpeed, metrics.clubSpeed);
+                  }
+                  if (
+                    (field === "dynamicLoft" || field === "attackAngle") &&
+                    !spinLoftOverridden
+                  ) {
+                    metrics.spinLoft = calcSpinLoft(metrics.dynamicLoft, metrics.attackAngle);
+                  }
+
+                  return { ...sh, metrics, smashFactorOverridden, spinLoftOverridden };
+                }),
+              }
+            : c,
+        ),
+      }));
+    },
+    [],
+  );
+
+  const resetOverride = useCallback(
+    (clubEntryId: string, shotId: string, field: "smashFactor" | "spinLoft") => {
+      setSession((s) => ({
+        ...s,
+        clubs: s.clubs.map((c) =>
+          c.id === clubEntryId
+            ? {
+                ...c,
+                shots: c.shots.map((sh) => {
+                  if (sh.id !== shotId) return sh;
+                  if (field === "smashFactor") {
+                    return {
+                      ...sh,
+                      smashFactorOverridden: false,
+                      metrics: {
+                        ...sh.metrics,
+                        smashFactor: calcSmashFactor(sh.metrics.ballSpeed, sh.metrics.clubSpeed),
+                      },
+                    };
+                  }
+                  return {
+                    ...sh,
+                    spinLoftOverridden: false,
+                    metrics: {
+                      ...sh.metrics,
+                      spinLoft: calcSpinLoft(sh.metrics.dynamicLoft, sh.metrics.attackAngle),
+                    },
+                  };
+                }),
+              }
+            : c,
+        ),
+      }));
+    },
+    [],
+  );
+
+  const toggleExcludeShot = useCallback((clubEntryId: string, shotId: string) => {
+    setSession((s) => ({
+      ...s,
+      clubs: s.clubs.map((c) =>
+        c.id === clubEntryId
+          ? {
+              ...c,
+              shots: c.shots.map((sh) =>
+                sh.id === shotId ? { ...sh, excluded: !sh.excluded } : sh,
+              ),
+            }
+          : c,
+      ),
+    }));
+  }, []);
+
+  const replaceClubShots = useCallback((clubEntryId: string, shots: ShotEntry[]) => {
+    setSession((s) => ({
+      ...s,
+      clubs: s.clubs.map((c) => (c.id === clubEntryId ? { ...c, shots } : c)),
+    }));
+  }, []);
+
+  return {
+    session,
+    setSession,
+    addClub,
+    removeClub,
+    addShot,
+    removeShot,
+    updateShot,
+    resetOverride,
+    toggleExcludeShot,
+    replaceClubShots,
+  };
+}

@@ -1,0 +1,168 @@
+import type { ClubEntry, ShotMetrics } from "../types/shot";
+import { METRIC_LABELS, METRIC_UNITS } from "../types/shot";
+import { NumberCell } from "./NumberCell";
+import { computeClubStats } from "../lib/aggregate";
+import { round } from "../lib/stats";
+
+const COLUMNS: (keyof ShotMetrics)[] = [
+  "ballSpeed",
+  "clubSpeed",
+  "smashFactor",
+  "launchAngle",
+  "spinRate",
+  "spinAxis",
+  "attackAngle",
+  "clubPath",
+  "faceAngle",
+  "dynamicLoft",
+  "spinLoft",
+  "carryDistance",
+  "totalDistance",
+  "peakHeight",
+  "descentAngle",
+  "curveDistance",
+];
+
+interface ClubEntryPanelProps {
+  entry: ClubEntry;
+  onAddShot: () => void;
+  onRemoveShot: (shotId: string) => void;
+  onRemoveClub: () => void;
+  onUpdateShot: (shotId: string, field: keyof ShotMetrics, value: number) => void;
+  onResetOverride: (shotId: string, field: "smashFactor" | "spinLoft") => void;
+  onToggleExclude: (shotId: string) => void;
+}
+
+export function ClubEntryPanel({
+  entry,
+  onAddShot,
+  onRemoveShot,
+  onRemoveClub,
+  onUpdateShot,
+  onResetOverride,
+  onToggleExclude,
+}: ClubEntryPanelProps) {
+  const stats = computeClubStats(entry);
+
+  return (
+    <div className="mb-6 rounded-lg border border-zinc-800 bg-zinc-900/40">
+      <div className="flex items-center justify-between border-b border-zinc-800 px-3 py-2">
+        <h3 className="font-numeric text-sm font-semibold text-zinc-100">{entry.club}</h3>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={onAddShot}
+            className="rounded bg-purple-600/80 px-2 py-1 text-xs text-white hover:bg-purple-600"
+          >
+            + Shot
+          </button>
+          <button
+            type="button"
+            onClick={onRemoveClub}
+            className="rounded border border-red-800 px-2 py-1 text-xs text-red-400 hover:bg-red-950"
+          >
+            Remove club
+          </button>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-xs">
+          <thead>
+            <tr className="border-b border-zinc-800 text-zinc-500">
+              <th className="px-2 py-1 text-left font-normal">#</th>
+              {COLUMNS.map((key) => (
+                <th key={key} className="whitespace-nowrap px-1.5 py-1 text-right font-normal">
+                  {METRIC_LABELS[key]}
+                  <span className="ml-0.5 text-zinc-600">{METRIC_UNITS[key]}</span>
+                </th>
+              ))}
+              <th className="px-2 py-1"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {entry.shots.map((shot, i) => (
+              <tr
+                key={shot.id}
+                className={`border-b border-zinc-900 ${shot.excluded ? "opacity-40" : ""}`}
+              >
+                <td className="px-2 py-1 text-zinc-500">{i + 1}</td>
+                {COLUMNS.map((key) => {
+                  const isOutlier = shot.outlierFlags?.includes(key);
+                  return (
+                    <td
+                      key={key}
+                      className={`px-1 py-1 ${isOutlier ? "bg-yellow-950/40" : ""}`}
+                    >
+                      <NumberCell
+                        value={shot.metrics[key]}
+                        onChange={(v) => onUpdateShot(shot.id, key, v)}
+                        overridden={
+                          (key === "smashFactor" && shot.smashFactorOverridden) ||
+                          (key === "spinLoft" && shot.spinLoftOverridden) ||
+                          false
+                        }
+                        onResetOverride={
+                          key === "smashFactor" || key === "spinLoft"
+                            ? () => onResetOverride(shot.id, key)
+                            : undefined
+                        }
+                        step={
+                          key === "smashFactor"
+                            ? 0.001
+                            : key === "spinRate"
+                              ? 10
+                              : 0.1
+                        }
+                        width={key === "smashFactor" ? "w-14" : "w-16"}
+                      />
+                    </td>
+                  );
+                })}
+                <td className="whitespace-nowrap px-2 py-1">
+                  <button
+                    type="button"
+                    title="Include/exclude from median calc"
+                    onClick={() => onToggleExclude(shot.id)}
+                    className="mr-2 text-[10px] text-zinc-500 hover:text-zinc-300"
+                  >
+                    {shot.excluded ? "excluded" : "include"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveShot(shot.id)}
+                    className="text-[10px] text-red-500 hover:text-red-400"
+                  >
+                    ✕
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          {stats && (
+            <tfoot>
+              <tr className="border-t border-zinc-700 font-numeric text-zinc-300">
+                <td className="px-2 py-1.5 text-[10px] uppercase text-zinc-500">Median</td>
+                {COLUMNS.map((key) => (
+                  <td key={key} className="px-1.5 py-1.5 text-right">
+                    {round(stats[key].median, key === "spinRate" ? 0 : 2)}
+                  </td>
+                ))}
+                <td />
+              </tr>
+              <tr className="text-zinc-600">
+                <td className="px-2 py-1 text-[10px] uppercase">Std Dev</td>
+                {COLUMNS.map((key) => (
+                  <td key={key} className="px-1.5 py-1 text-right font-numeric text-[10px]">
+                    ±{round(stats[key].stdDev, key === "spinRate" ? 0 : 2)}
+                  </td>
+                ))}
+                <td />
+              </tr>
+            </tfoot>
+          )}
+        </table>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,88 @@
+import type { useEquipmentSet } from "../hooks/useEquipmentSet";
+import type { EquipmentSet } from "../types/equipment";
+import type { Session } from "../types/shot";
+import { BuildRow } from "../components/BuildRow";
+import { EquipmentSelect } from "../components/EquipmentSelect";
+import { BALLS } from "../data/equipment";
+
+interface EquipmentPageProps {
+  equipment: EquipmentSet;
+  equipmentApi: ReturnType<typeof useEquipmentSet>;
+  session: Session;
+}
+
+function BagColumn({
+  title,
+  bag,
+  clubs,
+  equipmentApi,
+  bagKey,
+}: {
+  title: string;
+  bag: EquipmentSet["current"];
+  clubs: Session["clubs"];
+  equipmentApi: ReturnType<typeof useEquipmentSet>;
+  bagKey: "current" | "candidate";
+}) {
+  const ballOptions = BALLS.map((b) => ({ id: b.id, label: `${b.brand} ${b.model}` }));
+
+  return (
+    <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+      <h3 className="mb-2 text-sm font-semibold text-zinc-100">{title}</h3>
+      <div className="mb-3">
+        <label className="mb-1 block text-[10px] uppercase text-zinc-500">Ball</label>
+        <EquipmentSelect
+          options={ballOptions}
+          value={bag.ballId}
+          onChange={(id) => equipmentApi.setBall(bagKey, id ?? "")}
+          placeholder="Select ball…"
+        />
+      </div>
+
+      {clubs.length === 0 ? (
+        <p className="text-xs text-zinc-500">
+          Add clubs on the Data Entry tab to build out this bag.
+        </p>
+      ) : (
+        <div>
+          <div className="grid grid-cols-[3rem_1fr_1fr_4rem_5rem] gap-2 border-b border-zinc-700 pb-1 text-[10px] uppercase text-zinc-500">
+            <span>Club</span>
+            <span>Head</span>
+            <span>Shaft</span>
+            <span>Flex</span>
+            <span>Weight</span>
+          </div>
+          {clubs.map((c) => (
+            <BuildRow
+              key={c.club}
+              club={c.club}
+              build={bag.builds[c.club]}
+              onChange={(build) => equipmentApi.updateBuild(bagKey, c.club, build)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function EquipmentPage({ equipment, equipmentApi, session }: EquipmentPageProps) {
+  return (
+    <div className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-2">
+      <BagColumn
+        title="Current Bag"
+        bag={equipment.current}
+        clubs={session.clubs}
+        equipmentApi={equipmentApi}
+        bagKey="current"
+      />
+      <BagColumn
+        title="Candidate Bag"
+        bag={equipment.candidate}
+        clubs={session.clubs}
+        equipmentApi={equipmentApi}
+        bagKey="candidate"
+      />
+    </div>
+  );
+}
