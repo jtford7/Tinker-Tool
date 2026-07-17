@@ -1,6 +1,13 @@
+/** Filters out NaN — some import sources (e.g. a TrackMan combine report) don't carry every
+ *  metric, so a shot's missing fields are stored as NaN rather than a misleading 0. */
+function finite(values: number[]): number[] {
+  return values.filter((v) => Number.isFinite(v));
+}
+
 export function median(values: number[]): number {
-  if (values.length === 0) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
+  const clean = finite(values);
+  if (clean.length === 0) return NaN;
+  const sorted = [...clean].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 === 0
     ? (sorted[mid - 1] + sorted[mid]) / 2
@@ -8,10 +15,11 @@ export function median(values: number[]): number {
 }
 
 export function stdDev(values: number[]): number {
-  if (values.length < 2) return 0;
-  const m = values.reduce((a, b) => a + b, 0) / values.length;
+  const clean = finite(values);
+  if (clean.length < 2) return NaN;
+  const m = clean.reduce((a, b) => a + b, 0) / clean.length;
   const variance =
-    values.reduce((a, b) => a + (b - m) ** 2, 0) / (values.length - 1);
+    clean.reduce((a, b) => a + (b - m) ** 2, 0) / (clean.length - 1);
   return Math.sqrt(variance);
 }
 
@@ -31,8 +39,10 @@ export function quartiles(values: number[]): { q1: number; q3: number } {
 
 /** Returns true if value falls outside 1.5x IQR from the quartiles (Tukey's fence). */
 export function isOutlier(value: number, values: number[]): boolean {
-  if (values.length < 4) return false;
-  const { q1, q3 } = quartiles(values);
+  if (!Number.isFinite(value)) return false;
+  const clean = finite(values);
+  if (clean.length < 4) return false;
+  const { q1, q3 } = quartiles(clean);
   const iqr = q3 - q1;
   if (iqr === 0) return false;
   return value < q1 - 1.5 * iqr || value > q3 + 1.5 * iqr;

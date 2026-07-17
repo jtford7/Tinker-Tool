@@ -20,7 +20,8 @@ export function NumberCell({
       <input
         type="number"
         step={step}
-        value={Number.isFinite(value) ? value : 0}
+        value={Number.isFinite(value) ? value : ""}
+        placeholder={Number.isFinite(value) ? undefined : "—"}
         onChange={(e) => onChange(e.target.valueAsNumber || 0)}
         className={`${width} rounded border bg-zinc-900 px-1.5 py-1 text-right font-numeric text-xs
           ${overridden ? "border-amber-500/60 text-amber-300" : "border-zinc-700 text-zinc-100"}

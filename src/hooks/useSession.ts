@@ -150,6 +150,25 @@ export function useSession() {
     }));
   }, []);
 
+  /** Merges imported shots (from a file parser) into the session — appends to an existing club
+   *  entry with the same club, or creates a new one. */
+  const importShots = useCallback((imports: { club: ClubType; shots: ShotEntry[] }[]) => {
+    setSession((s) => {
+      let clubs = s.clubs;
+      for (const { club, shots } of imports) {
+        const existing = clubs.find((c) => c.club === club);
+        if (existing) {
+          clubs = clubs.map((c) =>
+            c.id === existing.id ? { ...c, shots: [...c.shots, ...shots] } : c,
+          );
+        } else {
+          clubs = [...clubs, { id: crypto.randomUUID(), club, shots }];
+        }
+      }
+      return { ...s, clubs };
+    });
+  }, []);
+
   return {
     session,
     setSession,
@@ -161,5 +180,6 @@ export function useSession() {
     resetOverride,
     toggleExcludeShot,
     replaceClubShots,
+    importShots,
   };
 }

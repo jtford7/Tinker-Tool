@@ -1,6 +1,7 @@
 import { useSession } from "../hooks/useSession";
 import { ClubPicker } from "../components/ClubPicker";
 import { ClubEntryPanel } from "../components/ClubEntryPanel";
+import { UploadImport } from "../components/UploadImport";
 import { flagOutliers } from "../lib/aggregate";
 import type { Session } from "../types/shot";
 
@@ -18,6 +19,7 @@ export function DataEntryPage({ session, sessionApi }: DataEntryPageProps) {
     updateShot,
     resetOverride,
     toggleExcludeShot,
+    importShots,
   } = sessionApi;
 
   return (
@@ -39,6 +41,8 @@ export function DataEntryPage({ session, sessionApi }: DataEntryPageProps) {
           className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 font-numeric text-sm text-zinc-100"
         />
       </div>
+
+      <UploadImport onImport={importShots} />
 
       <ClubPicker existing={session.clubs.map((c) => c.club)} onAdd={addClub} />
 

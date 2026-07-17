@@ -39,7 +39,8 @@ export function computeClubStats(club: ClubEntry): ClubStats | null {
   const stats = {} as ClubStats;
   for (const key of METRIC_KEYS) {
     const values = included.map((s) => s.metrics[key]);
-    stats[key] = { median: median(values), stdDev: stdDev(values), n: values.length };
+    const n = values.filter((v) => Number.isFinite(v)).length;
+    stats[key] = { median: median(values), stdDev: stdDev(values), n };
   }
   return stats;
 }

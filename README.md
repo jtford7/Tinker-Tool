@@ -19,9 +19,13 @@ Built per the project spec's stated build order:
 2. ✅ Manual entry UI + fitting analysis engine (driver, irons, wedges, ball-fit, bag-level gapping)
 3. ✅ Equipment dropdown selectors (current vs. candidate bag) with seeded JSON database
 4. ✅ Report/output view with color-coded flags, verdicts, and recommendation plan
-5. ⏳ File upload + parser for TrackMan/Foresight exports — **not yet built**. Column layouts vary
-   by export template and firmware version, so this needs a real sample `.csv`/`.xlsx`/PDF export
-   to build the parser against rather than guessing. Send a sample file to unblock this step.
+5. 🟡 File upload + parser — **TrackMan Report PDF is built**, matched against a real sample
+   export (per-club tables: Club/Ball Speed, Smash Factor, Attack/Launch Angle, Spin Rate, Height,
+   Landing Angle, Carry, Total). That report format doesn't carry spin axis, club path, face angle,
+   dynamic loft, spin loft, or curve/side, so those fields import as "not available" and the
+   analysis engine skips the checks that depend on them rather than fabricating flags off zeroed
+   data — see "Data Coverage" notes in the report. CSV/XLSX (TrackMan or Foresight) and Foresight
+   PDF are still unbuilt; send a sample of each to unblock.
 
 ## Development
 
@@ -39,9 +43,10 @@ src/
   types/        Core schema: shots, clubs, equipment, analysis results
   lib/           Stats/aggregation, derived-field calc, fitting analysis engine
     analysis/    Per-category heuristics: driver, irons/wedges, gapping, ball-fit, impact
+    parsers/     File import parsers (TrackMan Report PDF) + club-name normalization
   data/          Seeded equipment JSON (heads, shafts, balls) + lookup helpers
   hooks/         Session and equipment-set state
-  components/    Reusable UI pieces (entry table cells, equipment selects, flag badges)
+  components/    Reusable UI pieces (entry table cells, equipment selects, flag badges, upload/preview)
   pages/         Data Entry / Equipment / Report tabs
 ```
 

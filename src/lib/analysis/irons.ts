@@ -11,7 +11,9 @@ export function analyzeIronOrWedge(club: ClubType, stats: ClubStats): Flag[] {
   const [lo, hi] = descentAngleTarget(category, club);
   const descent = stats.descentAngle.median;
 
-  if (descent < lo) {
+  if (stats.descentAngle.n === 0) {
+    // no landing angle in this data source — nothing to flag
+  } else if (descent < lo) {
     flags.push({
       severity: descent < lo - 4 ? "red" : "yellow",
       category: "descent",
@@ -35,7 +37,7 @@ export function analyzeIronOrWedge(club: ClubType, stats: ClubStats): Flag[] {
     });
   }
 
-  if (category === "wedge") {
+  if (category === "wedge" && stats.dynamicLoft.n > 0 && stats.spinRate.n > 0) {
     // Spin vs bounce/grind is head-design dependent; flag only the low-spin-for-loft signal here,
     // and explicitly attribute it to head/groove/ball rather than shaft.
     const dynLoft = stats.dynamicLoft.median;
@@ -49,6 +51,13 @@ export function analyzeIronOrWedge(club: ClubType, stats: ClubStats): Flag[] {
         math: `${Math.round(stats.spinRate.median)}rpm vs a rough ${Math.round(expectedSpinFloor)}rpm floor expected for this loft with fresh grooves.`,
       });
     }
+  } else if (category === "wedge" && stats.dynamicLoft.n === 0) {
+    flags.push({
+      severity: "green",
+      category: "ball-fit",
+      metric: "Data Coverage",
+      message: `This data source doesn't include dynamic loft, so the spin-vs-loft check is skipped for ${club}.`,
+    });
   }
 
   return flags;

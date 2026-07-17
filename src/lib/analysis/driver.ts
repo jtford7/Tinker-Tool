@@ -64,8 +64,10 @@ export function analyzeDriver(stats: ClubStats, build?: ClubBuild): Flag[] {
     });
   }
 
-  // 3. Spin loft.
-  if (spinLoft < 10) {
+  // 3. Spin loft — only available when the data source supplies dynamic loft/spin loft.
+  if (stats.spinLoft.n === 0) {
+    // handled by the data-coverage note below
+  } else if (spinLoft < 10) {
     flags.push({
       severity: "yellow",
       category: "spin-loft",
@@ -122,26 +124,48 @@ export function analyzeDriver(stats: ClubStats, build?: ClubBuild): Flag[] {
     }
   }
 
-  // 5. Spin axis vs curve, and face/path gear-effect check.
-  const axisAndCurveAgree = Math.sign(spinAxis) === Math.sign(curve) || Math.abs(curve) < 2;
-  if (!axisAndCurveAgree) {
-    flags.push({
-      severity: "yellow",
-      category: "shot-shape",
-      metric: "Spin Axis / Curve",
-      message: `Spin axis (${round(spinAxis)}°) and actual curve (${round(curve)}yds) don't agree in direction — worth double-checking the launch monitor data or mixed strike locations across shots.`,
-      math: `Sign mismatch: axis ${spinAxis >= 0 ? "+" : ""}${round(spinAxis)}° vs curve ${curve >= 0 ? "+" : ""}${round(curve)}yds.`,
-    });
+  // 5. Spin axis vs curve, and face/path gear-effect check — needs spin axis, curve, face, and path.
+  const hasShapeData = stats.spinAxis.n > 0 && stats.curveDistance.n > 0;
+  const hasFacePathData = stats.faceAngle.n > 0 && stats.clubPath.n > 0;
+
+  if (hasShapeData) {
+    const axisAndCurveAgree = Math.sign(spinAxis) === Math.sign(curve) || Math.abs(curve) < 2;
+    if (!axisAndCurveAgree) {
+      flags.push({
+        severity: "yellow",
+        category: "shot-shape",
+        metric: "Spin Axis / Curve",
+        message: `Spin axis (${round(spinAxis)}°) and actual curve (${round(curve)}yds) don't agree in direction — worth double-checking the launch monitor data or mixed strike locations across shots.`,
+        math: `Sign mismatch: axis ${spinAxis >= 0 ? "+" : ""}${round(spinAxis)}° vs curve ${curve >= 0 ? "+" : ""}${round(curve)}yds.`,
+      });
+    }
   }
-  const facePathGap = faceAngle - path;
-  const predictedAxisMagnitude = Math.abs(facePathGap) * 2; // rough rule-of-thumb scaling
-  if (Math.abs(spinAxis) > predictedAxisMagnitude + 3) {
+  if (hasShapeData && hasFacePathData) {
+    const facePathGap = faceAngle - path;
+    const predictedAxisMagnitude = Math.abs(facePathGap) * 2; // rough rule-of-thumb scaling
+    if (Math.abs(spinAxis) > predictedAxisMagnitude + 3) {
+      flags.push({
+        severity: "yellow",
+        category: "shot-shape",
+        metric: "Face/Path Gear Effect",
+        message: `Face (${round(faceAngle)}°) vs path (${round(path)}°) only predicts a modest curve tendency, but measured spin axis (${round(spinAxis)}°) is bigger than that — suggests off-center strikes producing gear-effect side spin rather than pure swing-path shape. Worth checking face impact location/head or shaft fit before changing swing path.`,
+        math: `Face−path gap = ${round(faceAngle)} − ${round(path)} = ${round(facePathGap)}°; expected axis ≈ ${round(predictedAxisMagnitude)}°, actual ${round(spinAxis)}°.`,
+      });
+    }
+  }
+
+  // Data-coverage note: some import sources (e.g. a TrackMan combine report) don't carry spin
+  // axis, face angle, club path, or spin loft — say so once rather than silently omitting checks.
+  const missingFields: string[] = [];
+  if (stats.spinLoft.n === 0) missingFields.push("spin loft");
+  if (!hasShapeData) missingFields.push("spin axis/curve");
+  if (!hasFacePathData) missingFields.push("face angle/club path");
+  if (missingFields.length > 0) {
     flags.push({
-      severity: "yellow",
-      category: "shot-shape",
-      metric: "Face/Path Gear Effect",
-      message: `Face (${round(faceAngle)}°) vs path (${round(path)}°) only predicts a modest curve tendency, but measured spin axis (${round(spinAxis)}°) is bigger than that — suggests off-center strikes producing gear-effect side spin rather than pure swing-path shape. Worth checking face impact location/head or shaft fit before changing swing path.`,
-      math: `Face−path gap = ${round(faceAngle)} − ${round(path)} = ${round(facePathGap)}°; expected axis ≈ ${round(predictedAxisMagnitude)}°, actual ${round(spinAxis)}°.`,
+      severity: "green",
+      category: "efficiency",
+      metric: "Data Coverage",
+      message: `This data source doesn't include ${missingFields.join(", ")} — those checks are skipped for this club. Launch/spin window and smash factor are still fully evaluated.`,
     });
   }
 

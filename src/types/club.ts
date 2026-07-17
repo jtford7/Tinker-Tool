@@ -28,9 +28,9 @@ export type ClubCategory = "driver" | "wood" | "hybrid" | "iron" | "wedge";
 
 export function categoryOf(club: ClubType): ClubCategory {
   if (club === "Driver") return "driver";
+  if (["PW", "GW", "SW", "LW"].includes(club)) return "wedge";
   if (club.endsWith("W")) return "wood";
   if (club.endsWith("H")) return "hybrid";
-  if (["PW", "GW", "SW", "LW"].includes(club)) return "wedge";
   return "iron";
 }
 

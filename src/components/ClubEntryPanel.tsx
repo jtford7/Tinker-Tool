@@ -145,7 +145,9 @@ export function ClubEntryPanel({
                 <td className="px-2 py-1.5 text-[10px] uppercase text-zinc-500">Median</td>
                 {COLUMNS.map((key) => (
                   <td key={key} className="px-1.5 py-1.5 text-right">
-                    {round(stats[key].median, key === "spinRate" ? 0 : 2)}
+                    {Number.isFinite(stats[key].median)
+                      ? round(stats[key].median, key === "spinRate" ? 0 : 2)
+                      : "—"}
                   </td>
                 ))}
                 <td />
@@ -154,7 +156,9 @@ export function ClubEntryPanel({
                 <td className="px-2 py-1 text-[10px] uppercase">Std Dev</td>
                 {COLUMNS.map((key) => (
                   <td key={key} className="px-1.5 py-1 text-right font-numeric text-[10px]">
-                    ±{round(stats[key].stdDev, key === "spinRate" ? 0 : 2)}
+                    {Number.isFinite(stats[key].stdDev)
+                      ? `±${round(stats[key].stdDev, key === "spinRate" ? 0 : 2)}`
+                      : "—"}
                   </td>
                 ))}
                 <td />
