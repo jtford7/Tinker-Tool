@@ -12,6 +12,12 @@
 
   { "id": "aldila-rogue-white", "brand": "Aldila", "model": "Rogue White", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [3.2, 4.2], "launchProfile": "mid", "spinProfile": "low" },
   { "id": "gd-tour-ad-di", "brand": "Graphite Design", "model": "Tour AD DI", "category": "wood", "flexOptions": ["S", "X"], "weightRangeGrams": [55, 68], "torqueRangeDeg": [3.4, 4.3], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "gd-tour-ad-ub", "brand": "Graphite Design", "model": "Tour AD UB", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 73], "torqueRangeDeg": [3.5, 4.6], "launchProfile": "high", "spinProfile": "mid" },
+  { "id": "oban-kiyoshi-white", "brand": "Oban", "model": "Kiyoshi White", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 72], "torqueRangeDeg": [3.1, 4.0], "launchProfile": "low", "spinProfile": "low" },
+  { "id": "ust-mamiya-lin-q", "brand": "UST Mamiya", "model": "LIN-Q", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [50, 70], "torqueRangeDeg": [3.3, 4.4], "launchProfile": "mid", "spinProfile": "low" },
+  { "id": "accra-tzt6", "brand": "Accra", "model": "TZT6", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [58, 74], "torqueRangeDeg": [2.8, 3.8], "launchProfile": "low", "spinProfile": "low" },
+  { "id": "fuji-speeder-nx", "brand": "Fujikura", "model": "Speeder NX", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [50, 70], "torqueRangeDeg": [3.4, 4.5], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "mit-diamana-zf", "brand": "Mitsubishi", "model": "Diamana ZF", "category": "wood", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 75], "torqueRangeDeg": [3.0, 4.0], "launchProfile": "low", "spinProfile": "mid" },
 
   { "id": "kbs-tour", "brand": "KBS", "model": "Tour", "category": "iron", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [115, 130], "torqueRangeDeg": [2.0, 2.6], "launchProfile": "mid", "spinProfile": "mid" },
   { "id": "kbs-tour-105", "brand": "KBS", "model": "Tour 105", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [100, 110], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "mid", "spinProfile": "mid" },
@@ -19,5 +25,9 @@
   { "id": "tt-dg-105", "brand": "True Temper", "model": "Dynamic Gold 105", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [100, 110], "torqueRangeDeg": [2.2, 2.6], "launchProfile": "low", "spinProfile": "mid" },
   { "id": "projectx-lz", "brand": "Project X", "model": "LZ", "category": "iron", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [105, 125], "torqueRangeDeg": [2.1, 2.7], "launchProfile": "mid", "spinProfile": "mid" },
   { "id": "mit-mmt-105", "brand": "Mitsubishi", "model": "MMT 105", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [95, 110], "torqueRangeDeg": [2.4, 3.0], "launchProfile": "high", "spinProfile": "mid" },
-  { "id": "nspro-modus3-tour105", "brand": "NS Pro", "model": "Modus3 Tour 105", "category": "iron", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [100, 112], "torqueRangeDeg": [2.2, 2.7], "launchProfile": "mid", "spinProfile": "mid" }
+  { "id": "nspro-modus3-tour105", "brand": "NS Pro", "model": "Modus3 Tour 105", "category": "iron", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [100, 112], "torqueRangeDeg": [2.2, 2.7], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "nspro-zelos-7", "brand": "NS Pro", "model": "Zelos 7", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [93, 100], "torqueRangeDeg": [2.5, 3.0], "launchProfile": "high", "spinProfile": "mid" },
+  { "id": "tt-elevate-95", "brand": "True Temper", "model": "Elevate 95", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [90, 100], "torqueRangeDeg": [2.4, 2.9], "launchProfile": "high", "spinProfile": "high" },
+  { "id": "aerotech-steelfiber-i95", "brand": "Aerotech", "model": "SteelFiber i95", "category": "iron", "flexOptions": ["R", "S"], "weightRangeGrams": [90, 100], "torqueRangeDeg": [2.6, 3.1], "launchProfile": "mid", "spinProfile": "mid" },
+  { "id": "kbs-c-taper-lite", "brand": "KBS", "model": "C-Taper Lite", "category": "iron", "flexOptions": ["R", "S", "X"], "weightRangeGrams": [95, 115], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "mid", "spinProfile": "mid" }
 ]

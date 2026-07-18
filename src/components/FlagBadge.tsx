@@ -1,24 +1,29 @@
 import type { Flag } from "../types/analysis";
+import { STATUS_COLOR } from "../lib/categoryColor";
 
-const COLORS: Record<Flag["severity"], string> = {
-  green: "border-emerald-700 bg-emerald-950/40 text-emerald-300",
-  yellow: "border-amber-700 bg-amber-950/40 text-amber-300",
-  red: "border-red-700 bg-red-950/40 text-red-300",
-};
-
-const DOT: Record<Flag["severity"], string> = {
-  green: "bg-emerald-400",
-  yellow: "bg-amber-400",
-  red: "bg-red-400",
+const STATUS: Record<Flag["severity"], { color: string; icon: string; label: string }> = {
+  green: { color: STATUS_COLOR.good, icon: "✓", label: "Good" },
+  yellow: { color: STATUS_COLOR.warning, icon: "!", label: "Watch" },
+  red: { color: STATUS_COLOR.critical, icon: "✕", label: "Fix" },
 };
 
 export function FlagRow({ flag }: { flag: Flag }) {
+  const s = STATUS[flag.severity];
   return (
-    <div className={`rounded border px-3 py-2 text-xs ${COLORS[flag.severity]}`}>
+    <div
+      className="rounded-md border-l-4 bg-zinc-900/60 px-3 py-2 text-xs shadow-sm transition-colors hover:bg-zinc-900"
+      style={{ borderLeftColor: s.color }}
+    >
       <div className="flex items-start gap-2">
-        <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${DOT[flag.severity]}`} />
+        <span
+          className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-zinc-950"
+          style={{ backgroundColor: s.color }}
+          aria-label={s.label}
+        >
+          {s.icon}
+        </span>
         <div>
-          <span className="font-semibold">{flag.metric}</span>
+          <span className="font-semibold text-zinc-100">{flag.metric}</span>
           <p className="mt-0.5 text-zinc-300">{flag.message}</p>
           {flag.math && <p className="mt-1 font-numeric text-[10px] text-zinc-500">{flag.math}</p>}
         </div>

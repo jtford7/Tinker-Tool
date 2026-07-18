@@ -7,10 +7,36 @@
 
 :root {
   color-scheme: dark;
+
+  /* Status palette (validated, fixed — never reused for series identity). */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-critical: #d03b3b;
+
+  /* Categorical hues for club category identity, fixed order, chosen to avoid the
+     green/yellow/red hue families reserved for status flags right next to them. */
+  --cat-driver: #9085e9; /* violet */
+  --cat-wood: #3987e5; /* blue */
+  --cat-hybrid: #199e70; /* aqua */
+  --cat-iron: #d95926; /* orange */
+  --cat-wedge: #d55181; /* magenta */
+
+  /* Sequential ramp (blue) for magnitude — trend lines, dispersion. */
+  --seq-blue-300: #6da7ec;
+  --seq-blue-500: #256abf;
+  --seq-blue-700: #0d366b;
+
+  --accent-glow: color-mix(in oklab, var(--cat-driver) 35%, transparent);
 }
 
 html {
   @apply bg-zinc-950 text-zinc-200;
+  background-image: radial-gradient(
+    ellipse 1200px 600px at 50% -10%,
+    color-mix(in oklab, var(--cat-driver) 10%, transparent),
+    transparent
+  );
+  background-repeat: no-repeat;
 }
 
 body {
@@ -25,4 +51,24 @@ body {
 .font-numeric {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html {
+    background-image: none;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .printable-report,
+  .printable-report * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+  }
 }

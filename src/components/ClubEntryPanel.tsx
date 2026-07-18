@@ -1,5 +1,7 @@
 import type { ClubEntry, ShotMetrics } from "../types/shot";
 import { METRIC_LABELS, METRIC_UNITS } from "../types/shot";
+import { categoryOf } from "../types/club";
+import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { NumberCell } from "./NumberCell";
 import { computeClubStats } from "../lib/aggregate";
 import { round } from "../lib/stats";
@@ -43,16 +45,29 @@ export function ClubEntryPanel({
   onToggleExclude,
 }: ClubEntryPanelProps) {
   const stats = computeClubStats(entry);
+  const catColor = CATEGORY_COLOR[categoryOf(entry.club)];
 
   return (
-    <div className="mb-6 rounded-lg border border-zinc-800 bg-zinc-900/40">
+    <div
+      className="mb-6 rounded-lg border-l-4 border-zinc-800 bg-zinc-900/40"
+      style={{ borderLeftColor: catColor.hex }}
+    >
       <div className="flex items-center justify-between border-b border-zinc-800 px-3 py-2">
-        <h3 className="font-numeric text-sm font-semibold text-zinc-100">{entry.club}</h3>
+        <div className="flex items-center gap-2">
+          <span
+            className="rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-950"
+            style={{ backgroundColor: catColor.hex }}
+          >
+            {catColor.label}
+          </span>
+          <h3 className="font-numeric text-sm font-semibold text-zinc-100">{entry.club}</h3>
+        </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={onAddShot}
-            className="rounded bg-purple-600/80 px-2 py-1 text-xs text-white hover:bg-purple-600"
+            className="rounded px-2 py-1 text-xs font-medium text-white shadow-sm"
+            style={{ background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }}
           >
             + Shot
           </button>

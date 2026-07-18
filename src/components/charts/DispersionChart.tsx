@@ -1,0 +1,72 @@
+interface DispersionPoint {
+  side: number; // yds, + = right
+  carry: number; // yds
+  excluded?: boolean;
+}
+
+interface DispersionChartProps {
+  points: DispersionPoint[];
+  color: string;
+  width?: number;
+  height?: number;
+}
+
+/** Shot-shape scatter: side distance vs carry, echoing the classic launch-monitor
+ *  "dispersion" chart. Target line at side=0, hairline recessive gridlines,
+ *  r=4 markers with a surface-color ring per the dataviz skill's mark specs. */
+export function DispersionChart({ points, color, width = 320, height = 320 }: DispersionChartProps) {
+  const padding = { top: 12, right: 16, bottom: 24, left: 16 };
+  const innerW = width - padding.left - padding.right;
+  const innerH = height - padding.top - padding.bottom;
+
+  const included = points.filter((p) => !p.excluded && Number.isFinite(p.side) && Number.isFinite(p.carry));
+  if (included.length === 0) {
+    return <p className="text-xs text-zinc-500">No carry/side data available for this club.</p>;
+  }
+
+  const carries = included.map((p) => p.carry);
+  const sides = included.map((p) => p.side);
+  const maxAbsSide = Math.max(10, ...sides.map((s) => Math.abs(s))) * 1.2;
+  const carryLo = Math.min(...carries) * 0.9;
+  const carryHi = Math.max(...carries) * 1.05;
+
+  const x = (side: number) => innerW / 2 + (side / maxAbsSide) * (innerW / 2);
+  const y = (carry: number) => innerH - ((carry - carryLo) / (carryHi - carryLo || 1)) * innerH;
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      width="100%"
+      style={{ maxWidth: width, height: "auto" }}
+      role="img"
+      aria-label="Dispersion chart: side distance vs carry"
+    >
+      <g transform={`translate(${padding.left},${padding.top})`}>
+        {[carryLo, (carryLo + carryHi) / 2, carryHi].map((cv, i) => (
+          <g key={i}>
+            <line x1={0} x2={innerW} y1={y(cv)} y2={y(cv)} stroke="#2c2c2a" strokeWidth={1} />
+            <text x={4} y={y(cv) - 3} fontSize={9} fill="#898781">
+              {Math.round(cv)}y
+            </text>
+          </g>
+        ))}
+        {/* target line */}
+        <line x1={x(0)} x2={x(0)} y1={0} y2={innerH} stroke="#383835" strokeWidth={1} strokeDasharray="3 3" />
+        {included.map((p, i) => (
+          <g key={i}>
+            <circle cx={x(p.side)} cy={y(p.carry)} r={6} fill="#1a1a19" />
+            <circle cx={x(p.side)} cy={y(p.carry)} r={4} fill={color}>
+              <title>
+                Carry {p.carry.toFixed(1)}yds, {p.side >= 0 ? "+" : ""}
+                {p.side.toFixed(1)}yds side
+              </title>
+            </circle>
+          </g>
+        ))}
+        <text x={innerW / 2} y={innerH + 16} textAnchor="middle" fontSize={10} fill="#898781">
+          ← left / right →
+        </text>
+      </g>
+    </svg>
+  );
+}

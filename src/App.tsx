@@ -3,9 +3,10 @@ import { useSession } from "./hooks/useSession";
 import { DataEntryPage } from "./pages/DataEntryPage";
 import { EquipmentPage } from "./pages/EquipmentPage";
 import { ReportPage } from "./pages/ReportPage";
+import { SessionsPage } from "./pages/SessionsPage";
 import { useEquipmentSet } from "./hooks/useEquipmentSet";
 
-const TABS = ["Data Entry", "Equipment", "Report"] as const;
+const TABS = ["Data Entry", "Equipment", "Report", "Sessions"] as const;
 type Tab = (typeof TABS)[number];
 
 function App() {
@@ -15,13 +16,21 @@ function App() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="border-b border-zinc-800 bg-zinc-950 px-4 py-3">
+      <header className="no-print sticky top-0 z-10 border-b border-zinc-800 bg-zinc-950/90 px-4 py-3 backdrop-blur">
         <div className="flex items-center justify-between">
-          <div>
-            <h1 className="font-numeric text-lg font-bold tracking-tight text-zinc-100">
-              TINKER TOOL
-            </h1>
-            <p className="text-xs text-zinc-500">Club fitting analysis</p>
+          <div className="flex items-center gap-2.5">
+            <span
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-black text-zinc-950"
+              style={{
+                background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))",
+              }}
+            >
+              TT
+            </span>
+            <div>
+              <h1 className="text-lg font-bold tracking-tight text-zinc-100">Tinker Tool</h1>
+              <p className="text-xs text-zinc-500">Club fitting analysis</p>
+            </div>
           </div>
           <nav className="flex gap-1">
             {TABS.map((t) => (
@@ -29,11 +38,16 @@ function App() {
                 key={t}
                 type="button"
                 onClick={() => setTab(t)}
-                className={`rounded px-3 py-1.5 text-sm ${
+                className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                   tab === t
-                    ? "bg-purple-600 text-white"
+                    ? "text-white shadow-sm"
                     : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
                 }`}
+                style={
+                  tab === t
+                    ? { background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }
+                    : undefined
+                }
               >
                 {t}
               </button>
@@ -55,6 +69,16 @@ function App() {
         )}
         {tab === "Report" && (
           <ReportPage session={sessionApi.session} equipment={equipmentApi.equipment} />
+        )}
+        {tab === "Sessions" && (
+          <SessionsPage
+            session={sessionApi.session}
+            onLoad={(s) => {
+              sessionApi.setSession(s);
+              setTab("Data Entry");
+            }}
+            onStartNew={sessionApi.startNewSession}
+          />
         )}
       </main>
     </div>

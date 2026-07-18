@@ -39,6 +39,28 @@ Built per the project spec's stated build order:
      real skepticism until corrected against a real export — the UI shows a persistent warning.
    - **Foresight PDF** — not built; no sample or even a secondhand format description available.
 
+## Nice-to-haves (spec section 5) — all built
+
+- **Session save/compare** — sessions persist to `localStorage`; the Sessions tab lists saved
+  sessions and trend-charts club speed, smash factor, and dispersion (curve std dev) across them
+  per club.
+- **PDF export** — an "Export PDF" button on the Report tab drives the browser print dialog, with
+  a dedicated print stylesheet that hides app chrome and forces high-contrast black-on-white output.
+- **What-if sliders** — live shaft weight/launch-profile/spin-profile sliders per club on the
+  Report tab, recomputing the projected impact instantly (independent of the equipment DB, unlike
+  the fixed current-vs-candidate comparison).
+
+## Also added
+
+- **Dispersion chart** — a side-distance-vs-carry scatter per club on the Report tab, echoing the
+  classic launch-monitor "dispersion" page (your own TrackMan PDF sample had one).
+- **Visual pass** — category-colored accents (driver/wood/hybrid/iron/wedge, each a fixed hue) run
+  through the data-entry table, report cards, and equipment picker; flag severities use a validated
+  status palette (see the `dataviz` design skill) with icon+color+label so status is never
+  color-only. Charts follow the same skill's mark specs (2px lines, r=4 markers with a surface-color
+  ring, hairline recessive gridlines).
+- **Expanded equipment database** — more brands/models across heads, shafts, and balls.
+
 ## Development
 
 ```bash
@@ -58,9 +80,11 @@ src/
     parsers/     File import parsers (TrackMan PDF/CSV/XLSX, best-effort Foresight CSV/XLSX)
                  + shared tabular-grid engine + club-name normalization
   data/          Seeded equipment JSON (heads, shafts, balls) + lookup helpers
-  hooks/         Session and equipment-set state
-  components/    Reusable UI pieces (entry table cells, equipment selects, flag badges, upload/preview)
-  pages/         Data Entry / Equipment / Report tabs
+  hooks/         Session, equipment-set, and saved-sessions (localStorage) state
+  components/    Reusable UI pieces (entry table cells, equipment selects, flag badges,
+                 upload/preview, what-if sliders)
+    charts/      SVG line/dispersion charts, hand-built per the dataviz design skill
+  pages/         Data Entry / Equipment / Report / Sessions tabs
 ```
 
 ## Notes on the analysis engine

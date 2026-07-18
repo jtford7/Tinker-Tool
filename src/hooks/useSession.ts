@@ -16,6 +16,10 @@ function blankSession(): Session {
 export function useSession() {
   const [session, setSession] = useState<Session>(blankSession);
 
+  const startNewSession = useCallback(() => {
+    setSession(blankSession());
+  }, []);
+
   const addClub = useCallback((club: ClubType) => {
     setSession((s) => {
       if (s.clubs.some((c) => c.club === club)) return s;
@@ -172,6 +176,7 @@ export function useSession() {
   return {
     session,
     setSession,
+    startNewSession,
     addClub,
     removeClub,
     addShot,

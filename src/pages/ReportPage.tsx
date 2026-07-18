@@ -5,6 +5,11 @@ import { analyzeBag } from "../lib/analysis";
 import { projectShaftChange } from "../lib/analysis/impact";
 import { findShaft } from "../data/equipment";
 import { FlagRow } from "../components/FlagBadge";
+import { DispersionChart } from "../components/charts/DispersionChart";
+import { WhatIfPanel } from "../components/WhatIfPanel";
+import { flagOutliers } from "../lib/aggregate";
+import { categoryOf } from "../types/club";
+import { CATEGORY_COLOR, STATUS_COLOR } from "../lib/categoryColor";
 
 interface ReportPageProps {
   session: Session;
@@ -26,88 +31,137 @@ export function ReportPage({ session, equipment }: ReportPageProps) {
 
   return (
     <div className="space-y-6 p-4">
-      <section>
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
-          Recommendation Plan
-        </h2>
-        {analysis.recommendations.length === 0 ? (
-          <p className="rounded border border-emerald-800 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300">
-            No material issues flagged — current setup matches your numbers.
-          </p>
-        ) : (
-          <ol className="space-y-1.5">
-            {analysis.recommendations.map((r) => (
-              <li key={r.priority} className="rounded border border-zinc-800 bg-zinc-900/40 px-3 py-2 text-xs">
-                <span className="font-numeric text-zinc-500">{r.priority}.</span>{" "}
-                <span className="font-medium text-zinc-100">{r.action}</span>
-                <p className="mt-0.5 text-zinc-400">{r.rationale}</p>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
+      <div className="no-print flex justify-end">
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="rounded border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800"
+        >
+          Export PDF
+        </button>
+      </div>
 
-      {analysis.bagLevelFlags.length > 0 && (
+      <div className="printable-report space-y-6">
         <section>
           <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
-            Bag-Level Gapping
+            Recommendation Plan
           </h2>
-          <div className="space-y-1.5">
-            {analysis.bagLevelFlags.map((f, i) => (
-              <FlagRow key={i} flag={f} />
-            ))}
+          {analysis.recommendations.length === 0 ? (
+            <p
+              className="rounded border px-3 py-2 text-xs"
+              style={{ borderColor: STATUS_COLOR.good, color: STATUS_COLOR.good, background: "color-mix(in oklab, var(--status-good) 12%, transparent)" }}
+            >
+              No material issues flagged — current setup matches your numbers.
+            </p>
+          ) : (
+            <ol className="space-y-1.5">
+              {analysis.recommendations.map((r) => (
+                <li key={r.priority} className="rounded border border-zinc-800 bg-zinc-900/40 px-3 py-2 text-xs">
+                  <span className="font-numeric text-zinc-500">{r.priority}.</span>{" "}
+                  <span className="font-medium text-zinc-100">{r.action}</span>
+                  <p className="mt-0.5 text-zinc-400">{r.rationale}</p>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        {analysis.bagLevelFlags.length > 0 && (
+          <section>
+            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
+              Bag-Level Gapping
+            </h2>
+            <div className="space-y-1.5">
+              {analysis.bagLevelFlags.map((f, i) => (
+                <FlagRow key={i} flag={f} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section>
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
+            Per-Club Assessment
+          </h2>
+          <div className="space-y-4">
+            {analysis.clubs.map((ca) => {
+              const currentBuild = equipment.current.builds[ca.club];
+              const candidateBuild = equipment.candidate.builds[ca.club];
+              const impact =
+                currentBuild?.shaftId && candidateBuild?.shaftId
+                  ? projectShaftChange(findShaft(currentBuild.shaftId), findShaft(candidateBuild.shaftId))
+                  : null;
+              const category = categoryOf(ca.club);
+              const catColor = CATEGORY_COLOR[category];
+              const entry = session.clubs.find((c) => c.club === ca.club);
+              const dispersionPoints = entry
+                ? flagOutliers(entry.shots).map((s) => ({
+                    side: s.metrics.curveDistance,
+                    carry: s.metrics.carryDistance,
+                    excluded: s.excluded,
+                  }))
+                : [];
+
+              return (
+                <div
+                  key={ca.club}
+                  className="rounded-lg border-l-4 border-zinc-800 bg-zinc-900/40 p-3"
+                  style={{ borderLeftColor: catColor.hex }}
+                >
+                  <div className="mb-2 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-950"
+                        style={{ backgroundColor: catColor.hex }}
+                      >
+                        {catColor.label}
+                      </span>
+                      <h3 className="font-numeric text-sm font-semibold text-zinc-100">{ca.club}</h3>
+                    </div>
+                    <span
+                      className="rounded px-2 py-0.5 text-[10px] font-medium text-zinc-950"
+                      style={{ backgroundColor: ca.goodStuff ? STATUS_COLOR.good : STATUS_COLOR.warning }}
+                    >
+                      {ca.goodStuff ? "Good stuff" : "Opportunity found"}
+                    </span>
+                  </div>
+                  <p className="mb-2 text-xs text-zinc-400">{ca.verdict}</p>
+
+                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1fr_auto]">
+                    <div className="space-y-1.5">
+                      {ca.flags.map((f, i) => (
+                        <FlagRow key={i} flag={f} />
+                      ))}
+                      {impact && (
+                        <div className="mt-2 rounded border border-zinc-700 bg-zinc-950/40 px-3 py-2 text-xs">
+                          <p className="font-medium" style={{ color: catColor.hex }}>
+                            Projected impact of candidate shaft
+                          </p>
+                          <p className="mt-1 text-zinc-300">{impact.description}</p>
+                          <p className="mt-1 font-numeric text-zinc-300">
+                            Launch {impact.launchDelta} · Spin {impact.spinDelta} · Carry {impact.carryDelta}
+                          </p>
+                          <p className="mt-1 text-[10px] text-zinc-500">{impact.caveat}</p>
+                        </div>
+                      )}
+                    </div>
+                    {dispersionPoints.length > 0 && (
+                      <div className="shrink-0">
+                        <p className="mb-1 text-center text-[10px] uppercase text-zinc-500">Dispersion</p>
+                        <DispersionChart points={dispersionPoints} color={catColor.hex} width={220} height={220} />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="no-print mt-3">
+                    <WhatIfPanel club={ca.club} />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
-      )}
-
-      <section>
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
-          Per-Club Assessment
-        </h2>
-        <div className="space-y-4">
-          {analysis.clubs.map((ca) => {
-            const currentBuild = equipment.current.builds[ca.club];
-            const candidateBuild = equipment.candidate.builds[ca.club];
-            const impact =
-              currentBuild?.shaftId && candidateBuild?.shaftId
-                ? projectShaftChange(findShaft(currentBuild.shaftId), findShaft(candidateBuild.shaftId))
-                : null;
-
-            return (
-              <div key={ca.club} className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-                <div className="mb-2 flex items-center justify-between">
-                  <h3 className="font-numeric text-sm font-semibold text-zinc-100">{ca.club}</h3>
-                  <span
-                    className={`rounded px-2 py-0.5 text-[10px] font-medium ${
-                      ca.goodStuff
-                        ? "bg-emerald-950/60 text-emerald-300"
-                        : "bg-amber-950/60 text-amber-300"
-                    }`}
-                  >
-                    {ca.goodStuff ? "Good stuff" : "Opportunity found"}
-                  </span>
-                </div>
-                <p className="mb-2 text-xs text-zinc-400">{ca.verdict}</p>
-                <div className="space-y-1.5">
-                  {ca.flags.map((f, i) => (
-                    <FlagRow key={i} flag={f} />
-                  ))}
-                </div>
-                {impact && (
-                  <div className="mt-2 rounded border border-purple-800 bg-purple-950/30 px-3 py-2 text-xs">
-                    <p className="font-medium text-purple-300">Projected impact of candidate shaft</p>
-                    <p className="mt-1 text-zinc-300">{impact.description}</p>
-                    <p className="mt-1 font-numeric text-zinc-300">
-                      Launch {impact.launchDelta} · Spin {impact.spinDelta} · Carry {impact.carryDelta}
-                    </p>
-                    <p className="mt-1 text-[10px] text-zinc-500">{impact.caveat}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

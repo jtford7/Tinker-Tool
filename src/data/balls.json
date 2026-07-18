@@ -11,5 +11,13 @@
   { "id": "srixon-zstar", "brand": "Srixon", "model": "Z-Star", "compression": 95, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
   { "id": "srixon-zstar-xv", "brand": "Srixon", "model": "Z-Star XV", "compression": 102, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
   { "id": "vice-pro-plus", "brand": "Vice", "model": "Pro Plus", "compression": 90, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
-  { "id": "vice-pro-soft", "brand": "Vice", "model": "Pro Soft", "compression": 60, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" }
+  { "id": "vice-pro-soft", "brand": "Vice", "model": "Pro Soft", "compression": 60, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "mizuno-rb-tour-x", "brand": "Mizuno", "model": "RB Tour X", "compression": 95, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "mizuno-rb-tour", "brand": "Mizuno", "model": "RB Tour", "compression": 80, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "wilson-staff-model-r", "brand": "Wilson", "model": "Staff Model R", "compression": 98, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "honma-tr20-x", "brand": "Honma", "model": "TR20 X", "compression": 90, "driverSpinTendency": "mid", "shortGameSpinTendency": "mid" },
+  { "id": "snell-mtb-x", "brand": "Snell", "model": "MTB-X", "compression": 95, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "kirkland-signature-v3", "brand": "Kirkland Signature", "model": "Performance +V3", "compression": 90, "driverSpinTendency": "mid", "shortGameSpinTendency": "mid" },
+  { "id": "titleist-tour-speed", "brand": "Titleist", "model": "Tour Speed", "compression": 92, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "callaway-chrome-soft-x", "brand": "Callaway", "model": "Chrome Soft X", "compression": 92, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" }
 ]
