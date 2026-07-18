@@ -79,9 +79,9 @@ export function UploadImport({ onImport }: UploadImportProps) {
 
   return (
     <div className="mb-4 rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-      <div className="mb-2 flex items-center justify-between gap-3">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-zinc-100">Import from file</h3>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             value={source}
             onChange={(e) => setSource(e.target.value as Source)}

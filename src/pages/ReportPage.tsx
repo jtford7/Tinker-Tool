@@ -21,7 +21,7 @@ export function ReportPage({ session, equipment }: ReportPageProps) {
 
   if (session.clubs.length === 0) {
     return (
-      <div className="p-4">
+      <div className="p-3 sm:p-4">
         <p className="text-sm text-zinc-500">
           Add shot data on the Data Entry tab to generate a fitting report.
         </p>
@@ -30,7 +30,7 @@ export function ReportPage({ session, equipment }: ReportPageProps) {
   }
 
   return (
-    <div className="space-y-6 p-4">
+    <div className="space-y-6 p-3 sm:p-4">
       <div className="no-print flex justify-end">
         <button
           type="button"

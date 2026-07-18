@@ -20,11 +20,12 @@ export function DataEntryPage({ session, sessionApi }: DataEntryPageProps) {
     resetOverride,
     toggleExcludeShot,
     importShots,
+    addShotsToClub,
   } = sessionApi;
 
   return (
-    <div className="p-4">
-      <div className="mb-4 flex items-center gap-3">
+    <div className="p-3 sm:p-4">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
         <input
           value={session.name}
           onChange={(e) =>
@@ -64,6 +65,7 @@ export function DataEntryPage({ session, sessionApi }: DataEntryPageProps) {
             onUpdateShot={(shotId, field, value) => updateShot(entry.id, shotId, field, value)}
             onResetOverride={(shotId, field) => resetOverride(entry.id, shotId, field)}
             onToggleExclude={(shotId) => toggleExcludeShot(entry.id, shotId)}
+            onPasteShots={(shots) => addShotsToClub(entry.id, shots)}
           />
         );
       })}

@@ -16,29 +16,31 @@ function App() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="no-print sticky top-0 z-10 border-b border-zinc-800 bg-zinc-950/90 px-4 py-3 backdrop-blur">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+      <header className="no-print sticky top-0 z-10 border-b border-zinc-800 bg-zinc-950/90 px-3 py-2 backdrop-blur sm:px-4 sm:py-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
             <span
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-black text-zinc-950"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black text-zinc-950 sm:h-8 sm:w-8 sm:text-sm"
               style={{
                 background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))",
               }}
             >
               TT
             </span>
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-zinc-100">Tinker Tool</h1>
-              <p className="text-xs text-zinc-500">Club fitting analysis</p>
+            <div className="min-w-0">
+              <h1 className="truncate text-base font-bold tracking-tight text-zinc-100 sm:text-lg">
+                Tinker Tool
+              </h1>
+              <p className="hidden text-xs text-zinc-500 sm:block">Club fitting analysis</p>
             </div>
           </div>
-          <nav className="flex gap-1">
+          <nav className="flex gap-1 overflow-x-auto">
             {TABS.map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setTab(t)}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 sm:py-1.5 sm:text-sm ${
                   tab === t
                     ? "text-white shadow-sm"
                     : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"

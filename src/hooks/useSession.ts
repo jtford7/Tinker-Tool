@@ -154,6 +154,14 @@ export function useSession() {
     }));
   }, []);
 
+  /** Appends shots to an existing club entry (e.g. from a paste-import). */
+  const addShotsToClub = useCallback((clubEntryId: string, shots: ShotEntry[]) => {
+    setSession((s) => ({
+      ...s,
+      clubs: s.clubs.map((c) => (c.id === clubEntryId ? { ...c, shots: [...c.shots, ...shots] } : c)),
+    }));
+  }, []);
+
   /** Merges imported shots (from a file parser) into the session — appends to an existing club
    *  entry with the same club, or creates a new one. */
   const importShots = useCallback((imports: { club: ClubType; shots: ShotEntry[] }[]) => {
@@ -185,6 +193,7 @@ export function useSession() {
     resetOverride,
     toggleExcludeShot,
     replaceClubShots,
+    addShotsToClub,
     importShots,
   };
 }

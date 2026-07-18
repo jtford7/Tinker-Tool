@@ -1,9 +1,12 @@
 import { useMemo, useState } from "react";
+import { ClubSilhouette, type SilhouetteKind } from "./icons/ClubSilhouette";
 
 interface Option {
   id: string;
   label: string;
   sublabel?: string;
+  iconKind?: SilhouetteKind;
+  iconColor?: string;
 }
 
 interface EquipmentSelectProps {
@@ -32,8 +35,11 @@ export function EquipmentSelect({ options, value, onChange, placeholder }: Equip
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-left text-xs text-zinc-200 hover:border-zinc-500"
+        className="flex w-full items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-left text-xs text-zinc-200 hover:border-zinc-500"
       >
+        {selected?.iconKind && (
+          <ClubSilhouette kind={selected.iconKind} color={selected.iconColor ?? "#898781"} size={16} />
+        )}
         {selected ? selected.label : <span className="text-zinc-500">{placeholder}</span>}
       </button>
       {open && (
@@ -66,10 +72,15 @@ export function EquipmentSelect({ options, value, onChange, placeholder }: Equip
                   setOpen(false);
                   setQuery("");
                 }}
-                className="block w-full px-2 py-1.5 text-left text-xs text-zinc-200 hover:bg-purple-950"
+                className="flex w-full items-center gap-1.5 px-2 py-1.5 text-left text-xs text-zinc-200 hover:bg-purple-950"
               >
-                {o.label}
-                {o.sublabel && <span className="ml-1 text-zinc-500">{o.sublabel}</span>}
+                {o.iconKind && (
+                  <ClubSilhouette kind={o.iconKind} color={o.iconColor ?? "#898781"} size={16} />
+                )}
+                <span>
+                  {o.label}
+                  {o.sublabel && <span className="ml-1 text-zinc-500">{o.sublabel}</span>}
+                </span>
               </button>
             ))}
             {filtered.length === 0 && (

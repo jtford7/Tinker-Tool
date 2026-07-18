@@ -20,6 +20,26 @@ export interface ShotMetrics {
   curveDistance: number; // yds, + = right
 }
 
+/** Canonical column order used by the manual entry table and the paste-import parser. */
+export const METRIC_COLUMNS: (keyof ShotMetrics)[] = [
+  "ballSpeed",
+  "clubSpeed",
+  "smashFactor",
+  "launchAngle",
+  "spinRate",
+  "spinAxis",
+  "attackAngle",
+  "clubPath",
+  "faceAngle",
+  "dynamicLoft",
+  "spinLoft",
+  "carryDistance",
+  "totalDistance",
+  "peakHeight",
+  "descentAngle",
+  "curveDistance",
+];
+
 export const METRIC_LABELS: Record<keyof ShotMetrics, string> = {
   ballSpeed: "Ball Speed",
   clubSpeed: "Club Speed",

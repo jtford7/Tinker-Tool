@@ -37,7 +37,7 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
   }, [sessions, activeClub]);
 
   return (
-    <div className="space-y-6 p-4">
+    <div className="space-y-6 p-3 sm:p-4">
       <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-zinc-100">Current session</h2>

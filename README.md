@@ -61,6 +61,20 @@ Built per the project spec's stated build order:
   ring, hairline recessive gridlines).
 - **Expanded equipment database** — more brands/models across heads, shafts, and balls.
 
+## Further improvements
+
+- **Paste-from-spreadsheet entry** — every club's shot table has a "Paste shots" button that
+  accepts a block of tab- or comma-separated data (from Excel/Sheets, a launch monitor's own UI, or
+  this app's own table). Header-matched by column name when a recognizable header is present;
+  otherwise falls back to positional matching against this app's own column order.
+- **Equipment silhouette icons** — generic geometric silhouettes (driver/wood/hybrid/iron/wedge
+  head shapes + a dimpled ball), in the same category colors as everywhere else, shown in the
+  equipment dropdowns. Deliberately not real product art, per the spec's own licensing caution
+  about hotlinking manufacturer images.
+- **Mobile/tablet responsive pass** — fixed header/nav wrapping, club-panel button-row wrapping,
+  and the equipment grid's overflow behavior; verified at phone (390px) and tablet (768px) widths
+  with no page-level horizontal overflow.
+
 ## Development
 
 ```bash
@@ -77,13 +91,14 @@ src/
   types/        Core schema: shots, clubs, equipment, analysis results
   lib/           Stats/aggregation, derived-field calc, fitting analysis engine
     analysis/    Per-category heuristics: driver, irons/wedges, gapping, ball-fit, impact
-    parsers/     File import parsers (TrackMan PDF/CSV/XLSX, best-effort Foresight CSV/XLSX)
-                 + shared tabular-grid engine + club-name normalization
+    parsers/     File import parsers (TrackMan PDF/CSV/XLSX, best-effort Foresight CSV/XLSX,
+                 paste-from-spreadsheet) + shared tabular-grid engine + club-name normalization
   data/          Seeded equipment JSON (heads, shafts, balls) + lookup helpers
   hooks/         Session, equipment-set, and saved-sessions (localStorage) state
   components/    Reusable UI pieces (entry table cells, equipment selects, flag badges,
-                 upload/preview, what-if sliders)
+                 upload/preview, paste-import, what-if sliders)
     charts/      SVG line/dispersion charts, hand-built per the dataviz design skill
+    icons/       Generic club/ball silhouette icons
   pages/         Data Entry / Equipment / Report / Sessions tabs
 ```
 

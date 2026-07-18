@@ -24,7 +24,12 @@ function BagColumn({
   equipmentApi: ReturnType<typeof useEquipmentSet>;
   bagKey: "current" | "candidate";
 }) {
-  const ballOptions = BALLS.map((b) => ({ id: b.id, label: `${b.brand} ${b.model}` }));
+  const ballOptions = BALLS.map((b) => ({
+    id: b.id,
+    label: `${b.brand} ${b.model}`,
+    iconKind: "ball" as const,
+    iconColor: "#e6e6e0",
+  }));
 
   return (
     <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
@@ -44,22 +49,24 @@ function BagColumn({
           Add clubs on the Data Entry tab to build out this bag.
         </p>
       ) : (
-        <div>
-          <div className="grid grid-cols-[3rem_1fr_1fr_4rem_5rem] gap-2 border-b border-zinc-700 pb-1 text-[10px] uppercase text-zinc-500">
-            <span>Club</span>
-            <span>Head</span>
-            <span>Shaft</span>
-            <span>Flex</span>
-            <span>Weight</span>
+        <div className="overflow-x-auto">
+          <div className="min-w-[480px]">
+            <div className="grid grid-cols-[3rem_1fr_1fr_4rem_5rem] gap-2 border-b border-zinc-700 pb-1 text-[10px] uppercase text-zinc-500">
+              <span>Club</span>
+              <span>Head</span>
+              <span>Shaft</span>
+              <span>Flex</span>
+              <span>Weight</span>
+            </div>
+            {clubs.map((c) => (
+              <BuildRow
+                key={c.club}
+                club={c.club}
+                build={bag.builds[c.club]}
+                onChange={(build) => equipmentApi.updateBuild(bagKey, c.club, build)}
+              />
+            ))}
           </div>
-          {clubs.map((c) => (
-            <BuildRow
-              key={c.club}
-              club={c.club}
-              build={bag.builds[c.club]}
-              onChange={(build) => equipmentApi.updateBuild(bagKey, c.club, build)}
-            />
-          ))}
         </div>
       )}
     </div>
@@ -68,7 +75,7 @@ function BagColumn({
 
 export function EquipmentPage({ equipment, equipmentApi, session }: EquipmentPageProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-2">
       <BagColumn
         title="Current Bag"
         bag={equipment.current}

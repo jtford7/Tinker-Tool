@@ -3,6 +3,7 @@ import { categoryOf } from "../types/club";
 import type { ClubBuild, ShaftFlex } from "../types/equipment";
 import { HEADS, SHAFTS } from "../data/equipment";
 import { EquipmentSelect } from "./EquipmentSelect";
+import { CATEGORY_COLOR } from "../lib/categoryColor";
 
 const FLEXES: ShaftFlex[] = ["L", "A", "R", "S", "X"];
 
@@ -14,9 +15,12 @@ interface BuildRowProps {
 
 export function BuildRow({ club, build, onChange }: BuildRowProps) {
   const category = categoryOf(club);
+  const catColor = CATEGORY_COLOR[category];
   const headOptions = HEADS.filter((h) => h.category === category).map((h) => ({
     id: h.id,
     label: `${h.brand} ${h.model}`,
+    iconKind: category,
+    iconColor: catColor.hex,
   }));
   const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
   const shaftOptions = SHAFTS.filter((s) => s.category === shaftCategory).map((s) => ({

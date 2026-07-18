@@ -1,29 +1,13 @@
-import type { ClubEntry, ShotMetrics } from "../types/shot";
-import { METRIC_LABELS, METRIC_UNITS } from "../types/shot";
+import type { ClubEntry, ShotEntry, ShotMetrics } from "../types/shot";
+import { METRIC_COLUMNS, METRIC_LABELS, METRIC_UNITS } from "../types/shot";
 import { categoryOf } from "../types/club";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { NumberCell } from "./NumberCell";
 import { computeClubStats } from "../lib/aggregate";
 import { round } from "../lib/stats";
+import { PasteImport } from "./PasteImport";
 
-const COLUMNS: (keyof ShotMetrics)[] = [
-  "ballSpeed",
-  "clubSpeed",
-  "smashFactor",
-  "launchAngle",
-  "spinRate",
-  "spinAxis",
-  "attackAngle",
-  "clubPath",
-  "faceAngle",
-  "dynamicLoft",
-  "spinLoft",
-  "carryDistance",
-  "totalDistance",
-  "peakHeight",
-  "descentAngle",
-  "curveDistance",
-];
+const COLUMNS: (keyof ShotMetrics)[] = METRIC_COLUMNS;
 
 interface ClubEntryPanelProps {
   entry: ClubEntry;
@@ -33,6 +17,7 @@ interface ClubEntryPanelProps {
   onUpdateShot: (shotId: string, field: keyof ShotMetrics, value: number) => void;
   onResetOverride: (shotId: string, field: "smashFactor" | "spinLoft") => void;
   onToggleExclude: (shotId: string) => void;
+  onPasteShots: (shots: ShotEntry[]) => void;
 }
 
 export function ClubEntryPanel({
@@ -43,6 +28,7 @@ export function ClubEntryPanel({
   onUpdateShot,
   onResetOverride,
   onToggleExclude,
+  onPasteShots,
 }: ClubEntryPanelProps) {
   const stats = computeClubStats(entry);
   const catColor = CATEGORY_COLOR[categoryOf(entry.club)];
@@ -52,7 +38,7 @@ export function ClubEntryPanel({
       className="mb-6 rounded-lg border-l-4 border-zinc-800 bg-zinc-900/40"
       style={{ borderLeftColor: catColor.hex }}
     >
-      <div className="flex items-center justify-between border-b border-zinc-800 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 px-3 py-2">
         <div className="flex items-center gap-2">
           <span
             className="rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-950"
@@ -62,7 +48,7 @@ export function ClubEntryPanel({
           </span>
           <h3 className="font-numeric text-sm font-semibold text-zinc-100">{entry.club}</h3>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={onAddShot}
@@ -71,6 +57,7 @@ export function ClubEntryPanel({
           >
             + Shot
           </button>
+          <PasteImport club={entry.club} onAdd={onPasteShots} />
           <button
             type="button"
             onClick={onRemoveClub}
