@@ -49,24 +49,22 @@ function BagColumn({
           Add clubs on the Data Entry tab to build out this bag.
         </p>
       ) : (
-        <div className="overflow-x-auto">
-          <div className="min-w-[480px]">
-            <div className="grid grid-cols-[3rem_1fr_1fr_4rem_5rem] gap-2 border-b border-zinc-700 pb-1 text-[10px] uppercase text-zinc-500">
-              <span>Club</span>
-              <span>Head</span>
-              <span>Shaft</span>
-              <span>Flex</span>
-              <span>Weight</span>
-            </div>
-            {clubs.map((c) => (
-              <BuildRow
-                key={c.club}
-                club={c.club}
-                build={bag.builds[c.club]}
-                onChange={(build) => equipmentApi.updateBuild(bagKey, c.club, build)}
-              />
-            ))}
+        <div>
+          <div className="hidden grid-cols-[3rem_1fr_1fr_4rem_5rem] gap-2 border-b border-zinc-700 pb-1 text-[10px] uppercase text-zinc-500 sm:grid">
+            <span>Club</span>
+            <span>Head</span>
+            <span>Shaft</span>
+            <span>Flex</span>
+            <span>Weight</span>
           </div>
+          {clubs.map((c) => (
+            <BuildRow
+              key={c.club}
+              club={c.club}
+              build={bag.builds[c.club]}
+              onChange={(build) => equipmentApi.updateBuild(bagKey, c.club, build)}
+            />
+          ))}
         </div>
       )}
     </div>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ClubSilhouette, type SilhouetteKind } from "./icons/ClubSilhouette";
+import { EquipmentImage } from "./EquipmentImage";
+import type { SilhouetteKind } from "./icons/ClubSilhouette";
 
 interface Option {
   id: string;
@@ -38,7 +39,7 @@ export function EquipmentSelect({ options, value, onChange, placeholder }: Equip
         className="flex w-full items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-left text-xs text-zinc-200 hover:border-zinc-500"
       >
         {selected?.iconKind && (
-          <ClubSilhouette kind={selected.iconKind} color={selected.iconColor ?? "#898781"} size={16} />
+          <EquipmentImage id={selected.id} fallbackKind={selected.iconKind} fallbackColor={selected.iconColor ?? "#898781"} size={18} />
         )}
         {selected ? selected.label : <span className="text-zinc-500">{placeholder}</span>}
       </button>
@@ -51,7 +52,7 @@ export function EquipmentSelect({ options, value, onChange, placeholder }: Equip
             placeholder="Search…"
             className="w-full border-b border-zinc-700 bg-transparent px-2 py-1.5 text-xs text-zinc-200 focus:outline-none"
           />
-          <div className="max-h-56 overflow-y-auto">
+          <div className="max-h-64 overflow-y-auto">
             <button
               type="button"
               onClick={() => {
@@ -72,10 +73,10 @@ export function EquipmentSelect({ options, value, onChange, placeholder }: Equip
                   setOpen(false);
                   setQuery("");
                 }}
-                className="flex w-full items-center gap-1.5 px-2 py-1.5 text-left text-xs text-zinc-200 hover:bg-purple-950"
+                className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-xs text-zinc-200 hover:bg-purple-950"
               >
                 {o.iconKind && (
-                  <ClubSilhouette kind={o.iconKind} color={o.iconColor ?? "#898781"} size={16} />
+                  <EquipmentImage id={o.id} fallbackKind={o.iconKind} fallbackColor={o.iconColor ?? "#898781"} size={28} />
                 )}
                 <span>
                   {o.label}

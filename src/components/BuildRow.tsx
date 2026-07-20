@@ -13,6 +13,9 @@ interface BuildRowProps {
   onChange: (build: Partial<ClubBuild>) => void;
 }
 
+/** Stacks to a labeled mini-card below `sm` (a fixed 5-column grid can't fit a phone width
+ *  without horizontal scroll — and scroll containers clip absolutely-positioned dropdown
+ *  panels by the CSS overflow spec, so this app avoids that combination rather than fight it). */
 export function BuildRow({ club, build, onChange }: BuildRowProps) {
   const category = categoryOf(club);
   const catColor = CATEGORY_COLOR[category];
@@ -27,42 +30,60 @@ export function BuildRow({ club, build, onChange }: BuildRowProps) {
     id: s.id,
     label: `${s.brand} ${s.model}`,
     sublabel: `${s.launchProfile}/${s.spinProfile}`,
+    iconKind: "shaft" as const,
+    iconColor: "#898781",
   }));
 
   return (
-    <div className="grid grid-cols-[3rem_1fr_1fr_4rem_5rem] items-center gap-2 border-b border-zinc-900 py-1.5">
-      <span className="font-numeric text-xs text-zinc-400">{club}</span>
-      <EquipmentSelect
-        options={headOptions}
-        value={build?.headId}
-        onChange={(id) => onChange({ headId: id })}
-        placeholder="Head…"
-      />
-      <EquipmentSelect
-        options={shaftOptions}
-        value={build?.shaftId}
-        onChange={(id) => onChange({ shaftId: id })}
-        placeholder="Shaft…"
-      />
-      <select
-        value={build?.shaftFlex ?? ""}
-        onChange={(e) => onChange({ shaftFlex: (e.target.value || undefined) as ShaftFlex })}
-        className="rounded border border-zinc-700 bg-zinc-900 px-1 py-1.5 text-xs text-zinc-200"
-      >
-        <option value="">Flex</option>
-        {FLEXES.map((f) => (
-          <option key={f} value={f}>
-            {f}
-          </option>
-        ))}
-      </select>
-      <input
-        type="number"
-        placeholder="g"
-        value={build?.shaftWeightGrams ?? ""}
-        onChange={(e) => onChange({ shaftWeightGrams: e.target.valueAsNumber || undefined })}
-        className="w-full rounded border border-zinc-700 bg-zinc-900 px-1.5 py-1.5 text-right font-numeric text-xs text-zinc-200"
-      />
+    <div className="grid grid-cols-1 gap-2 border-b border-zinc-900 py-2 sm:grid-cols-[3rem_1fr_1fr_4rem_5rem] sm:items-center sm:gap-2 sm:py-1.5">
+      <span className="font-numeric text-xs font-semibold text-zinc-300 sm:font-normal sm:text-zinc-400">
+        {club}
+      </span>
+      <div>
+        <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Head</span>
+        <EquipmentSelect
+          options={headOptions}
+          value={build?.headId}
+          onChange={(id) => onChange({ headId: id })}
+          placeholder="Head…"
+        />
+      </div>
+      <div>
+        <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Shaft</span>
+        <EquipmentSelect
+          options={shaftOptions}
+          value={build?.shaftId}
+          onChange={(id) => onChange({ shaftId: id })}
+          placeholder="Shaft…"
+        />
+      </div>
+      <div className="flex gap-2 sm:contents">
+        <div className="flex-1 sm:flex-none">
+          <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Flex</span>
+          <select
+            value={build?.shaftFlex ?? ""}
+            onChange={(e) => onChange({ shaftFlex: (e.target.value || undefined) as ShaftFlex })}
+            className="w-full rounded border border-zinc-700 bg-zinc-900 px-1 py-1.5 text-xs text-zinc-200"
+          >
+            <option value="">Flex</option>
+            {FLEXES.map((f) => (
+              <option key={f} value={f}>
+                {f}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="flex-1 sm:flex-none">
+          <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Weight (g)</span>
+          <input
+            type="number"
+            placeholder="g"
+            value={build?.shaftWeightGrams ?? ""}
+            onChange={(e) => onChange({ shaftWeightGrams: e.target.valueAsNumber || undefined })}
+            className="w-full rounded border border-zinc-700 bg-zinc-900 px-1.5 py-1.5 text-right font-numeric text-xs text-zinc-200"
+          />
+        </div>
+      </div>
     </div>
   );
 }

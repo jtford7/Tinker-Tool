@@ -4,6 +4,14 @@ A technical, data-driven club fitting analysis tool for golfers using launch mon
 (TrackMan or Foresight GCQuad/GC3). Dense, numerical, dark-mode by default — built for the way a
 fitter actually reads shot data, not a consumer marketing page.
 
+## Equipment product images
+
+Dropdowns can show real product photos, but this app doesn't hotlink or scrape manufacturer
+imagery (real licensing/CORS risk). Drop your own sourced images into
+`public/equipment-images/<item-id>.png` (or `.jpg`/`.webp`) — see that folder's README for the
+naming convention — and they show up automatically, falling back to a generic silhouette icon for
+anything without a photo. The folder ships empty by default.
+
 ## Stack
 
 - React + TypeScript + Vite

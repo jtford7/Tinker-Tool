@@ -1,4 +1,4 @@
-export type SilhouetteKind = "driver" | "wood" | "hybrid" | "iron" | "wedge" | "ball";
+export type SilhouetteKind = "driver" | "wood" | "hybrid" | "iron" | "wedge" | "ball" | "shaft";
 
 interface ClubSilhouetteProps {
   kind: SilhouetteKind;
@@ -62,6 +62,12 @@ const SHAPES: Record<SilhouetteKind, (color: string) => React.ReactNode> = {
       <path d="M6 18.5 8 8.6c.2-.9 1.1-1.5 2-1.2l6.6 2c1.1.3 1.4 1.7.6 2.5L11.8 18c-.5.5-1.2.7-1.9.5l-3.1-.9c-.6-.2-.9-.7-.8-1.1Z" fill={color} opacity={0.9} />
       <path d="M6 18.5c1.8.6 3.7.6 5.2-.2" stroke={color} strokeWidth={1} strokeLinecap="round" opacity={0.6} />
       <path d="M17 8 19.7 5.6" stroke={color} strokeWidth={1.2} strokeLinecap="round" />
+    </>
+  ),
+  shaft: (color) => (
+    <>
+      <path d="M5 20 19 4" stroke={color} strokeWidth={2.4} strokeLinecap="round" opacity={0.9} />
+      <path d="M15 4h4v4" stroke={color} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" opacity={0.6} />
     </>
   ),
   ball: (color) => (
