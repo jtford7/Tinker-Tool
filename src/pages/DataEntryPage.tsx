@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { useSession } from "../hooks/useSession";
 import type { useEquipmentSet } from "../hooks/useEquipmentSet";
+import { useSavedSessions } from "../hooks/useSavedSessions";
 import { ClubPicker } from "../components/ClubPicker";
 import { ClubEntryPanel } from "../components/ClubEntryPanel";
 import { UploadImport } from "../components/UploadImport";
@@ -25,6 +27,14 @@ export function DataEntryPage({ session, sessionApi, equipmentApi }: DataEntryPa
     importShots,
     addShotsToClub,
   } = sessionApi;
+  const { save } = useSavedSessions();
+  const [justSaved, setJustSaved] = useState(false);
+
+  function handleSave() {
+    save(session);
+    setJustSaved(true);
+    setTimeout(() => setJustSaved(false), 2500);
+  }
 
   return (
     <div className="p-3 sm:p-4">
@@ -50,10 +60,20 @@ export function DataEntryPage({ session, sessionApi, equipmentApi }: DataEntryPa
             className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 font-numeric text-sm text-zinc-100"
           />
         </label>
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={session.clubs.length === 0}
+          title="Save this session so it's tracked in Sessions for trend comparison"
+          className="rounded px-3 py-1.5 text-xs font-medium text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-40"
+          style={{ background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }}
+        >
+          {justSaved ? "Saved ✓" : "💾 Save session"}
+        </button>
       </div>
 
-      <UploadImport onImport={importShots} />
-      <TemplateSection onImportShots={importShots} equipmentApi={equipmentApi} />
+      <UploadImport onImport={importShots} onSaveSession={handleSave} />
+      <TemplateSection onImportShots={importShots} equipmentApi={equipmentApi} onSaveSession={handleSave} />
 
       {session.clubs.length === 0 && <GettingStarted />}
 
@@ -65,6 +85,8 @@ export function DataEntryPage({ session, sessionApi, equipmentApi }: DataEntryPa
           <ClubEntryPanel
             key={entry.id}
             entry={flagged}
+            build={equipmentApi.equipment.current.builds[entry.club]}
+            onChangeBuild={(build) => equipmentApi.updateBuild("current", entry.club, build)}
             onAddShot={() => addShot(entry.id)}
             onRemoveShot={(shotId) => removeShot(entry.id, shotId)}
             onRemoveClub={() => removeClub(entry.id)}

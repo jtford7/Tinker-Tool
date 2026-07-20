@@ -20,9 +20,10 @@ const ACCEPTED_EXT: Record<Source, string> = {
 
 interface UploadImportProps {
   onImport: (imports: { club: ClubType; shots: ShotEntry[] }[]) => void;
+  onSaveSession: () => void;
 }
 
-export function UploadImport({ onImport }: UploadImportProps) {
+export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
   const [source, setSource] = useState<Source>("trackman");
   const [parsed, setParsed] = useState<ParsedClub[] | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -30,11 +31,14 @@ export function UploadImport({ onImport }: UploadImportProps) {
   const [loading, setLoading] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [justImported, setJustImported] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   async function handleFile(file: File) {
     setError(null);
     setLoading(true);
     setFileName(file.name);
+    setJustImported(false);
     try {
       const ext = file.name.toLowerCase().split(".").pop();
       let result: { clubs: ParsedClub[]; warnings: string[] };
@@ -83,6 +87,8 @@ export function UploadImport({ onImport }: UploadImportProps) {
     setParsed(null);
     setWarnings([]);
     setFileName(null);
+    setSaved(false);
+    setJustImported(true);
   }
 
   return (
@@ -152,6 +158,22 @@ export function UploadImport({ onImport }: UploadImportProps) {
         <p className="mt-2 rounded border border-red-800 bg-red-950/30 px-2 py-1.5 text-xs text-red-300">
           {error}
         </p>
+      )}
+
+      {justImported && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 rounded border border-emerald-800 bg-emerald-950/30 px-2 py-1.5">
+          <p className="text-xs text-emerald-300">Imported into the session below.</p>
+          <button
+            type="button"
+            onClick={() => {
+              onSaveSession();
+              setSaved(true);
+            }}
+            className="rounded border border-emerald-700 px-2 py-1 text-[10px] font-medium text-emerald-200 hover:bg-emerald-900"
+          >
+            {saved ? "Saved ✓" : "💾 Save session for comparison"}
+          </button>
+        </div>
       )}
 
       {parsed && (

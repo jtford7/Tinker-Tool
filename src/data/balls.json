@@ -1,7 +1,7 @@
 [
   { "id": "titleist-provx", "brand": "Titleist", "model": "Pro V1x", "compression": 100, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
-  { "id": "titleist-prov1", "brand": "Titleist", "model": "Pro V1", "compression": 87, "driverSpinTendency": "low", "shortGameSpinTendency": "high" },
-  { "id": "titleist-prov1-left-dash", "brand": "Titleist", "model": "Pro V1 Left Dash", "compression": 87, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "titleist-prov1", "brand": "Titleist", "model": "Pro V1", "compression": 87, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "titleist-prov1-left-dash", "brand": "Titleist", "model": "Pro V1 Left Dash", "compression": 87, "driverSpinTendency": "low", "shortGameSpinTendency": "high" },
   { "id": "titleist-avx", "brand": "Titleist", "model": "AVX", "compression": 80, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
   { "id": "tm-tp5x", "brand": "TaylorMade", "model": "TP5x", "compression": 97, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
   { "id": "tm-tp5", "brand": "TaylorMade", "model": "TP5", "compression": 85, "driverSpinTendency": "low", "shortGameSpinTendency": "high" },

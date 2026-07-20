@@ -1,16 +1,20 @@
 import type { ClubEntry, ShotEntry, ShotMetrics } from "../types/shot";
 import { METRIC_COLUMNS, METRIC_LABELS, METRIC_UNITS } from "../types/shot";
 import { categoryOf } from "../types/club";
+import type { ClubBuild } from "../types/equipment";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { NumberCell } from "./NumberCell";
 import { computeClubStats } from "../lib/aggregate";
 import { round } from "../lib/stats";
 import { PasteImport } from "./PasteImport";
+import { BuildRow } from "./BuildRow";
 
 const COLUMNS: (keyof ShotMetrics)[] = METRIC_COLUMNS;
 
 interface ClubEntryPanelProps {
   entry: ClubEntry;
+  build?: ClubBuild;
+  onChangeBuild: (build: Partial<ClubBuild>) => void;
   onAddShot: () => void;
   onRemoveShot: (shotId: string) => void;
   onRemoveClub: () => void;
@@ -22,6 +26,8 @@ interface ClubEntryPanelProps {
 
 export function ClubEntryPanel({
   entry,
+  build,
+  onChangeBuild,
   onAddShot,
   onRemoveShot,
   onRemoveClub,
@@ -66,6 +72,10 @@ export function ClubEntryPanel({
             Remove club
           </button>
         </div>
+      </div>
+
+      <div className="px-3">
+        <BuildRow club={entry.club} build={build} onChange={onChangeBuild} />
       </div>
 
       <div className="overflow-x-auto">

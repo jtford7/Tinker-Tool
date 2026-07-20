@@ -8,14 +8,16 @@ import { parseTemplate } from "../lib/template/parseTemplate";
 interface TemplateSectionProps {
   onImportShots: (imports: { club: ClubType; shots: ShotEntry[] }[]) => void;
   equipmentApi: ReturnType<typeof useEquipmentSet>;
+  onSaveSession: () => void;
 }
 
-export function TemplateSection({ onImportShots, equipmentApi }: TemplateSectionProps) {
+export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: TemplateSectionProps) {
   const [downloading, setDownloading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
 
   async function handleDownload() {
     setDownloading(true);
@@ -31,6 +33,7 @@ export function TemplateSection({ onImportShots, equipmentApi }: TemplateSection
   async function handleUpload(file: File) {
     setError(null);
     setSummary(null);
+    setSaved(false);
     setUploading(true);
     try {
       const result = await parseTemplate(file);
@@ -102,9 +105,19 @@ export function TemplateSection({ onImportShots, equipmentApi }: TemplateSection
         </p>
       )}
       {summary && (
-        <p className="mt-2 rounded border border-emerald-800 bg-emerald-950/30 px-2 py-1.5 text-xs text-emerald-300">
-          {summary}
-        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-2 rounded border border-emerald-800 bg-emerald-950/30 px-2 py-1.5">
+          <p className="text-xs text-emerald-300">{summary}</p>
+          <button
+            type="button"
+            onClick={() => {
+              onSaveSession();
+              setSaved(true);
+            }}
+            className="rounded border border-emerald-700 px-2 py-1 text-[10px] font-medium text-emerald-200 hover:bg-emerald-900"
+          >
+            {saved ? "Saved ✓" : "💾 Save session for comparison"}
+          </button>
+        </div>
       )}
       {warnings.length > 0 && (
         <div className="mt-2 space-y-1">
