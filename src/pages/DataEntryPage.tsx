@@ -1,16 +1,19 @@
 import { useSession } from "../hooks/useSession";
+import type { useEquipmentSet } from "../hooks/useEquipmentSet";
 import { ClubPicker } from "../components/ClubPicker";
 import { ClubEntryPanel } from "../components/ClubEntryPanel";
 import { UploadImport } from "../components/UploadImport";
+import { TemplateSection } from "../components/TemplateSection";
 import { flagOutliers } from "../lib/aggregate";
 import type { Session } from "../types/shot";
 
 interface DataEntryPageProps {
   session: Session;
   sessionApi: ReturnType<typeof useSession>;
+  equipmentApi: ReturnType<typeof useEquipmentSet>;
 }
 
-export function DataEntryPage({ session, sessionApi }: DataEntryPageProps) {
+export function DataEntryPage({ session, sessionApi, equipmentApi }: DataEntryPageProps) {
   const {
     addClub,
     removeClub,
@@ -50,6 +53,7 @@ export function DataEntryPage({ session, sessionApi }: DataEntryPageProps) {
       </div>
 
       <UploadImport onImport={importShots} />
+      <TemplateSection onImportShots={importShots} equipmentApi={equipmentApi} />
 
       {session.clubs.length === 0 && <GettingStarted />}
 

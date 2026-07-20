@@ -54,7 +54,11 @@ function App() {
 
       <main className="flex-1 bg-zinc-950">
         {tab === "Data Entry" && (
-          <DataEntryPage session={sessionApi.session} sessionApi={sessionApi} />
+          <DataEntryPage
+            session={sessionApi.session}
+            sessionApi={sessionApi}
+            equipmentApi={equipmentApi}
+          />
         )}
         {tab === "Equipment" && (
           <EquipmentPage
