@@ -20,14 +20,7 @@ function App() {
       <header className="no-print sticky top-0 z-10 border-b border-zinc-800 bg-zinc-950/90 px-3 py-2 backdrop-blur sm:px-4 sm:py-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
-            <span
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black text-zinc-950 sm:h-8 sm:w-8 sm:text-sm"
-              style={{
-                background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))",
-              }}
-            >
-              TT
-            </span>
+            <img src="/favicon.svg" alt="Tinker Tool" className="h-7 w-7 shrink-0 rounded-lg sm:h-8 sm:w-8" />
             <div className="min-w-0">
               <h1 className="truncate text-base font-bold tracking-tight text-zinc-100 sm:text-lg">
                 Tinker Tool
