@@ -4,9 +4,10 @@ import { DataEntryPage } from "./pages/DataEntryPage";
 import { EquipmentPage } from "./pages/EquipmentPage";
 import { ReportPage } from "./pages/ReportPage";
 import { SessionsPage } from "./pages/SessionsPage";
+import { FitterPage } from "./pages/FitterPage";
 import { useEquipmentSet } from "./hooks/useEquipmentSet";
 
-const TABS = ["Data Entry", "Equipment", "Report", "Sessions"] as const;
+const TABS = ["Data Entry", "Equipment", "Fitter", "Report", "Sessions"] as const;
 type Tab = (typeof TABS)[number];
 
 function App() {
@@ -68,6 +69,9 @@ function App() {
             equipmentApi={equipmentApi}
             session={sessionApi.session}
           />
+        )}
+        {tab === "Fitter" && (
+          <FitterPage session={sessionApi.session} equipment={equipmentApi.equipment} />
         )}
         {tab === "Report" && (
           <ReportPage session={sessionApi.session} equipment={equipmentApi.equipment} />

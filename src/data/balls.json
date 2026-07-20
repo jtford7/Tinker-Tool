@@ -19,5 +19,20 @@
   { "id": "snell-mtb-x", "brand": "Snell", "model": "MTB-X", "compression": 95, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
   { "id": "kirkland-signature-v3", "brand": "Kirkland Signature", "model": "Performance +V3", "compression": 90, "driverSpinTendency": "mid", "shortGameSpinTendency": "mid" },
   { "id": "titleist-tour-speed", "brand": "Titleist", "model": "Tour Speed", "compression": 92, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
-  { "id": "callaway-chrome-soft-x", "brand": "Callaway", "model": "Chrome Soft X", "compression": 92, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" }
+  { "id": "callaway-chrome-soft-x", "brand": "Callaway", "model": "Chrome Soft X", "compression": 92, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "bridgestone-tour-bxs", "brand": "Bridgestone", "model": "Tour B XS", "compression": 92, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "tm-tour-response", "brand": "TaylorMade", "model": "Tour Response", "compression": 80, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "titleist-velocity", "brand": "Titleist", "model": "Velocity", "compression": 100, "driverSpinTendency": "low", "shortGameSpinTendency": "low" },
+  { "id": "callaway-supersoft", "brand": "Callaway", "model": "Supersoft", "compression": 38, "driverSpinTendency": "low", "shortGameSpinTendency": "low" },
+  { "id": "callaway-erc-soft", "brand": "Callaway", "model": "ERC Soft", "compression": 60, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "srixon-qstar-tour", "brand": "Srixon", "model": "Q-Star Tour", "compression": 75, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "srixon-distance", "brand": "Srixon", "model": "Distance", "compression": 88, "driverSpinTendency": "low", "shortGameSpinTendency": "low" },
+  { "id": "maxfli-tour-x", "brand": "Maxfli", "model": "Tour X", "compression": 100, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "maxfli-tour", "brand": "Maxfli", "model": "Tour", "compression": 90, "driverSpinTendency": "low", "shortGameSpinTendency": "high" },
+  { "id": "cut-blue", "brand": "Cut", "model": "Blue", "compression": 90, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "cut-grey", "brand": "Cut", "model": "Grey", "compression": 75, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "oncore-vero-x1", "brand": "OnCore", "model": "Vero X1", "compression": 95, "driverSpinTendency": "mid", "shortGameSpinTendency": "high" },
+  { "id": "volvik-vivid", "brand": "Volvik", "model": "Vivid", "compression": 65, "driverSpinTendency": "low", "shortGameSpinTendency": "mid" },
+  { "id": "wilson-duo-soft", "brand": "Wilson", "model": "Duo Soft+", "compression": 35, "driverSpinTendency": "low", "shortGameSpinTendency": "low" },
+  { "id": "pinnacle-soft", "brand": "Pinnacle", "model": "Soft", "compression": 70, "driverSpinTendency": "low", "shortGameSpinTendency": "low" }
 ]

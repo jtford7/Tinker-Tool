@@ -29,6 +29,7 @@ export function UploadImport({ onImport }: UploadImportProps) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
 
   async function handleFile(file: File) {
     setError(null);
@@ -47,7 +48,7 @@ export function UploadImport({ onImport }: UploadImportProps) {
       } else if (source === "foresight" && ext === "pdf") {
         throw new Error("Foresight PDF import isn't built yet — no sample export was available to match the layout against. Try a CSV/XLSX export instead.");
       } else {
-        throw new Error(`Unsupported file type "${ext}" for ${source === "trackman" ? "TrackMan" : "Foresight"}.`);
+        throw new Error(`Unsupported file type "${ext}" for ${source === "trackman" ? "TrackMan" : "Foresight"}. Expected ${ACCEPTED_EXT[source]}.`);
       }
 
       setParsed(result.clubs);
@@ -58,6 +59,13 @@ export function UploadImport({ onImport }: UploadImportProps) {
     } finally {
       setLoading(false);
     }
+  }
+
+  function onDrop(e: React.DragEvent<HTMLLabelElement>) {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) handleFile(file);
   }
 
   function updateMapping(index: number, club: ClubType) {
@@ -80,8 +88,9 @@ export function UploadImport({ onImport }: UploadImportProps) {
   return (
     <div className="mb-4 rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-zinc-100">Import from file</h3>
-        <div className="flex flex-wrap items-center gap-2">
+        <h3 className="text-sm font-semibold text-zinc-100">Import shot data</h3>
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-zinc-500">Source:</span>
           <select
             value={source}
             onChange={(e) => setSource(e.target.value as Source)}
@@ -90,30 +99,49 @@ export function UploadImport({ onImport }: UploadImportProps) {
             <option value="trackman">TrackMan</option>
             <option value="foresight">Foresight</option>
           </select>
-          <label className="cursor-pointer rounded bg-purple-600/80 px-2 py-1 text-xs text-white hover:bg-purple-600">
-            {loading ? "Parsing…" : "Choose file…"}
-            <input
-              type="file"
-              accept={ACCEPTED_EXT[source]}
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) handleFile(file);
-                e.target.value = "";
-              }}
-            />
-          </label>
         </div>
       </div>
 
+      <label
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={onDrop}
+        className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors ${
+          isDragging
+            ? "border-[var(--cat-driver)] bg-[color-mix(in_oklab,var(--cat-driver)_10%,transparent)]"
+            : "border-zinc-700 hover:border-zinc-600 hover:bg-zinc-900/60"
+        }`}
+      >
+        <span className="text-2xl" aria-hidden="true">
+          ⇪
+        </span>
+        <span className="text-sm font-medium text-zinc-200">
+          {loading ? "Parsing…" : "Drop a file here, or click to browse"}
+        </span>
+        <span className="text-[10px] text-zinc-500">{ACCEPTED_EXT[source]}</span>
+        <input
+          type="file"
+          accept={ACCEPTED_EXT[source]}
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) handleFile(file);
+            e.target.value = "";
+          }}
+        />
+      </label>
+
       {source === "trackman" ? (
-        <p className="text-xs text-zinc-500">
+        <p className="mt-2 text-xs text-zinc-500">
           TrackMan Report PDF and full-session CSV/XLSX are supported, verified against real
           sample exports. Iron/wedge club-name spelling in the CSV/XLSX path is inferred from the
           PDF report's naming convention (not confirmed against a real multi-club file).
         </p>
       ) : (
-        <p className="text-xs text-amber-400">
+        <p className="mt-2 text-xs text-amber-400">
           ⚠️ Foresight CSV/XLSX support is best-effort and unverified — no real Foresight export
           was available to build against, so the column layout is reconstructed from secondhand
           descriptions. Double-check results carefully, and send a real export to fix this.
@@ -140,39 +168,41 @@ export function UploadImport({ onImport }: UploadImportProps) {
               ))}
             </div>
           )}
-          <table className="w-full text-xs">
-            <thead>
-              <tr className="border-b border-zinc-700 text-zinc-500">
-                <th className="px-2 py-1 text-left font-normal">Detected Club</th>
-                <th className="px-2 py-1 text-left font-normal">Maps To</th>
-                <th className="px-2 py-1 text-left font-normal">Shots</th>
-              </tr>
-            </thead>
-            <tbody>
-              {parsed.map((c, i) => (
-                <tr key={i} className="border-b border-zinc-900">
-                  <td className="px-2 py-1.5 font-numeric text-zinc-300">{c.rawName}</td>
-                  <td className="px-2 py-1.5">
-                    <select
-                      value={c.club ?? ""}
-                      onChange={(e) => updateMapping(i, e.target.value as ClubType)}
-                      className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-1 font-numeric text-xs text-zinc-200"
-                    >
-                      <option value="" disabled>
-                        Unmapped
-                      </option>
-                      {CLUB_TYPES.map((ct) => (
-                        <option key={ct} value={ct}>
-                          {ct}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td className="px-2 py-1.5 font-numeric text-zinc-400">{c.shots.length}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[400px] text-xs">
+              <thead>
+                <tr className="border-b border-zinc-700 text-zinc-500">
+                  <th className="px-2 py-1 text-left font-normal">Detected Club</th>
+                  <th className="px-2 py-1 text-left font-normal">Maps To</th>
+                  <th className="px-2 py-1 text-left font-normal">Shots</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {parsed.map((c, i) => (
+                  <tr key={i} className="border-b border-zinc-900">
+                    <td className="px-2 py-1.5 font-numeric text-zinc-300">{c.rawName}</td>
+                    <td className="px-2 py-1.5">
+                      <select
+                        value={c.club ?? ""}
+                        onChange={(e) => updateMapping(i, e.target.value as ClubType)}
+                        className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-1 font-numeric text-xs text-zinc-200"
+                      >
+                        <option value="" disabled>
+                          Unmapped
+                        </option>
+                        {CLUB_TYPES.map((ct) => (
+                          <option key={ct} value={ct}>
+                            {ct}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td className="px-2 py-1.5 font-numeric text-zinc-400">{c.shots.length}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div className="mt-3 flex gap-2">
             <button
               type="button"

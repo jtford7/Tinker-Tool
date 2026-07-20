@@ -12,6 +12,12 @@ export interface HeadSpec {
   year?: number;
   loftOptions?: number[]; // available lofts, deg
   image?: string; // path under /equipment-images/, falls back to category silhouette
+  /** Fitting-relevant tendencies, relative to the field of clubs in that category/year — used by
+   *  the fitter recommendation engine. Optional since older/niche entries may not have it filled in. */
+  spinTendency?: LaunchSpinProfile;
+  launchTendency?: LaunchSpinProfile;
+  forgiveness?: LaunchSpinProfile; // low = compact/players, high = max-forgiveness/game-improvement
+  workability?: LaunchSpinProfile; // low = low-workability/max forgiveness, high = shapeable/players
 }
 
 export interface ShaftSpec {
@@ -19,6 +25,7 @@ export interface ShaftSpec {
   brand: string;
   model: string;
   category: "wood" | "iron"; // driver/wood shafts vs iron shafts (weight/torque ranges differ)
+  year?: number;
   flexOptions: ShaftFlex[];
   weightRangeGrams: [number, number];
   torqueRangeDeg: [number, number];

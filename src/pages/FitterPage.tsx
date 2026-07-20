@@ -1,0 +1,137 @@
+import { useMemo, useState } from "react";
+import type { Session } from "../types/shot";
+import type { EquipmentSet } from "../types/equipment";
+import { CLUB_TYPES, categoryOf, type ClubType } from "../types/club";
+import { DEFAULT_INTAKE, type FitterIntake } from "../types/fitter";
+import { computeFittingNeeds } from "../lib/fitter/needs";
+import { scoreBalls, scoreHeads, scoreShafts } from "../lib/fitter/scoreEquipment";
+import { computeClubStats, flagOutliers } from "../lib/aggregate";
+import { findBall, findHead, findShaft } from "../data/equipment";
+import { CATEGORY_COLOR } from "../lib/categoryColor";
+import { IntakeForm } from "../components/fitter/IntakeForm";
+import { ScoredList } from "../components/fitter/ScoredList";
+
+interface FitterPageProps {
+  session: Session;
+  equipment: EquipmentSet;
+}
+
+export function FitterPage({ session, equipment }: FitterPageProps) {
+  const [intake, setIntake] = useState<FitterIntake>(DEFAULT_INTAKE);
+  const clubsWithData = useMemo(() => new Set(session.clubs.map((c) => c.club)), [session.clubs]);
+  const [selectedClub, setSelectedClub] = useState<ClubType>(
+    session.clubs[0]?.club ?? "Driver",
+  );
+
+  const stats = useMemo(() => {
+    const entry = session.clubs.find((c) => c.club === selectedClub);
+    if (!entry) return null;
+    return computeClubStats({ ...entry, shots: flagOutliers(entry.shots) });
+  }, [session.clubs, selectedClub]);
+
+  const needs = useMemo(
+    () => computeFittingNeeds(selectedClub, stats, intake),
+    [selectedClub, stats, intake],
+  );
+
+  const category = categoryOf(selectedClub);
+  const catColor = CATEGORY_COLOR[category];
+
+  const shaftOptions = useMemo(() => scoreShafts(category, needs), [category, needs]);
+  const headOptions = useMemo(() => scoreHeads(category, needs, intake), [category, needs, intake]);
+  const ballOptions = useMemo(
+    () => scoreBalls(intake, needs.clubSpeed, needs.spinDelta),
+    [intake, needs.clubSpeed, needs.spinDelta],
+  );
+
+  const currentBuild = equipment.current.builds[selectedClub];
+  const currentShaft = findShaft(currentBuild?.shaftId);
+  const currentHead = findHead(currentBuild?.headId);
+  const currentBall = findBall(equipment.current.ballId);
+
+  return (
+    <div className="space-y-6 p-3 sm:p-4">
+      <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+        <h2 className="mb-1 text-sm font-semibold text-zinc-100">Data Fitter</h2>
+        <p className="mb-3 text-xs text-zinc-500">
+          Recommends a shaft, head, and ball per club — using your measured launch monitor data
+          where it's available, and these questions to fill the gaps or confirm what the numbers
+          say. Works with a club that has no data at all, using the questionnaire alone.
+        </p>
+        <IntakeForm intake={intake} onChange={setIntake} />
+      </section>
+
+      <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+        <div className="mb-2 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-zinc-100">Club to fit</h3>
+          <select
+            value={selectedClub}
+            onChange={(e) => setSelectedClub(e.target.value as ClubType)}
+            className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 font-numeric text-xs text-zinc-200"
+          >
+            {CLUB_TYPES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+                {clubsWithData.has(c) ? " (has data)" : ""}
+              </option>
+            ))}
+          </select>
+        </div>
+        <p className="text-xs text-zinc-500">
+          {stats
+            ? `Using your measured session data for ${selectedClub} (median club speed ${stats.clubSpeed.n ? Math.round(stats.clubSpeed.median) + "mph" : "n/a"}).`
+            : `No session data for ${selectedClub} — recommendations are based on the questionnaire only.`}
+        </p>
+        {(currentShaft || currentHead || currentBall) && (
+          <p className="mt-1 text-xs text-zinc-500">
+            Currently gaming: {currentHead ? `${currentHead.brand} ${currentHead.model}` : "no head set"} /{" "}
+            {currentShaft ? `${currentShaft.brand} ${currentShaft.model}` : "no shaft set"} /{" "}
+            {currentBall ? `${currentBall.brand} ${currentBall.model}` : "no ball set"} — set these on the
+            Equipment tab.
+          </p>
+        )}
+      </section>
+
+      {needs.reasons.length > 0 && (
+        <section className="rounded-lg border-l-4 bg-zinc-900/40 p-3" style={{ borderLeftColor: catColor.hex }}>
+          <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-400">
+            What's driving this recommendation
+          </h3>
+          <ul className="space-y-1 text-xs text-zinc-300">
+            {needs.reasons.map((r, i) => (
+              <li key={i}>• {r}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+          <ScoredList
+            title={`Shaft — ${selectedClub}`}
+            options={shaftOptions}
+            accentColor={catColor.hex}
+            currentId={currentShaft?.id}
+          />
+        </div>
+        <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+          <ScoredList
+            title={`Head — ${selectedClub}`}
+            options={headOptions}
+            accentColor={catColor.hex}
+            currentId={currentHead?.id}
+          />
+        </div>
+        <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+          <ScoredList title="Ball" options={ballOptions} accentColor={catColor.hex} currentId={currentBall?.id} />
+        </div>
+      </section>
+
+      <p className="text-[10px] text-zinc-600">
+        Directional recommendations based on published equipment profiles and general fitting
+        conventions, not a guarantee — an actual fitting session with the physical clubs is the only
+        way to confirm a combination works for your swing.
+      </p>
+    </div>
+  );
+}

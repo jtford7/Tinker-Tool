@@ -1,0 +1,117 @@
+import type { FitterIntake, FlightPreference, MissTendency, Priority, SkillLevel } from "../../types/fitter";
+
+interface IntakeFormProps {
+  intake: FitterIntake;
+  onChange: (intake: FitterIntake) => void;
+}
+
+const PRIORITIES: { value: Priority; label: string }[] = [
+  { value: "distance", label: "Distance" },
+  { value: "accuracy", label: "Accuracy / dispersion" },
+  { value: "forgiveness", label: "Forgiveness on mis-hits" },
+  { value: "workability", label: "Workability / shot-shaping" },
+  { value: "feel", label: "Feel around the greens" },
+];
+
+const SKILL_LEVELS: { value: SkillLevel; label: string }[] = [
+  { value: "beginner", label: "Beginner" },
+  { value: "intermediate", label: "Intermediate" },
+  { value: "advanced", label: "Advanced" },
+  { value: "tour", label: "Tour / elite" },
+];
+
+const MISS_TENDENCIES: { value: MissTendency; label: string }[] = [
+  { value: "straight", label: "Mostly straight" },
+  { value: "slice", label: "Slice / leaks right" },
+  { value: "hook", label: "Hook / leaks left" },
+  { value: "inconsistent", label: "Inconsistent, all over" },
+];
+
+const FLIGHT_PREFS: { value: FlightPreference; label: string }[] = [
+  { value: "same", label: "Happy with current flight" },
+  { value: "higher", label: "Want it higher" },
+  { value: "lower", label: "Want it lower" },
+];
+
+export function IntakeForm({ intake, onChange }: IntakeFormProps) {
+  function set<K extends keyof FitterIntake>(key: K, value: FitterIntake[K]) {
+    onChange({ ...intake, [key]: value });
+  }
+
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <Field label="What matters most right now?">
+        <select
+          value={intake.priority}
+          onChange={(e) => set("priority", e.target.value as Priority)}
+          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200"
+        >
+          {PRIORITIES.map((p) => (
+            <option key={p.value} value={p.value}>
+              {p.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Skill level">
+        <select
+          value={intake.skillLevel}
+          onChange={(e) => set("skillLevel", e.target.value as SkillLevel)}
+          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200"
+        >
+          {SKILL_LEVELS.map((s) => (
+            <option key={s.value} value={s.value}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Typical miss">
+        <select
+          value={intake.missTendency}
+          onChange={(e) => set("missTendency", e.target.value as MissTendency)}
+          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200"
+        >
+          {MISS_TENDENCIES.map((m) => (
+            <option key={m.value} value={m.value}>
+              {m.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Ball flight">
+        <select
+          value={intake.flightPreference}
+          onChange={(e) => set("flightPreference", e.target.value as FlightPreference)}
+          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200"
+        >
+          {FLIGHT_PREFS.map((f) => (
+            <option key={f.value} value={f.value}>
+              {f.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <div className="sm:col-span-2">
+        <Field label="Anything else worth knowing? (optional)">
+          <textarea
+            value={intake.notes}
+            onChange={(e) => set("notes", e.target.value)}
+            rows={2}
+            placeholder="e.g. plays in windy conditions, recovering from an injury, wants to carry one less club…"
+            className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200 focus:border-purple-400 focus:outline-none"
+          />
+        </Field>
+      </div>
+    </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-[10px] uppercase text-zinc-500">{label}</span>
+      {children}
+    </label>
+  );
+}

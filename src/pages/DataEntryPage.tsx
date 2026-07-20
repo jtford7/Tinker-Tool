@@ -25,33 +25,35 @@ export function DataEntryPage({ session, sessionApi }: DataEntryPageProps) {
 
   return (
     <div className="p-3 sm:p-4">
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <input
-          value={session.name}
-          onChange={(e) =>
-            sessionApi.setSession((s) => ({ ...s, name: e.target.value }))
-          }
-          className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-sm text-zinc-100"
-        />
-        <input
-          type="date"
-          value={session.date}
-          onChange={(e) =>
-            sessionApi.setSession((s) => ({ ...s, date: e.target.value }))
-          }
-          className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 font-numeric text-sm text-zinc-100"
-        />
+      <div className="mb-4 flex flex-wrap items-end gap-3">
+        <label className="block">
+          <span className="mb-1 block text-[10px] uppercase text-zinc-500">Session name</span>
+          <input
+            value={session.name}
+            onChange={(e) =>
+              sessionApi.setSession((s) => ({ ...s, name: e.target.value }))
+            }
+            className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-sm text-zinc-100"
+          />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-[10px] uppercase text-zinc-500">Date</span>
+          <input
+            type="date"
+            value={session.date}
+            onChange={(e) =>
+              sessionApi.setSession((s) => ({ ...s, date: e.target.value }))
+            }
+            className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 font-numeric text-sm text-zinc-100"
+          />
+        </label>
       </div>
 
       <UploadImport onImport={importShots} />
 
-      <ClubPicker existing={session.clubs.map((c) => c.club)} onAdd={addClub} />
+      {session.clubs.length === 0 && <GettingStarted />}
 
-      {session.clubs.length === 0 && (
-        <p className="text-sm text-zinc-500">
-          Add a club above to start entering shot data.
-        </p>
-      )}
+      <ClubPicker existing={session.clubs.map((c) => c.club)} onAdd={addClub} />
 
       {session.clubs.map((entry) => {
         const flagged = { ...entry, shots: flagOutliers(entry.shots) };
@@ -69,6 +71,45 @@ export function DataEntryPage({ session, sessionApi }: DataEntryPageProps) {
           />
         );
       })}
+    </div>
+  );
+}
+
+const STEPS = [
+  {
+    color: "var(--cat-driver)",
+    title: "Get shot data in",
+    body: "Drop a TrackMan/Foresight file above, paste a block from a spreadsheet into any club's table, or just add a club below and type numbers in by hand.",
+  },
+  {
+    color: "var(--cat-wood)",
+    title: "Set equipment",
+    body: "On the Equipment tab, tell it what you're currently gaming — and optionally a candidate build you're considering — from the seeded 2017–2025 database.",
+  },
+  {
+    color: "var(--cat-iron)",
+    title: "Get recommendations",
+    body: "The Report tab flags what's off in your current setup with the math shown. The Fitter tab goes further — it recommends specific shafts/heads/balls, even for a club with no data yet.",
+  },
+];
+
+function GettingStarted() {
+  return (
+    <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {STEPS.map((step, i) => (
+        <div key={step.title} className="rounded-lg border-l-4 bg-zinc-900/40 p-3" style={{ borderLeftColor: step.color }}>
+          <div className="mb-1 flex items-center gap-2">
+            <span
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-zinc-950"
+              style={{ backgroundColor: step.color }}
+            >
+              {i + 1}
+            </span>
+            <h3 className="text-xs font-semibold text-zinc-100">{step.title}</h3>
+          </div>
+          <p className="text-xs text-zinc-400">{step.body}</p>
+        </div>
+      ))}
     </div>
   );
 }

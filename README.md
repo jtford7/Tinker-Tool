@@ -75,6 +75,41 @@ Built per the project spec's stated build order:
   and the equipment grid's overflow behavior; verified at phone (390px) and tablet (768px) widths
   with no page-level horizontal overflow.
 
+## Equipment database (heads/shafts/balls, 2017–2025)
+
+Substantially expanded to ~300 heads, ~65 shafts, and ~35 balls covering major flagship releases
+per year per brand across that range (TaylorMade, Titleist, Callaway, Ping, Cobra, Mizuno, Srixon,
+PXG, Honma, Wilson, Tour Edge, Miura for heads; Fujikura, Mitsubishi, Project X, Graphite Design,
+KBS, True Temper, Aldila, UST Mamiya, Oban, Accra, Aerotech, NS Pro for shafts; all major ball
+brands). This is a hand-curated static dataset, not a live product API — it covers each brand's
+notable yearly releases, not every loft/color/limited-run SKU a real fitter database would have.
+Heads carry fitting-relevant tendency tags (spin/launch/forgiveness/workability) that drive the
+Fitter recommendation engine below.
+
+## Data Fitter
+
+A new **Fitter** tab: pick a club (with or without measured shot data — it works from the
+questionnaire alone if there's none), answer a short intake (priority, skill level, typical miss,
+ball-flight preference), and it recommends a specific shaft, head, and ball with the reasoning
+shown for each. When measured data exists, it's the primary signal (e.g. "measured spin is above
+your window, needs a lower-spin build"); the questionnaire fills the gap or nudges the target
+otherwise. It also reads whatever's set as "currently gaming" on the Equipment tab and flags it
+inline next to the recommendations. Scoring lives in `src/lib/fitter/` (`needs.ts` combines
+measured data + intake into target weight/flex/spin/launch deltas; `scoreEquipment.ts` ranks the
+database against those targets).
+
+While building this, found and fixed a real bug it exposed: a freshly-added club with an unfilled
+shot row (defaults to 0 for every field, as an editable placeholder) was being treated as genuine
+"0 mph" measured data by the stats/analysis engine — now such placeholder rows are excluded until
+real numbers are entered.
+
+## UX pass
+
+- **Drag-and-drop file upload**, alongside the existing click-to-browse, with a proper dropzone.
+- **Getting-started steps** shown on Data Entry until the first club is added, explaining the
+  Import → Equipment → Fitter/Report flow.
+- Labeled session name/date fields (previously bare inputs).
+
 ## Development
 
 ```bash
@@ -95,11 +130,13 @@ src/
                  paste-from-spreadsheet) + shared tabular-grid engine + club-name normalization
   data/          Seeded equipment JSON (heads, shafts, balls) + lookup helpers
   hooks/         Session, equipment-set, and saved-sessions (localStorage) state
+    fitter/      Data Fitter recommendation engine (needs computation + equipment scoring)
   components/    Reusable UI pieces (entry table cells, equipment selects, flag badges,
                  upload/preview, paste-import, what-if sliders)
     charts/      SVG line/dispersion charts, hand-built per the dataviz design skill
     icons/       Generic club/ball silhouette icons
-  pages/         Data Entry / Equipment / Report / Sessions tabs
+    fitter/      Intake questionnaire + scored-recommendation list components
+  pages/         Data Entry / Equipment / Fitter / Report / Sessions tabs
 ```
 
 ## Notes on the analysis engine

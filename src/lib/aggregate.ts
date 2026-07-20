@@ -31,9 +31,16 @@ export function flagOutliers(shots: ShotEntry[]): ShotEntry[] {
   });
 }
 
-/** Median + std dev per metric across non-excluded shots for a club. */
+/** A freshly-added shot row defaults every field to 0 as an editable placeholder — that's not a
+ *  real measurement (no real shot has zero ball speed, club speed, and carry simultaneously), so
+ *  it shouldn't be counted as "0 mph" data by the analysis/fitter engines until the user fills it in. */
+function isUnfilledPlaceholder(shot: ShotEntry): boolean {
+  return shot.metrics.ballSpeed === 0 && shot.metrics.clubSpeed === 0 && shot.metrics.carryDistance === 0;
+}
+
+/** Median + std dev per metric across non-excluded, filled-in shots for a club. */
 export function computeClubStats(club: ClubEntry): ClubStats | null {
-  const included = club.shots.filter((s) => !s.excluded);
+  const included = club.shots.filter((s) => !s.excluded && !isUnfilledPlaceholder(s));
   if (included.length === 0) return null;
 
   const stats = {} as ClubStats;
