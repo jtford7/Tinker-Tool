@@ -1,8 +1,10 @@
 import type { FitterIntake, FlightPreference, MissTendency, Priority, SkillLevel } from "../../types/fitter";
+import type { Handedness } from "../../hooks/useHandedness";
 
 interface IntakeFormProps {
   intake: FitterIntake;
   onChange: (intake: FitterIntake) => void;
+  handedness: Handedness;
 }
 
 const PRIORITIES: { value: Priority; label: string }[] = [
@@ -20,23 +22,30 @@ const SKILL_LEVELS: { value: SkillLevel; label: string }[] = [
   { value: "tour", label: "Tour / elite" },
 ];
 
-const MISS_TENDENCIES: { value: MissTendency; label: string }[] = [
-  { value: "straight", label: "Mostly straight" },
-  { value: "slice", label: "Slice / leaks right" },
-  { value: "hook", label: "Hook / leaks left" },
-  { value: "inconsistent", label: "Inconsistent, all over" },
-];
-
 const FLIGHT_PREFS: { value: FlightPreference; label: string }[] = [
   { value: "same", label: "Happy with current flight" },
   { value: "higher", label: "Want it higher" },
   { value: "lower", label: "Want it lower" },
 ];
 
-export function IntakeForm({ intake, onChange }: IntakeFormProps) {
+/** A slice/hook curves opposite ways for a left-handed golfer than a right-handed one — the
+ *  wording has to match the golfer's dexterity, not just the club-speed/spin numbers. */
+function missTendencies(handedness: Handedness): { value: MissTendency; label: string }[] {
+  const sliceSide = handedness === "right" ? "right" : "left";
+  const hookSide = handedness === "right" ? "left" : "right";
+  return [
+    { value: "straight", label: "Mostly straight" },
+    { value: "slice", label: `Slice / leaks ${sliceSide}` },
+    { value: "hook", label: `Hook / leaks ${hookSide}` },
+    { value: "inconsistent", label: "Inconsistent, all over" },
+  ];
+}
+
+export function IntakeForm({ intake, onChange, handedness }: IntakeFormProps) {
   function set<K extends keyof FitterIntake>(key: K, value: FitterIntake[K]) {
     onChange({ ...intake, [key]: value });
   }
+  const MISS_TENDENCIES = missTendencies(handedness);
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

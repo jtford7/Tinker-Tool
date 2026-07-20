@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Session } from "../types/shot";
 import type { EquipmentSet } from "../types/equipment";
+import type { Handedness } from "../hooks/useHandedness";
 import { CLUB_TYPES, categoryOf, type ClubType } from "../types/club";
 import { DEFAULT_INTAKE, type FitterIntake } from "../types/fitter";
 import { computeFittingNeeds } from "../lib/fitter/needs";
@@ -14,9 +15,10 @@ import { ScoredList } from "../components/fitter/ScoredList";
 interface FitterPageProps {
   session: Session;
   equipment: EquipmentSet;
+  handedness: Handedness;
 }
 
-export function FitterPage({ session, equipment }: FitterPageProps) {
+export function FitterPage({ session, equipment, handedness }: FitterPageProps) {
   const [intake, setIntake] = useState<FitterIntake>(DEFAULT_INTAKE);
   const clubsWithData = useMemo(() => new Set(session.clubs.map((c) => c.club)), [session.clubs]);
   const [selectedClub, setSelectedClub] = useState<ClubType>(
@@ -58,7 +60,7 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
           where it's available, and these questions to fill the gaps or confirm what the numbers
           say. Works with a club that has no data at all, using the questionnaire alone.
         </p>
-        <IntakeForm intake={intake} onChange={setIntake} />
+        <IntakeForm intake={intake} onChange={setIntake} handedness={handedness} />
       </section>
 
       <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">

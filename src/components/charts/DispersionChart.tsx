@@ -1,5 +1,7 @@
+import type { Handedness } from "../../hooks/useHandedness";
+
 interface DispersionPoint {
-  side: number; // yds, + = right
+  side: number; // yds, + = right for a right-handed golfer (mirrored for left-handed)
   carry: number; // yds
   excluded?: boolean;
 }
@@ -9,12 +11,15 @@ interface DispersionChartProps {
   color: string;
   width?: number;
   height?: number;
+  handedness?: Handedness;
 }
 
 /** Shot-shape scatter: side distance vs carry, echoing the classic launch-monitor
  *  "dispersion" chart. Target line at side=0, hairline recessive gridlines,
- *  r=4 markers with a surface-color ring per the dataviz skill's mark specs. */
-export function DispersionChart({ points, color, width = 320, height = 320 }: DispersionChartProps) {
+ *  r=4 markers with a surface-color ring per the dataviz skill's mark specs. The `side` sign
+ *  convention (+ = right) is defined for a right-handed golfer; for a left-handed golfer the same
+ *  positive/negative shot shape mirrors to the opposite physical side, so the axis caption flips. */
+export function DispersionChart({ points, color, width = 320, height = 320, handedness = "right" }: DispersionChartProps) {
   const padding = { top: 12, right: 16, bottom: 24, left: 16 };
   const innerW = width - padding.left - padding.right;
   const innerH = height - padding.top - padding.bottom;
@@ -64,7 +69,7 @@ export function DispersionChart({ points, color, width = 320, height = 320 }: Di
           </g>
         ))}
         <text x={innerW / 2} y={innerH + 16} textAnchor="middle" fontSize={10} fill="#898781">
-          ← left / right →
+          {handedness === "right" ? "← left / right →" : "← right / left →"}
         </text>
       </g>
     </svg>

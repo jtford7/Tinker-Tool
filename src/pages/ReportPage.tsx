@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { Session } from "../types/shot";
 import type { EquipmentSet } from "../types/equipment";
+import type { Handedness } from "../hooks/useHandedness";
 import { analyzeBag } from "../lib/analysis";
 import { projectShaftChange } from "../lib/analysis/impact";
 import { findShaft } from "../data/equipment";
@@ -14,9 +15,10 @@ import { CATEGORY_COLOR, STATUS_COLOR } from "../lib/categoryColor";
 interface ReportPageProps {
   session: Session;
   equipment: EquipmentSet;
+  handedness: Handedness;
 }
 
-export function ReportPage({ session, equipment }: ReportPageProps) {
+export function ReportPage({ session, equipment, handedness }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
 
   if (session.clubs.length === 0) {
@@ -148,7 +150,13 @@ export function ReportPage({ session, equipment }: ReportPageProps) {
                     {dispersionPoints.length > 0 && (
                       <div className="shrink-0">
                         <p className="mb-1 text-center text-[10px] uppercase text-zinc-500">Dispersion</p>
-                        <DispersionChart points={dispersionPoints} color={catColor.hex} width={220} height={220} />
+                        <DispersionChart
+                          points={dispersionPoints}
+                          color={catColor.hex}
+                          width={220}
+                          height={220}
+                          handedness={handedness}
+                        />
                       </div>
                     )}
                   </div>
