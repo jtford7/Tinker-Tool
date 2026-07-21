@@ -86,10 +86,10 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
         </p>
         {(currentShaft || currentHead || currentBall) && (
           <p className="mt-1 text-xs text-zinc-500">
-            Currently gaming: {currentHead ? `${currentHead.brand} ${currentHead.model}` : "no head set"} /{" "}
-            {currentShaft ? `${currentShaft.brand} ${currentShaft.model}` : "no shaft set"} /{" "}
-            {currentBall ? `${currentBall.brand} ${currentBall.model}` : "no ball set"} — set these on the
-            Equipment tab.
+            Currently gaming: {currentHead ? `${currentHead.brand} ${currentHead.model}` : "I don't know (head)"} /{" "}
+            {currentShaft ? `${currentShaft.brand} ${currentShaft.model}` : "I don't know (shaft)"} /{" "}
+            {currentBall ? `${currentBall.brand} ${currentBall.model}` : "I don't know (ball)"} — set these on
+            Data Entry or the Equipment tab.
           </p>
         )}
       </section>

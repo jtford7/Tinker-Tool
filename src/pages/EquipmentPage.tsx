@@ -50,7 +50,7 @@ function BagColumn({
         </p>
       ) : (
         <div>
-          <div className="hidden grid-cols-[3rem_1fr_1fr_4rem_5rem] gap-2 border-b border-zinc-700 pb-1 text-[10px] uppercase text-zinc-500 sm:grid">
+          <div className="hidden grid-cols-[3rem_1fr_1fr_5.5rem_5rem] gap-2 border-b border-zinc-700 pb-1 text-[10px] uppercase text-zinc-500 sm:grid">
             <span>Club</span>
             <span>Head</span>
             <span>Shaft</span>

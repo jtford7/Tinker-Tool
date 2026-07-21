@@ -8,7 +8,15 @@ import { FitterPage } from "./pages/FitterPage";
 import { useEquipmentSet } from "./hooks/useEquipmentSet";
 import { useHandedness } from "./hooks/useHandedness";
 
-const TABS = ["Data Entry", "Equipment", "Fitter", "Report", "Sessions"] as const;
+/** The guided walkthrough: steps 1-4 are the linear fitting flow (each has a Back/Next footer);
+ *  Sessions is a utility tab (save/compare) reachable directly but not part of the numbered flow. */
+const STEPS = [
+  { tab: "Data Entry", hint: "Get shot data in — import a file or add clubs by hand." },
+  { tab: "Equipment", hint: "Confirm what's currently in the bag, and a candidate build to compare." },
+  { tab: "Fitter", hint: "Answer a few questions to get shaft/head/ball recommendations." },
+  { tab: "Report", hint: "See the full fitting analysis." },
+] as const;
+const TABS = [...STEPS.map((s) => s.tab), "Sessions"] as const;
 type Tab = (typeof TABS)[number];
 
 function App() {
@@ -16,6 +24,10 @@ function App() {
   const sessionApi = useSession();
   const equipmentApi = useEquipmentSet();
   const { handedness, toggle: toggleHandedness } = useHandedness();
+
+  const stepIndex = STEPS.findIndex((s) => s.tab === tab);
+  const nextStep = stepIndex >= 0 ? STEPS[stepIndex + 1] : undefined;
+  const prevStep = stepIndex > 0 ? STEPS[stepIndex - 1] : undefined;
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -43,25 +55,36 @@ function App() {
               {handedness === "right" ? "RH" : "LH"}
             </button>
             <nav className="flex gap-1 overflow-x-auto">
-              {TABS.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setTab(t)}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 sm:py-1.5 sm:text-sm ${
-                    tab === t
-                      ? "text-white shadow-sm"
-                      : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
-                  }`}
-                  style={
-                    tab === t
-                      ? { background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }
-                      : undefined
-                  }
-                >
-                  {t}
-                </button>
-              ))}
+              {TABS.map((t) => {
+                const stepNum = STEPS.findIndex((s) => s.tab === t);
+                const active = tab === t;
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setTab(t)}
+                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 sm:py-1.5 sm:text-sm ${
+                      active ? "text-white shadow-sm" : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+                    }`}
+                    style={
+                      active
+                        ? { background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }
+                        : undefined
+                    }
+                  >
+                    {stepNum >= 0 && (
+                      <span
+                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold ${
+                          active ? "bg-white/25 text-white" : "bg-zinc-800 text-zinc-400"
+                        }`}
+                      >
+                        {stepNum + 1}
+                      </span>
+                    )}
+                    {t}
+                  </button>
+                );
+              })}
             </nav>
           </div>
         </div>
@@ -105,6 +128,46 @@ function App() {
             }}
             onStartNew={sessionApi.startNewSession}
           />
+        )}
+
+        {stepIndex >= 0 && (
+          <div className="no-print border-t border-zinc-800 px-3 py-3 sm:px-4">
+            <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3">
+              {prevStep ? (
+                <button
+                  type="button"
+                  onClick={() => setTab(prevStep.tab)}
+                  className="rounded border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800"
+                >
+                  ← Back to {prevStep.tab}
+                </button>
+              ) : (
+                <span />
+              )}
+              {nextStep ? (
+                <button
+                  type="button"
+                  onClick={() => setTab(nextStep.tab)}
+                  className="rounded px-4 py-1.5 text-xs font-medium text-white shadow-sm"
+                  style={{ background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }}
+                >
+                  Next: {nextStep.tab} →
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setTab("Sessions")}
+                  className="rounded px-4 py-1.5 text-xs font-medium text-white shadow-sm"
+                  style={{ background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }}
+                >
+                  Done — save to Sessions →
+                </button>
+              )}
+            </div>
+            {nextStep && (
+              <p className="mx-auto mt-1.5 max-w-3xl text-center text-[10px] text-zinc-600">{nextStep.hint}</p>
+            )}
+          </div>
         )}
       </main>
     </div>

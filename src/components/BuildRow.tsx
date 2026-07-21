@@ -35,7 +35,7 @@ export function BuildRow({ club, build, onChange }: BuildRowProps) {
   }));
 
   return (
-    <div className="grid grid-cols-1 gap-2 border-b border-zinc-900 py-2 sm:grid-cols-[3rem_1fr_1fr_4rem_5rem] sm:items-center sm:gap-2 sm:py-1.5">
+    <div className="grid grid-cols-1 gap-2 border-b border-zinc-900 py-2 sm:grid-cols-[3rem_1fr_1fr_5.5rem_5rem] sm:items-center sm:gap-2 sm:py-1.5">
       <span className="font-numeric text-xs font-semibold text-zinc-300 sm:font-normal sm:text-zinc-400">
         {club}
       </span>
@@ -65,7 +65,7 @@ export function BuildRow({ club, build, onChange }: BuildRowProps) {
             onChange={(e) => onChange({ shaftFlex: (e.target.value || undefined) as ShaftFlex })}
             className="w-full rounded border border-zinc-700 bg-zinc-900 px-1 py-1.5 text-xs text-zinc-200"
           >
-            <option value="">Flex</option>
+            <option value="">Unknown</option>
             {FLEXES.map((f) => (
               <option key={f} value={f}>
                 {f}
@@ -77,7 +77,8 @@ export function BuildRow({ club, build, onChange }: BuildRowProps) {
           <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Weight (g)</span>
           <input
             type="number"
-            placeholder="g"
+            placeholder="Unknown"
+            title="Leave blank if you don't know the shaft weight"
             value={build?.shaftWeightGrams ?? ""}
             onChange={(e) => onChange({ shaftWeightGrams: e.target.valueAsNumber || undefined })}
             className="w-full rounded border border-zinc-700 bg-zinc-900 px-1.5 py-1.5 text-right font-numeric text-xs text-zinc-200"

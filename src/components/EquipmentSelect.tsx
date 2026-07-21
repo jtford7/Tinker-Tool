@@ -60,9 +60,9 @@ export function EquipmentSelect({ options, value, onChange, placeholder }: Equip
                 setOpen(false);
                 setQuery("");
               }}
-              className="block w-full px-2 py-1.5 text-left text-xs text-zinc-500 hover:bg-zinc-800"
+              className="block w-full px-2 py-1.5 text-left text-xs italic text-zinc-500 hover:bg-zinc-800"
             >
-              — none —
+              I don't know
             </button>
             {filtered.map((o) => (
               <button
