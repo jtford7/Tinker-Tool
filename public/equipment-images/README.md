@@ -28,3 +28,20 @@ in yourself following the naming convention above.
 
 Recommended: square-ish images, transparent or white background, roughly 200×200px or larger —
 they're displayed small (≈28px in dropdown rows) so detail beyond that is wasted.
+
+## Where to legitimately source photos
+
+- **Manufacturer dealer/press portals** — Titleist, TaylorMade, Callaway, Mizuno, Ping, Cobra, etc.
+  all run dealer- or media-only image libraries (usually behind a login) that explicitly license
+  product photos for resale/promotional use. If you're a fitter or retailer, this is the intended
+  source and the cleanest rights story.
+- **Your own product photography** — no licensing question at all.
+- **Stock/licensed marketplaces** — as long as the license covers the way you're using it (a
+  client-facing fitting tool).
+
+## Tracking what's still missing
+
+Run `npm run images:coverage` to print every equipment item (head/shaft/ball) that doesn't have a
+matching file in this folder yet — a live checklist as the catalog grows, so you're not guessing at
+filenames. Add `-- --csv` (optionally `--csv=/path/to/file.csv`) to write the list out instead of
+printing it, handy for working through it in a spreadsheet.

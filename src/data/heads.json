@@ -271,6 +271,7 @@
   { "id": "mizuno-pro-221", "brand": "Mizuno", "model": "Pro 221", "category": "iron", "year": 2021, "workability": "high", "forgiveness": "low", "spinTendency": "low", "launchTendency": "low" },
   { "id": "mizuno-jpx921-forged", "brand": "Mizuno", "model": "JPX921 Forged", "category": "iron", "year": 2020, "workability": "mid", "forgiveness": "mid", "spinTendency": "mid", "launchTendency": "mid" },
   { "id": "mizuno-jpx921-hot-metal", "brand": "Mizuno", "model": "JPX921 Hot Metal", "category": "iron", "year": 2020, "workability": "low", "forgiveness": "high", "spinTendency": "high", "launchTendency": "high" },
+  { "id": "mizuno-jpx921-sel", "brand": "Mizuno", "model": "JPX921 SEL", "category": "iron", "year": 2020, "workability": "low", "forgiveness": "high", "spinTendency": "high", "launchTendency": "high" },
   { "id": "mizuno-jpx919-forged", "brand": "Mizuno", "model": "JPX919 Forged", "category": "iron", "year": 2019, "workability": "mid", "forgiveness": "mid", "spinTendency": "mid", "launchTendency": "mid" },
   { "id": "mizuno-jpx919-hot-metal", "brand": "Mizuno", "model": "JPX919 Hot Metal", "category": "iron", "year": 2019, "workability": "low", "forgiveness": "high", "spinTendency": "high", "launchTendency": "high" },
   { "id": "mizuno-mp18", "brand": "Mizuno", "model": "MP-18", "category": "iron", "year": 2018, "workability": "high", "forgiveness": "low", "spinTendency": "low", "launchTendency": "low" },
@@ -339,6 +340,10 @@
   { "id": "mizuno-t22", "brand": "Mizuno", "model": "T22", "category": "wedge", "year": 2022, "loftOptions": [46, 48, 50, 52, 54, 56, 58, 60], "spinTendency": "high", "workability": "high" },
   { "id": "mizuno-t20", "brand": "Mizuno", "model": "T20", "category": "wedge", "year": 2020, "loftOptions": [46, 48, 50, 52, 54, 56, 58, 60], "spinTendency": "high", "workability": "high" },
   { "id": "mizuno-t7", "brand": "Mizuno", "model": "T7", "category": "wedge", "year": 2017, "loftOptions": [46, 48, 50, 52, 54, 56, 58, 60], "spinTendency": "high", "workability": "high" },
+
+  { "id": "mizuno-s23", "brand": "Mizuno", "model": "S23", "category": "wedge", "year": 2023, "loftOptions": [50, 52, 54, 56, 58, 60], "spinTendency": "mid", "workability": "mid" },
+  { "id": "mizuno-s20", "brand": "Mizuno", "model": "S20", "category": "wedge", "year": 2020, "loftOptions": [50, 52, 54, 56, 58, 60], "spinTendency": "mid", "workability": "mid" },
+  { "id": "mizuno-s18", "brand": "Mizuno", "model": "S18", "category": "wedge", "year": 2018, "loftOptions": [50, 52, 54, 56, 58, 60], "spinTendency": "mid", "workability": "mid" },
 
   { "id": "cobra-king-snakebite-x", "brand": "Cobra", "model": "King Snakebite X", "category": "wedge", "year": 2023, "loftOptions": [46, 48, 50, 52, 54, 56, 58, 60], "spinTendency": "high", "workability": "mid" },
   { "id": "cobra-king-snakebite", "brand": "Cobra", "model": "King Snakebite", "category": "wedge", "year": 2020, "loftOptions": [46, 48, 50, 52, 54, 56, 58, 60], "spinTendency": "high", "workability": "mid" },

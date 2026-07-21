@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "images:coverage": "node scripts/imageCoverage.mjs"
   },
   "dependencies": {
     "@onparallel/write-excel-file-data-validation": "^1.0.0",
