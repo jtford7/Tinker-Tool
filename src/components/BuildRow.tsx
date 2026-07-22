@@ -22,6 +22,7 @@ export function BuildRow({ club, build, onChange }: BuildRowProps) {
   const headOptions = HEADS.filter((h) => h.category === category).map((h) => ({
     id: h.id,
     label: `${h.brand} ${h.model}`,
+    description: h.description,
     iconKind: category,
     iconColor: catColor.hex,
   }));
@@ -30,6 +31,7 @@ export function BuildRow({ club, build, onChange }: BuildRowProps) {
     id: s.id,
     label: `${s.brand} ${s.model}`,
     sublabel: `${s.launchProfile}/${s.spinProfile}`,
+    description: s.description,
     iconKind: "shaft" as const,
     iconColor: "#898781",
   }));

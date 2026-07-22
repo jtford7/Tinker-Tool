@@ -35,6 +35,7 @@ export function scoreShafts(category: ClubCategory, needs: FittingNeeds, limit =
     const score = weightScore + spinScore + launchScore + flexPts;
 
     const reasons: string[] = [];
+    if (shaft.description) reasons.push(shaft.description);
     reasons.push(`${Math.round(midWeight)}g vs your ~${needs.weightTargetGrams}g target.`);
     if (needs.spinDelta !== 0) reasons.push(`${shaft.spinProfile}-spin profile ${needs.spinDelta === -1 ? "(you need less spin)" : "(you need more spin)"}.`);
     if (needs.launchDelta !== 0) reasons.push(`${shaft.launchProfile}-launch profile ${needs.launchDelta === -1 ? "(you need less launch)" : "(you need more launch)"}.`);
@@ -60,6 +61,7 @@ export function scoreHeads(category: ClubCategory, needs: FittingNeeds, intake: 
     const score = spinScore + launchScore + forgiveScore + workScore + recencyTiebreak;
 
     const reasons: string[] = [];
+    if (head.description) reasons.push(head.description);
     if (needs.spinDelta !== 0 && head.spinTendency) reasons.push(`${head.spinTendency}-spin head ${needs.spinDelta === -1 ? "(you need less spin)" : "(you need more spin)"}.`);
     if (needs.launchDelta !== 0 && head.launchTendency) reasons.push(`${head.launchTendency}-launch head ${needs.launchDelta === -1 ? "(you need less launch)" : "(you need more launch)"}.`);
     if (wantsForgiving && head.forgiveness) reasons.push(`${head.forgiveness} forgiveness — matches your ${intake.skillLevel === "beginner" ? "skill level" : intake.missTendency === "inconsistent" ? "inconsistent strike pattern" : "forgiveness priority"}.`);
@@ -94,6 +96,7 @@ export function scoreBalls(intake: FitterIntake, clubSpeed: number | undefined, 
     const score = compressionScore + driverScore + shortGameScore;
 
     const reasons: string[] = [];
+    if (ball.description) reasons.push(ball.description);
     if (ball.compression) reasons.push(`${ball.compression} compression vs your ~${targetCompression} target.`);
     if (driverSpinDelta !== 0) reasons.push(`${ball.driverSpinTendency}-spin off the driver ${driverSpinDelta === -1 ? "(you need less)" : "(you need more)"}.`);
     if (wantsShortGameSpin) reasons.push(`${ball.shortGameSpinTendency} short-game spin — matches your ${intake.priority} priority.`);

@@ -18,6 +18,9 @@ export interface HeadSpec {
   launchTendency?: LaunchSpinProfile;
   forgiveness?: LaunchSpinProfile; // low = compact/players, high = max-forgiveness/game-improvement
   workability?: LaunchSpinProfile; // low = low-workability/max forgiveness, high = shapeable/players
+  /** Plain-language note on what this head does to ball flight/shot shape — surfaced in the
+   *  Fitter's recommendation reasons alongside the categorical tendencies above. */
+  description?: string;
 }
 
 export interface ShaftSpec {
@@ -32,6 +35,10 @@ export interface ShaftSpec {
   launchProfile: LaunchSpinProfile;
   spinProfile: LaunchSpinProfile;
   image?: string;
+  /** Plain-language note on feel/bend profile and how it tends to affect launch, spin, and
+   *  dispersion — surfaced in the Fitter's recommendation reasons alongside the categorical
+   *  launch/spin tendencies above. */
+  description?: string;
 }
 
 export interface BallSpec {
@@ -42,6 +49,9 @@ export interface BallSpec {
   driverSpinTendency: LaunchSpinProfile; // relative to field
   shortGameSpinTendency: LaunchSpinProfile;
   image?: string;
+  /** Plain-language note on construction/feel and how it tends to play — surfaced in the Fitter's
+   *  recommendation reasons alongside the categorical spin tendencies above. */
+  description?: string;
 }
 
 export interface ClubBuild {

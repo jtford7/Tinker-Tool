@@ -6,6 +6,7 @@ interface Option {
   id: string;
   label: string;
   sublabel?: string;
+  description?: string;
   iconKind?: SilhouetteKind;
   iconColor?: string;
 }
@@ -44,7 +45,7 @@ export function EquipmentSelect({ options, value, onChange, placeholder }: Equip
         {selected ? selected.label : <span className="text-zinc-500">{placeholder}</span>}
       </button>
       {open && (
-        <div className="absolute z-10 mt-1 w-64 rounded border border-zinc-700 bg-zinc-900 shadow-lg">
+        <div className="absolute z-10 mt-1 w-80 max-w-[90vw] rounded border border-zinc-700 bg-zinc-900 shadow-lg">
           <input
             autoFocus
             value={query}
@@ -78,9 +79,14 @@ export function EquipmentSelect({ options, value, onChange, placeholder }: Equip
                 {o.iconKind && (
                   <EquipmentImage id={o.id} fallbackKind={o.iconKind} fallbackColor={o.iconColor ?? "#898781"} size={28} />
                 )}
-                <span>
-                  {o.label}
-                  {o.sublabel && <span className="ml-1 text-zinc-500">{o.sublabel}</span>}
+                <span className="min-w-0">
+                  <span className="block">
+                    {o.label}
+                    {o.sublabel && <span className="ml-1 text-zinc-500">{o.sublabel}</span>}
+                  </span>
+                  {o.description && (
+                    <span className="mt-0.5 block text-[10px] leading-snug text-zinc-500">{o.description}</span>
+                  )}
                 </span>
               </button>
             ))}

@@ -27,6 +27,7 @@ function BagColumn({
   const ballOptions = BALLS.map((b) => ({
     id: b.id,
     label: `${b.brand} ${b.model}`,
+    description: b.description,
     iconKind: "ball" as const,
     iconColor: "#e6e6e0",
   }));
