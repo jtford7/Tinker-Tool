@@ -53,7 +53,14 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
             </button>
             <button
               type="button"
-              onClick={onStartNew}
+              onClick={() => {
+                if (
+                  session.clubs.length === 0 ||
+                  confirm(`Start a new session? "${session.name}" has unsaved data that will be lost unless you've already saved it.`)
+                ) {
+                  onStartNew();
+                }
+              }}
               className="rounded border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800"
             >
               Start new session
@@ -94,14 +101,23 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
                   <div className="flex gap-2">
                     <button
                       type="button"
-                      onClick={() => onLoad(s)}
+                      onClick={() => {
+                        if (
+                          session.clubs.length === 0 ||
+                          confirm(`Load "${s.name}"? "${session.name}" has unsaved data that will be lost unless you've already saved it.`)
+                        ) {
+                          onLoad(s);
+                        }
+                      }}
                       className="rounded border border-zinc-700 px-2 py-1 text-zinc-300 hover:bg-zinc-800"
                     >
                       Load
                     </button>
                     <button
                       type="button"
-                      onClick={() => remove(s.id)}
+                      onClick={() => {
+                        if (confirm(`Delete "${s.name}"? This can't be undone.`)) remove(s.id);
+                      }}
                       className="rounded border border-red-900 px-2 py-1 text-red-400 hover:bg-red-950"
                     >
                       Delete

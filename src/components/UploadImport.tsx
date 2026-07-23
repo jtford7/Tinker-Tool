@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { CLUB_TYPES, type ClubType } from "../types/club";
 import type { ShotEntry } from "../types/shot";
-import { parseTrackmanPdf } from "../lib/parsers/trackmanPdf";
 import { parseTrackmanTabular } from "../lib/parsers/trackmanTabular";
 import { parseForesightTabular } from "../lib/parsers/foresightTabular";
 
@@ -44,6 +43,9 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
       let result: { clubs: ParsedClub[]; warnings: string[] };
 
       if (source === "trackman" && ext === "pdf") {
+        // Lazy-loaded: pdfjs-dist is a large dependency most sessions never touch (CSV/XLSX or
+        // manual entry cover most use), so it's kept out of the main bundle until a PDF is picked.
+        const { parseTrackmanPdf } = await import("../lib/parsers/trackmanPdf");
         result = await parseTrackmanPdf(file);
       } else if (source === "trackman" && (ext === "csv" || ext === "xlsx")) {
         result = await parseTrackmanTabular(file);

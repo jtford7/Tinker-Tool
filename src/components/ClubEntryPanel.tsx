@@ -66,7 +66,16 @@ export function ClubEntryPanel({
           <PasteImport club={entry.club} onAdd={onPasteShots} />
           <button
             type="button"
-            onClick={onRemoveClub}
+            onClick={() => {
+              const shotCount = entry.shots.length;
+              if (
+                confirm(
+                  `Remove ${entry.club} and its ${shotCount} shot${shotCount === 1 ? "" : "s"}? This can't be undone.`,
+                )
+              ) {
+                onRemoveClub();
+              }
+            }}
             className="rounded border border-red-800 px-2 py-1 text-xs text-red-400 hover:bg-red-950"
           >
             Remove club
