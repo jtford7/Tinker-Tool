@@ -4,6 +4,7 @@ import { categoryOf } from "../types/club";
 import type { ClubBuild } from "../types/equipment";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { NumberCell } from "./NumberCell";
+import { metricBoundsWarning } from "../lib/metricBounds";
 import { computeClubStats } from "../lib/aggregate";
 import { round } from "../lib/stats";
 import { PasteImport } from "./PasteImport";
@@ -136,6 +137,7 @@ export function ClubEntryPanel({
                               : 0.1
                         }
                         width={key === "smashFactor" ? "w-14" : "w-16"}
+                        warning={metricBoundsWarning(key, shot.metrics[key])}
                       />
                     </td>
                   );

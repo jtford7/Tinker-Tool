@@ -74,21 +74,28 @@ function BagColumn({
 
 export function EquipmentPage({ equipment, equipmentApi, session }: EquipmentPageProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-2">
-      <BagColumn
-        title="Current Bag"
-        bag={equipment.current}
-        clubs={session.clubs}
-        equipmentApi={equipmentApi}
-        bagKey="current"
-      />
-      <BagColumn
-        title="Candidate Bag"
-        bag={equipment.candidate}
-        clubs={session.clubs}
-        equipmentApi={equipmentApi}
-        bagKey="candidate"
-      />
+    <div className="p-3 sm:p-4">
+      <p className="mb-4 text-[10px] text-zinc-600">
+        Specs and descriptions in this catalog (weight/torque ranges, compression, spin/launch
+        tendencies) are general product knowledge, not scraped or verified against manufacturer
+        spec sheets — treat them as a reasonable starting point, not exact figures.
+      </p>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <BagColumn
+          title="Current Bag"
+          bag={equipment.current}
+          clubs={session.clubs}
+          equipmentApi={equipmentApi}
+          bagKey="current"
+        />
+        <BagColumn
+          title="Candidate Bag"
+          bag={equipment.candidate}
+          clubs={session.clubs}
+          equipmentApi={equipmentApi}
+          bagKey="candidate"
+        />
+      </div>
     </div>
   );
 }
