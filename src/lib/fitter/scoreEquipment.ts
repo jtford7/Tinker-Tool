@@ -6,6 +6,17 @@ import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
 
 const FLEX_ORDER = ["L", "A", "R", "S", "X"] as const;
 
+/** The Fitter recommends current equipment by default — older gear is still in the catalog for
+ *  session/report use (matching what someone already owns), but recommendations restrict to this
+ *  year or newer whenever the category has options that recent. If nothing in a category clears
+ *  the bar yet, it falls back to the newest available rather than showing nothing. */
+const MIN_RECOMMENDED_YEAR = 2024;
+
+function restrictToRecent<T extends { year?: number }>(pool: T[]): { pool: T[]; fellBack: boolean } {
+  const recent = pool.filter((x) => (x.year ?? 0) >= MIN_RECOMMENDED_YEAR);
+  return recent.length > 0 ? { pool: recent, fellBack: false } : { pool, fellBack: true };
+}
+
 function profileScore(profile: LaunchSpinProfile | undefined, delta: Delta): number {
   if (!profile) return 0;
   const wantsLow = delta === -1;
@@ -24,7 +35,8 @@ function flexScore(options: ShaftSpec["flexOptions"], target: FittingNeeds["flex
 
 export function scoreShafts(category: ClubCategory, needs: FittingNeeds, limit = 4): ScoredOption<ShaftSpec>[] {
   const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
-  const pool = SHAFTS.filter((s) => s.category === shaftCategory);
+  const categoryPool = SHAFTS.filter((s) => s.category === shaftCategory);
+  const { pool, fellBack } = restrictToRecent(categoryPool);
 
   const scored = pool.map((shaft) => {
     const midWeight = (shaft.weightRangeGrams[0] + shaft.weightRangeGrams[1]) / 2;
@@ -32,7 +44,8 @@ export function scoreShafts(category: ClubCategory, needs: FittingNeeds, limit =
     const spinScore = profileScore(shaft.spinProfile, needs.spinDelta);
     const launchScore = profileScore(shaft.launchProfile, needs.launchDelta);
     const flexPts = flexScore(shaft.flexOptions, needs.flexTarget);
-    const score = weightScore + spinScore + launchScore + flexPts;
+    const recencyTiebreak = shaft.year ? (shaft.year - 2017) * 0.05 : 0;
+    const score = weightScore + spinScore + launchScore + flexPts + recencyTiebreak;
 
     const reasons: string[] = [];
     if (shaft.description) reasons.push(shaft.description);
@@ -40,15 +53,23 @@ export function scoreShafts(category: ClubCategory, needs: FittingNeeds, limit =
     if (needs.spinDelta !== 0) reasons.push(`${shaft.spinProfile}-spin profile ${needs.spinDelta === -1 ? "(you need less spin)" : "(you need more spin)"}.`);
     if (needs.launchDelta !== 0) reasons.push(`${shaft.launchProfile}-launch profile ${needs.launchDelta === -1 ? "(you need less launch)" : "(you need more launch)"}.`);
     if (shaft.flexOptions.includes(needs.flexTarget)) reasons.push(`Offered in your ${needs.flexTarget} flex target.`);
+    if (shaft.year) reasons.push(`${shaft.year} release.`);
 
     return { item: shaft, score, reasons };
   });
 
-  return scored.sort((a, b) => b.score - a.score).slice(0, limit);
+  const results = scored.sort((a, b) => b.score - a.score).slice(0, limit);
+  if (fellBack && results.length > 0) {
+    results[0].reasons.unshift(
+      `No ${MIN_RECOMMENDED_YEAR}+ shaft in the catalog for this category yet — showing the newest available (${results[0].item.year ?? "unknown year"}).`,
+    );
+  }
+  return results;
 }
 
 export function scoreHeads(category: ClubCategory, needs: FittingNeeds, intake: FitterIntake, limit = 4): ScoredOption<HeadSpec>[] {
-  const pool = HEADS.filter((h) => h.category === category);
+  const categoryPool = HEADS.filter((h) => h.category === category);
+  const { pool, fellBack } = restrictToRecent(categoryPool);
   const wantsForgiving = intake.priority === "forgiveness" || intake.missTendency === "inconsistent" || intake.skillLevel === "beginner";
   const wantsWorkable = intake.priority === "workability" || intake.skillLevel === "tour" || intake.skillLevel === "advanced";
 
@@ -71,7 +92,13 @@ export function scoreHeads(category: ClubCategory, needs: FittingNeeds, intake: 
     return { item: head, score, reasons };
   });
 
-  return scored.sort((a, b) => b.score - a.score).slice(0, limit);
+  const results = scored.sort((a, b) => b.score - a.score).slice(0, limit);
+  if (fellBack && results.length > 0) {
+    results[0].reasons.unshift(
+      `No ${MIN_RECOMMENDED_YEAR}+ head in the catalog for this category yet — showing the newest available (${results[0].item.year ?? "unknown year"}).`,
+    );
+  }
+  return results;
 }
 
 export function scoreBalls(intake: FitterIntake, clubSpeed: number | undefined, driverSpinDelta: Delta, limit = 4): ScoredOption<BallSpec>[] {
