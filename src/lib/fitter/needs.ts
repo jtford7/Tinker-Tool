@@ -140,11 +140,20 @@ export function computeFittingNeeds(
     reasons.push(`You mentioned a ${intake.missTendency} miss — forgiveness and gear-effect-friendly options are weighted higher below.`);
   }
 
+  const weightTargetGrams = weightTargetFor(category, clubSpeed, intake.skillLevel);
+  const flexTarget = flexTargetFor(clubSpeed, intake.skillLevel);
+
+  if (clubSpeed === undefined) {
+    reasons.push(
+      `No measured club speed for ${club} — the ~${weightTargetGrams}g shaft weight and ${flexTarget} flex targets below are estimated from your "${intake.skillLevel}" skill level instead of a real number. Add shot data for this club, or pick a more accurate skill level, to sharpen this.`,
+    );
+  }
+
   return {
     spinDelta,
     launchDelta,
-    weightTargetGrams: weightTargetFor(category, clubSpeed, intake.skillLevel),
-    flexTarget: flexTargetFor(clubSpeed, intake.skillLevel),
+    weightTargetGrams,
+    flexTarget,
     clubSpeed,
     reasons,
   };

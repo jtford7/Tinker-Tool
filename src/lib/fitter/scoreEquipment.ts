@@ -6,10 +6,11 @@ import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
 
 const FLEX_ORDER = ["L", "A", "R", "S", "X"] as const;
 
-/** The Fitter recommends current equipment by default — older gear is still in the catalog for
- *  session/report use (matching what someone already owns), but recommendations restrict to this
- *  year or newer whenever the category has options that recent. If nothing in a category clears
- *  the bar yet, it falls back to the newest available rather than showing nothing. */
+/** Applies to head recommendations only (see scoreHeads) — head technology turns over on a yearly
+ *  cycle, so a 2019 driver head genuinely is dated in a way a 2019 shaft usually isn't (see the
+ *  comment in scoreShafts). Older heads are still in the catalog for session/report use (matching
+ *  what someone already owns); this only restricts what gets actively recommended. Falls back to
+ *  the newest available if nothing in a category clears the bar yet, rather than showing nothing. */
 const MIN_RECOMMENDED_YEAR = 2024;
 
 function restrictToRecent<T extends { year?: number }>(pool: T[]): { pool: T[]; fellBack: boolean } {
@@ -34,9 +35,11 @@ function flexScore(options: ShaftSpec["flexOptions"], target: FittingNeeds["flex
 }
 
 export function scoreShafts(category: ClubCategory, needs: FittingNeeds, limit = 4): ScoredOption<ShaftSpec>[] {
+  // Unlike heads, shaft models don't go "obsolete" on a yearly cycle — a 2019 Ventus Black or a
+  // Tour AD from the late 2010s is still a mainstream, widely-fit tour shaft today. So shafts are
+  // scored across the whole catalog (with a mild recency tiebreak), not restricted to MIN_RECOMMENDED_YEAR.
   const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
-  const categoryPool = SHAFTS.filter((s) => s.category === shaftCategory);
-  const { pool, fellBack } = restrictToRecent(categoryPool);
+  const pool = SHAFTS.filter((s) => s.category === shaftCategory);
 
   const scored = pool.map((shaft) => {
     const midWeight = (shaft.weightRangeGrams[0] + shaft.weightRangeGrams[1]) / 2;
@@ -58,13 +61,7 @@ export function scoreShafts(category: ClubCategory, needs: FittingNeeds, limit =
     return { item: shaft, score, reasons };
   });
 
-  const results = scored.sort((a, b) => b.score - a.score).slice(0, limit);
-  if (fellBack && results.length > 0) {
-    results[0].reasons.unshift(
-      `No ${MIN_RECOMMENDED_YEAR}+ shaft in the catalog for this category yet — showing the newest available (${results[0].item.year ?? "unknown year"}).`,
-    );
-  }
-  return results;
+  return scored.sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
 export function scoreHeads(category: ClubCategory, needs: FittingNeeds, intake: FitterIntake, limit = 4): ScoredOption<HeadSpec>[] {
@@ -101,23 +98,25 @@ export function scoreHeads(category: ClubCategory, needs: FittingNeeds, intake: 
   return results;
 }
 
+/** Exported so the Fitter UI can explain this target in plain language, not just bake it into a
+ *  score — same anchor values scoreBalls scores against. */
+export function ballCompressionTarget(clubSpeed: number | undefined, skillLevel: FitterIntake["skillLevel"]): number {
+  if (clubSpeed) return clubSpeed < 85 ? 60 : clubSpeed < 100 ? 85 : 100;
+  if (skillLevel === "beginner") return 60;
+  if (skillLevel === "tour") return 100;
+  return 85;
+}
+
 export function scoreBalls(intake: FitterIntake, clubSpeed: number | undefined, driverSpinDelta: Delta, limit = 4): ScoredOption<BallSpec>[] {
-  const targetCompression = clubSpeed
-    ? clubSpeed < 85
-      ? 60
-      : clubSpeed < 100
-        ? 85
-        : 100
-    : intake.skillLevel === "beginner"
-      ? 60
-      : intake.skillLevel === "tour"
-        ? 100
-        : 85;
+  const targetCompression = ballCompressionTarget(clubSpeed, intake.skillLevel);
 
   const wantsShortGameSpin = intake.priority === "accuracy" || intake.priority === "feel";
 
   const scored = BALLS.map((ball) => {
-    const compressionScore = ball.compression ? -Math.abs(ball.compression - targetCompression) / 15 : 0;
+    // Compression is a feel preference more than a mechanical one — weighted as a fine tiebreaker
+    // (a 2-3pt gap barely matters) rather than on equal footing with the ±3 spin-tendency match,
+    // which is the actual driver of how a ball behaves off the tee and around the green.
+    const compressionScore = ball.compression ? -Math.abs(ball.compression - targetCompression) / 40 : 0;
     const driverScore = profileScore(ball.driverSpinTendency, driverSpinDelta);
     const shortGameScore = wantsShortGameSpin ? profileScore(ball.shortGameSpinTendency, 1) : 0;
     const score = compressionScore + driverScore + shortGameScore;

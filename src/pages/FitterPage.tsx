@@ -5,7 +5,7 @@ import type { Handedness } from "../hooks/useHandedness";
 import { CLUB_TYPES, categoryOf, type ClubType } from "../types/club";
 import { DEFAULT_INTAKE, type FitterIntake } from "../types/fitter";
 import { computeFittingNeeds } from "../lib/fitter/needs";
-import { scoreBalls, scoreHeads, scoreShafts } from "../lib/fitter/scoreEquipment";
+import { ballCompressionTarget, scoreBalls, scoreHeads, scoreShafts } from "../lib/fitter/scoreEquipment";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
 import { findBall, findHead, findShaft } from "../data/equipment";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
@@ -45,6 +45,17 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
     () => scoreBalls(intake, needs.clubSpeed, needs.spinDelta),
     [intake, needs.clubSpeed, needs.spinDelta],
   );
+
+  const displayedReasons = useMemo(() => {
+    const reasons = [...needs.reasons];
+    if (needs.clubSpeed === undefined) {
+      const target = ballCompressionTarget(undefined, intake.skillLevel);
+      reasons.push(
+        `Ball compression target (~${target}) is also estimated from your "${intake.skillLevel}" skill level, not a measured swing speed.`,
+      );
+    }
+    return reasons;
+  }, [needs.reasons, needs.clubSpeed, intake.skillLevel]);
 
   const currentBuild = equipment.current.builds[selectedClub];
   const currentShaft = findShaft(currentBuild?.shaftId);
@@ -94,13 +105,13 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
         )}
       </section>
 
-      {needs.reasons.length > 0 && (
+      {displayedReasons.length > 0 && (
         <section className="rounded-lg border-l-4 bg-zinc-900/40 p-3" style={{ borderLeftColor: catColor.hex }}>
           <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-400">
             What's driving this recommendation
           </h3>
           <ul className="space-y-1 text-xs text-zinc-300">
-            {needs.reasons.map((r, i) => (
+            {displayedReasons.map((r, i) => (
               <li key={i}>• {r}</li>
             ))}
           </ul>
