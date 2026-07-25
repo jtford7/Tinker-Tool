@@ -1,6 +1,7 @@
 import type { useEquipmentSet } from "../hooks/useEquipmentSet";
 import type { EquipmentSet } from "../types/equipment";
 import type { Session } from "../types/shot";
+import { categoryOf } from "../types/club";
 import { BuildRow } from "../components/BuildRow";
 import { EquipmentSelect } from "../components/EquipmentSelect";
 import { BALLS } from "../data/equipment";
@@ -32,6 +33,10 @@ function BagColumn({
     iconColor: "#e6e6e0",
   }));
 
+  const ironWedgeClubs = clubs
+    .map((c) => c.club)
+    .filter((club) => categoryOf(club) === "iron" || categoryOf(club) === "wedge");
+
   return (
     <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
       <h3 className="mb-2 text-sm font-semibold text-zinc-100">{title}</h3>
@@ -58,14 +63,23 @@ function BagColumn({
             <span>Flex</span>
             <span>Weight</span>
           </div>
-          {clubs.map((c) => (
-            <BuildRow
-              key={c.club}
-              club={c.club}
-              build={bag.builds[c.club]}
-              onChange={(build) => equipmentApi.updateBuild(bagKey, c.club, build)}
-            />
-          ))}
+          {clubs.map((c) => {
+            const isIronOrWedge = categoryOf(c.club) === "iron" || categoryOf(c.club) === "wedge";
+            return (
+              <BuildRow
+                key={c.club}
+                club={c.club}
+                build={bag.builds[c.club]}
+                onChange={(build) => equipmentApi.updateBuild(bagKey, c.club, build)}
+                groupLabel="all irons & wedges"
+                onApplyToGroup={
+                  isIronOrWedge && ironWedgeClubs.length > 1
+                    ? () => equipmentApi.applyBuildToClubs(bagKey, ironWedgeClubs, bag.builds[c.club] ?? {})
+                    : undefined
+                }
+              />
+            );
+          })}
         </div>
       )}
     </div>

@@ -32,5 +32,24 @@ export function useEquipmentSet() {
     setEquipment((eq) => ({ ...eq, [bag]: { ...eq[bag], ballId } }));
   }, []);
 
-  return { equipment, setEquipment, updateBuild, setBall };
+  /** Copies one build onto every club in `clubs` — e.g. "match the rest of the irons/wedges to
+   *  this one." A one-time copy, not a live link: each club can still be edited individually
+   *  afterward without re-triggering or undoing the bulk apply. */
+  const applyBuildToClubs = useCallback(
+    (bag: "current" | "candidate", clubs: ClubType[], build: ClubBuild) => {
+      setEquipment((eq) => ({
+        ...eq,
+        [bag]: {
+          ...eq[bag],
+          builds: {
+            ...eq[bag].builds,
+            ...Object.fromEntries(clubs.map((c) => [c, { ...build }])),
+          },
+        },
+      }));
+    },
+    [],
+  );
+
+  return { equipment, setEquipment, updateBuild, setBall, applyBuildToClubs };
 }

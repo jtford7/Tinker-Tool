@@ -7,6 +7,7 @@ import { ClubEntryPanel } from "../components/ClubEntryPanel";
 import { UploadImport } from "../components/UploadImport";
 import { TemplateSection } from "../components/TemplateSection";
 import { flagOutliers } from "../lib/aggregate";
+import { categoryOf } from "../types/club";
 import type { Session } from "../types/shot";
 
 interface DataEntryPageProps {
@@ -81,12 +82,27 @@ export function DataEntryPage({ session, sessionApi, equipmentApi }: DataEntryPa
 
       {session.clubs.map((entry) => {
         const flagged = { ...entry, shots: flagOutliers(entry.shots) };
+        const isIronOrWedge = categoryOf(entry.club) === "iron" || categoryOf(entry.club) === "wedge";
+        const ironWedgeClubs = session.clubs
+          .map((c) => c.club)
+          .filter((club) => categoryOf(club) === "iron" || categoryOf(club) === "wedge");
         return (
           <ClubEntryPanel
             key={entry.id}
             entry={flagged}
             build={equipmentApi.equipment.current.builds[entry.club]}
             onChangeBuild={(build) => equipmentApi.updateBuild("current", entry.club, build)}
+            groupLabel="all irons & wedges"
+            onApplyBuildToGroup={
+              isIronOrWedge && ironWedgeClubs.length > 1
+                ? () =>
+                    equipmentApi.applyBuildToClubs(
+                      "current",
+                      ironWedgeClubs,
+                      equipmentApi.equipment.current.builds[entry.club] ?? {},
+                    )
+                : undefined
+            }
             onAddShot={() => addShot(entry.id)}
             onRemoveShot={(shotId) => removeShot(entry.id, shotId)}
             onRemoveClub={() => removeClub(entry.id)}

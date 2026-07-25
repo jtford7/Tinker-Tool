@@ -16,6 +16,8 @@ interface ClubEntryPanelProps {
   entry: ClubEntry;
   build?: ClubBuild;
   onChangeBuild: (build: Partial<ClubBuild>) => void;
+  onApplyBuildToGroup?: () => void;
+  groupLabel?: string;
   onAddShot: () => void;
   onRemoveShot: (shotId: string) => void;
   onRemoveClub: () => void;
@@ -29,6 +31,8 @@ export function ClubEntryPanel({
   entry,
   build,
   onChangeBuild,
+  onApplyBuildToGroup,
+  groupLabel,
   onAddShot,
   onRemoveShot,
   onRemoveClub,
@@ -85,7 +89,13 @@ export function ClubEntryPanel({
       </div>
 
       <div className="px-3">
-        <BuildRow club={entry.club} build={build} onChange={onChangeBuild} />
+        <BuildRow
+          club={entry.club}
+          build={build}
+          onChange={onChangeBuild}
+          onApplyToGroup={onApplyBuildToGroup}
+          groupLabel={groupLabel}
+        />
       </div>
 
       <div className="overflow-x-auto">
