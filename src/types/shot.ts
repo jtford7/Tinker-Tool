@@ -98,6 +98,10 @@ export interface ClubEntry {
   id: string;
   club: ClubType;
   shots: ShotEntry[];
+  /** Display-only "N shots recorded" count for the quick-average entry path, where a single
+   *  representative shot stands in for an average the user already computed elsewhere. Ignored
+   *  once real per-shot data exists (shots.length > 1) — the shot count is unambiguous then. */
+  manualShotCount?: number;
 }
 
 export interface Session {

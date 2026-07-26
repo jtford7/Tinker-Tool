@@ -34,6 +34,16 @@ export function categoryOf(club: ClubType): ClubCategory {
   return "iron";
 }
 
+/** Full-word display label for club pills ("7i" -> "7 Iron"); wedges/Driver keep their short code
+ *  since those are already the conventional names golfers use. */
+export function clubDisplayLabel(club: ClubType): string {
+  const m = club.match(/^(\d+)([WHi])$/);
+  if (!m) return club;
+  const [, num, letter] = m;
+  const suffix = letter === "W" ? "Wood" : letter === "H" ? "Hybrid" : "Iron";
+  return `${num} ${suffix}`;
+}
+
 /** Nominal loft used only as a fallback ordering/gapping reference when no head spec is attached. */
 export const NOMINAL_LOFT: Record<ClubType, number> = {
   Driver: 10.5,

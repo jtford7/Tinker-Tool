@@ -3,6 +3,7 @@ import type { ClubEntry, ShotEntry, ShotMetrics } from "../types/shot";
 import { METRIC_COLUMNS, METRIC_LABELS, METRIC_UNITS } from "../types/shot";
 import { categoryOf } from "../types/club";
 import type { ClubBuild } from "../types/equipment";
+import type { UnitSystem } from "../hooks/useUnits";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { NumberCell } from "./NumberCell";
 import { metricBoundsWarning } from "../lib/metricBounds";
@@ -10,12 +11,14 @@ import { computeClubStats } from "../lib/aggregate";
 import { round } from "../lib/stats";
 import { PasteImport } from "./PasteImport";
 import { BuildRow } from "./BuildRow";
+import { ClubQuickEntry } from "./ClubQuickEntry";
 
 const COLUMNS: (keyof ShotMetrics)[] = METRIC_COLUMNS;
 
 interface ClubEntryPanelProps {
   entry: ClubEntry;
   build?: ClubBuild;
+  units: UnitSystem;
   onChangeBuild: (build: Partial<ClubBuild>) => void;
   onApplyBuildToGroup?: () => void;
   groupLabel?: string;
@@ -26,11 +29,13 @@ interface ClubEntryPanelProps {
   onResetOverride: (shotId: string, field: "smashFactor" | "spinLoft") => void;
   onToggleExclude: (shotId: string) => void;
   onPasteShots: (shots: ShotEntry[]) => void;
+  onChangeShotCount: (n: number) => void;
 }
 
 export function ClubEntryPanel({
   entry,
   build,
+  units,
   onChangeBuild,
   onApplyBuildToGroup,
   groupLabel,
@@ -41,10 +46,15 @@ export function ClubEntryPanel({
   onResetOverride,
   onToggleExclude,
   onPasteShots,
+  onChangeShotCount,
 }: ClubEntryPanelProps) {
   const stats = computeClubStats(entry);
   const catColor = CATEGORY_COLOR[categoryOf(entry.club)];
   const [showShots, setShowShots] = useState(false);
+  // A single shot (the common case for quick/average entry) is directly editable via the five
+  // aggregate fields; once real multi-shot data exists, that mapping is ambiguous, so switch to a
+  // read-only computed summary and point people at "Edit individual shots" instead.
+  const isQuickEntryable = entry.shots.length <= 1;
 
   const summaryFields = stats
     ? [
@@ -110,38 +120,59 @@ export function ClubEntryPanel({
         />
       </div>
 
-      {stats && (
-        <div className="border-b border-[#e5e2dc] p-3">
-          <div className="mb-2 flex items-center justify-between">
-            <div />
-            <span className="font-mono text-[11px] text-[rgba(28,27,24,0.45)]">{entry.shots.length} shots recorded</span>
+      {isQuickEntryable ? (
+        <>
+          <ClubQuickEntry
+            metrics={entry.shots[0].metrics}
+            shotCount={entry.manualShotCount ?? entry.shots.length}
+            units={units}
+            onChangeMetric={(field, value) => onUpdateShot(entry.shots[0].id, field, value)}
+            onChangeShotCount={onChangeShotCount}
+          />
+          <div className="border-b border-[#e5e2dc] px-3 py-2">
+            <button
+              type="button"
+              onClick={() => setShowShots((v) => !v)}
+              className="text-[11px] text-[rgba(28,27,24,0.5)] underline decoration-dotted hover:text-[#1c1b18]"
+            >
+              {showShots ? "Hide" : "Edit"} individual shots &rarr;
+            </button>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-            {summaryFields.map((f) => (
-              <div key={f.label}>
-                <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
-                  {f.label}
+        </>
+      ) : (
+        stats && (
+          <div className="border-b border-[#e5e2dc] p-3">
+            <div className="mb-2 flex items-center justify-between">
+              <div />
+              <span className="font-mono text-[11px] text-[rgba(28,27,24,0.45)]">{entry.shots.length} shots recorded</span>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+              {summaryFields.map((f) => (
+                <div key={f.label}>
+                  <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
+                    {f.label}
+                  </div>
+                  <div className="flex items-center rounded border border-[#e5e2dc] bg-[#faf9f6] px-2.5 py-2">
+                    <span className="font-numeric text-lg font-semibold text-[#1c1b18]">
+                      {Number.isFinite(f.value) ? f.value : "—"}
+                    </span>
+                    <span className="ml-1.5 text-[11px] text-[rgba(28,27,24,0.4)]">{f.unit}</span>
+                  </div>
                 </div>
-                <div className="flex items-center rounded border border-[#e5e2dc] bg-[#faf9f6] px-2.5 py-2">
-                  <span className="font-numeric text-lg font-semibold text-[#1c1b18]">
-                    {Number.isFinite(f.value) ? f.value : "—"}
-                  </span>
-                  <span className="ml-1.5 text-[11px] text-[rgba(28,27,24,0.4)]">{f.unit}</span>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowShots((v) => !v)}
+              className="mt-2.5 text-[11px] text-[rgba(28,27,24,0.5)] underline decoration-dotted hover:text-[#1c1b18]"
+            >
+              {showShots ? "Hide" : "Edit"} individual shots &rarr;
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setShowShots((v) => !v)}
-            className="mt-2.5 text-[11px] text-[rgba(28,27,24,0.5)] underline decoration-dotted hover:text-[#1c1b18]"
-          >
-            {showShots ? "Hide" : "Edit"} individual shots &rarr;
-          </button>
-        </div>
+        )
       )}
 
-      {(showShots || !stats) && (
+      {(showShots || (!stats && !isQuickEntryable)) && (
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-xs">
           <thead>

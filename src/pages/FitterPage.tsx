@@ -12,6 +12,8 @@ import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { projectShaftChange } from "../lib/analysis/impact";
 import { IntakeForm } from "../components/fitter/IntakeForm";
 import { ScoredList } from "../components/fitter/ScoredList";
+import { TopChangesList } from "../components/fitter/TopChangesList";
+import { deriveTopChanges } from "../lib/fitter/topChanges";
 
 interface FitterPageProps {
   session: Session;
@@ -62,6 +64,11 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
   const currentShaft = findShaft(currentBuild?.shaftId);
   const currentHead = findHead(currentBuild?.headId);
   const currentBall = findBall(equipment.current.ballId);
+
+  const topChanges = useMemo(
+    () => deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft),
+    [selectedClub, needs, stats, currentBuild, currentShaft],
+  );
 
   return (
     <div className="space-y-6 p-3 sm:p-4">
@@ -118,6 +125,15 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
           </ul>
         </section>
       )}
+
+      <section>
+        <h2 className="mb-1 text-sm font-semibold text-[#1c1b18]">Three changes, ranked by confidence</h2>
+        <p className="mb-3 text-xs text-[rgba(28,27,24,0.5)]">
+          A plain-language summary of the math below — specific shaft/head/ball picks from the
+          catalog follow underneath.
+        </p>
+        <TopChangesList changes={topChanges} />
+      </section>
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="rounded-lg border border-[#e5e2dc] bg-white p-3">

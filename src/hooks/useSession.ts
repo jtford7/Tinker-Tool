@@ -154,6 +154,13 @@ export function useSession() {
     }));
   }, []);
 
+  const setManualShotCount = useCallback((clubEntryId: string, count: number) => {
+    setSession((s) => ({
+      ...s,
+      clubs: s.clubs.map((c) => (c.id === clubEntryId ? { ...c, manualShotCount: count } : c)),
+    }));
+  }, []);
+
   /** Appends shots to an existing club entry (e.g. from a paste-import). */
   const addShotsToClub = useCallback((clubEntryId: string, shots: ShotEntry[]) => {
     setSession((s) => ({
@@ -195,5 +202,6 @@ export function useSession() {
     replaceClubShots,
     addShotsToClub,
     importShots,
+    setManualShotCount,
   };
 }

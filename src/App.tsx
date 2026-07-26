@@ -8,6 +8,8 @@ import { SessionsPage } from "./pages/SessionsPage";
 import { FitterPage } from "./pages/FitterPage";
 import { useEquipmentSet } from "./hooks/useEquipmentSet";
 import { useHandedness } from "./hooks/useHandedness";
+import { useUnits } from "./hooks/useUnits";
+import { SegmentedToggle } from "./components/SegmentedToggle";
 
 /** The guided walkthrough: steps 1-4 are the linear fitting flow (each has a Back/Next footer);
  *  Landing and Sessions are utility tabs reachable directly but not part of the numbered flow. */
@@ -24,7 +26,8 @@ function App() {
   const [tab, setTab] = useState<Tab>("Landing");
   const sessionApi = useSession();
   const equipmentApi = useEquipmentSet();
-  const { handedness, toggle: toggleHandedness } = useHandedness();
+  const { handedness, setHandedness } = useHandedness();
+  const { units, setUnits } = useUnits();
 
   const stepIndex = STEPS.findIndex((s) => s.tab === tab);
   const nextStep = stepIndex >= 0 ? STEPS[stepIndex + 1] : undefined;
@@ -44,17 +47,24 @@ function App() {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={toggleHandedness}
+            <SegmentedToggle
+              value={handedness}
+              onChange={setHandedness}
               title="Dexterity — flips left/right wording on directional numbers (spin axis, curve, face/path) to match the golfer's dominant hand"
-              className="flex shrink-0 items-center gap-1 rounded-full border border-[#e5e2dc] bg-white px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.6)] hover:border-[#1e4d36] sm:px-2.5 sm:py-1.5 sm:text-xs"
-            >
-              <span
-                className={`inline-block h-1.5 w-1.5 rounded-full ${handedness === "right" ? "bg-[var(--cat-driver)]" : "bg-[var(--cat-wood)]"}`}
-              />
-              {handedness === "right" ? "RH" : "LH"}
-            </button>
+              options={[
+                { value: "right", label: "RH" },
+                { value: "left", label: "LH" },
+              ]}
+            />
+            <SegmentedToggle
+              value={units}
+              onChange={setUnits}
+              title="Units — mph/yards or km/h/meters for displayed speed and distance figures"
+              options={[
+                { value: "imperial", label: "YD / MPH" },
+                { value: "metric", label: "M / KPH" },
+              ]}
+            />
             <nav className="flex gap-1 overflow-x-auto">
               {TABS.map((t) => {
                 const stepNum = STEPS.findIndex((s) => s.tab === t);
@@ -100,6 +110,7 @@ function App() {
             session={sessionApi.session}
             sessionApi={sessionApi}
             equipmentApi={equipmentApi}
+            units={units}
           />
         )}
         {tab === "Equipment" && (
@@ -121,6 +132,7 @@ function App() {
             session={sessionApi.session}
             equipment={equipmentApi.equipment}
             handedness={handedness}
+            units={units}
           />
         )}
         {tab === "History" && (
@@ -131,6 +143,7 @@ function App() {
               setTab("Data Input");
             }}
             onStartNew={sessionApi.startNewSession}
+            units={units}
           />
         )}
 

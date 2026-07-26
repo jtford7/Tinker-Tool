@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import type { Session } from "../types/shot";
 import type { EquipmentSet } from "../types/equipment";
 import type { Handedness } from "../hooks/useHandedness";
+import type { UnitSystem } from "../hooks/useUnits";
+import { FittingTargetsSection } from "../components/FittingTargetsSection";
 import { analyzeBag } from "../lib/analysis";
 import { projectShaftChange } from "../lib/analysis/impact";
 import { findShaft } from "../data/equipment";
@@ -12,7 +14,7 @@ import { CarryHistogram } from "../components/charts/CarryHistogram";
 import { BagGappingChart } from "../components/BagGappingChart";
 import { WhatIfPanel } from "../components/WhatIfPanel";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
-import { NOMINAL_LOFT, categoryOf, type ClubType } from "../types/club";
+import { NOMINAL_LOFT, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
 import { CATEGORY_COLOR, STATUS_COLOR } from "../lib/categoryColor";
 import { driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
 
@@ -20,9 +22,10 @@ interface ReportPageProps {
   session: Session;
   equipment: EquipmentSet;
   handedness: Handedness;
+  units: UnitSystem;
 }
 
-export function ReportPage({ session, equipment, handedness }: ReportPageProps) {
+export function ReportPage({ session, equipment, handedness, units }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   const activeClub = selectedClub ?? session.clubs[0]?.club ?? null;
@@ -142,7 +145,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
                   border: `1px solid ${activeClub === c.club ? CATEGORY_COLOR[categoryOf(c.club)].hex : "#e5e2dc"}`,
                 }}
               >
-                {c.club}
+                {clubDisplayLabel(c.club)}
               </button>
             ))}
           </div>
@@ -209,6 +212,17 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
             <p className="mt-3 border-t border-[#e5e2dc] pt-2.5 text-xs text-[rgba(28,27,24,0.55)]">{gapTakeaway}</p>
           </div>
         </div>
+
+        {activeClub && categoryOf(activeClub) === "driver" && (
+          <FittingTargetsSection
+            club={activeClub}
+            units={units}
+            avgBallSpeed={activeStats && activeStats.ballSpeed.n > 0 ? activeStats.ballSpeed.median : undefined}
+            avgLaunchAngle={activeStats && activeStats.launchAngle.n > 0 ? activeStats.launchAngle.median : undefined}
+            avgSpinRate={activeStats && activeStats.spinRate.n > 0 ? activeStats.spinRate.median : undefined}
+            avgCarry={activeStats && activeStats.carryDistance.n > 0 ? activeStats.carryDistance.median : undefined}
+          />
+        )}
 
         {activeCa && (
           <section className="rounded-lg border-l-4 bg-white p-3" style={{ borderLeftColor: activeCatColor.hex }}>

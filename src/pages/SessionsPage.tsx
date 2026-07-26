@@ -1,17 +1,60 @@
 import { useMemo, useState } from "react";
 import type { ClubType } from "../types/club";
+import { categoryOf } from "../types/club";
 import type { Session } from "../types/shot";
+import type { UnitSystem } from "../hooks/useUnits";
 import { useSavedSessions } from "../hooks/useSavedSessions";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
+import { analyzeBag } from "../lib/analysis";
+import { formatDistance, distanceUnitLabel } from "../lib/units";
 import { LineChart } from "../components/charts/LineChart";
+
+const EMPTY_EQUIPMENT = { current: { builds: {} }, candidate: { builds: {} } };
+
+/** "Driver" if every club in the session is the same category, else "Full bag" — a rough label
+ *  for what a session was about, since sessions don't record an explicit focus. */
+function sessionFocus(s: Session): string {
+  const categories = new Set(s.clubs.map((c) => categoryOf(c.club)));
+  if (categories.size === 0) return "—";
+  if (categories.size > 1) return "Full bag";
+  const [only] = categories;
+  return only === "driver" ? "Driver" : only.charAt(0).toUpperCase() + only.slice(1) + "s";
+}
+
+/** Verdict computed against an empty equipment set (saved sessions don't snapshot equipment) — so
+ *  only swing-data-driven flags (launch/spin window, smash factor) inform it, not shaft-weight
+ *  mismatches that need a build to compare against. */
+function sessionVerdict(s: Session): string {
+  const analysis = analyzeBag(s, EMPTY_EQUIPMENT);
+  return analysis.recommendations[0]?.action ?? "Setup checks out";
+}
+
+function sessionAvgCarry(s: Session): number | undefined {
+  const carries = s.clubs
+    .map((c) => computeClubStats({ ...c, shots: flagOutliers(c.shots) }))
+    .filter((st): st is NonNullable<typeof st> => !!st && st.carryDistance.n > 0)
+    .map((st) => st.carryDistance.median);
+  if (carries.length === 0) return undefined;
+  return carries.reduce((a, b) => a + b, 0) / carries.length;
+}
+
+function sessionDispersion(s: Session): number | undefined {
+  const devs = s.clubs
+    .map((c) => computeClubStats({ ...c, shots: flagOutliers(c.shots) }))
+    .filter((st): st is NonNullable<typeof st> => !!st && st.curveDistance.n > 0)
+    .map((st) => st.curveDistance.stdDev);
+  if (devs.length === 0) return undefined;
+  return devs.reduce((a, b) => a + b, 0) / devs.length;
+}
 
 interface SessionsPageProps {
   session: Session;
   onLoad: (session: Session) => void;
   onStartNew: () => void;
+  units: UnitSystem;
 }
 
-export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps) {
+export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPageProps) {
   const { sessions, save, remove } = useSavedSessions();
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -110,65 +153,79 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
         {sessions.length === 0 ? (
           <p className="text-xs text-[rgba(28,27,24,0.5)]">No saved sessions yet.</p>
         ) : (
-          <div className="space-y-1.5">
-            {sessions
-              .slice()
-              .sort((a, b) => b.date.localeCompare(a.date))
-              .map((s) => {
-                const checked = compareIds.includes(s.id);
-                return (
-                <div
-                  key={s.id}
-                  className="flex items-center justify-between rounded-md border-l-4 bg-white px-3 py-2 text-xs"
-                  style={{ borderLeftColor: "var(--cat-hybrid)" }}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => toggleCompare(s.id)}
-                      aria-label="Select for comparison"
-                      className="h-4 w-4 shrink-0 rounded border"
-                      style={{
-                        borderColor: checked ? "#1e4d36" : "#e5e2dc",
-                        background: checked ? "#1e4d36" : "transparent",
-                      }}
-                    />
-                    <div>
-                      <span className="font-medium text-[#1c1b18]">{s.name}</span>
-                      <span className="ml-2 font-numeric text-[rgba(28,27,24,0.5)]">{s.date}</span>
-                      <span className="ml-2 text-[rgba(28,27,24,0.5)]">
-                        {s.clubs.length} club{s.clubs.length === 1 ? "" : "s"}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (
-                          session.clubs.length === 0 ||
-                          confirm(`Load "${s.name}"? "${session.name}" has unsaved data that will be lost unless you've already saved it.`)
-                        ) {
-                          onLoad(s);
-                        }
-                      }}
-                      className="rounded border border-[#e5e2dc] px-2 py-1 text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
-                    >
-                      Load
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (confirm(`Delete "${s.name}"? This can't be undone.`)) remove(s.id);
-                      }}
-                      className="rounded border border-red-300 px-2 py-1 text-red-600 hover:bg-red-50"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-                );
-              })}
+          <div className="overflow-x-auto rounded-lg border border-[#e5e2dc] bg-white">
+            <table className="w-full min-w-[640px] border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-[#e5e2dc] text-left font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
+                  <th className="w-8 px-3 py-2"></th>
+                  <th className="px-2 py-2 font-normal">Date</th>
+                  <th className="px-2 py-2 font-normal">Focus</th>
+                  <th className="px-2 py-2 font-normal">Verdict</th>
+                  <th className="px-2 py-2 text-right font-normal">Avg Carry</th>
+                  <th className="px-3 py-2 text-right font-normal">Dispersion</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sessions
+                  .slice()
+                  .sort((a, b) => b.date.localeCompare(a.date))
+                  .map((s) => {
+                    const checked = compareIds.includes(s.id);
+                    const avgCarry = sessionAvgCarry(s);
+                    const dispersion = sessionDispersion(s);
+                    return (
+                      <tr key={s.id} className="border-b border-[#e5e2dc] last:border-b-0 hover:bg-[#faf9f6]">
+                        <td className="px-3 py-2.5">
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(s.id)}
+                            aria-label="Select for comparison"
+                            className="h-4 w-4 shrink-0 rounded border"
+                            style={{
+                              borderColor: checked ? "#1e4d36" : "#e5e2dc",
+                              background: checked ? "#1e4d36" : "transparent",
+                            }}
+                          />
+                        </td>
+                        <td className="px-2 py-2.5 font-numeric text-[rgba(28,27,24,0.7)]">{s.date}</td>
+                        <td className="px-2 py-2.5 font-semibold text-[#1c1b18]">{sessionFocus(s)}</td>
+                        <td className="px-2 py-2.5 text-[rgba(28,27,24,0.6)]">{sessionVerdict(s)}</td>
+                        <td className="px-2 py-2.5 text-right font-numeric font-semibold text-[#1c1b18]">
+                          {avgCarry !== undefined ? `${formatDistance(avgCarry, units, 0)} ${distanceUnitLabel(units)}` : "—"}
+                        </td>
+                        <td className="px-3 py-2.5 text-right font-numeric font-semibold text-[#1c1b18]">
+                          {dispersion !== undefined ? `${formatDistance(dispersion, units, 1)} ${distanceUnitLabel(units)}` : "—"}
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-right">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (
+                                session.clubs.length === 0 ||
+                                confirm(`Load "${s.name}"? "${session.name}" has unsaved data that will be lost unless you've already saved it.`)
+                              ) {
+                                onLoad(s);
+                              }
+                            }}
+                            className="mr-2 rounded border border-[#e5e2dc] px-2 py-1 text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
+                          >
+                            Load
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (confirm(`Delete "${s.name}"? This can't be undone.`)) remove(s.id);
+                            }}
+                            className="rounded border border-red-300 px-2 py-1 text-red-600 hover:bg-red-50"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
           </div>
         )}
       </section>
