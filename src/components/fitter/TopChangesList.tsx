@@ -35,8 +35,7 @@ export function TopChangesList({ changes }: TopChangesListProps) {
                 >
                   {conf.label}
                 </span>
-                <div className="mb-1 text-[19px] font-semibold tracking-tight text-[#1c1b18]">{c.title}</div>
-                {c.product && <div className="mb-2.5 font-mono text-[12.5px] font-semibold text-[#1e4d36]">{c.product}</div>}
+                <div className="text-[19px] font-semibold tracking-tight text-[#1c1b18]">{c.title}</div>
                 <p className="mt-2.5 text-sm leading-relaxed text-[rgba(28,27,24,0.62)]">{c.description}</p>
               </div>
               <div>

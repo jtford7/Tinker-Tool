@@ -12,8 +12,6 @@ import { flagOutliers } from "../lib/aggregate";
 import { categoryOf, clubDisplayLabel } from "../types/club";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import type { Session } from "../types/shot";
-import { EquipmentSelect } from "../components/EquipmentSelect";
-import { BALLS, findBall } from "../data/equipment";
 
 interface DataEntryPageProps {
   session: Session;
@@ -129,39 +127,6 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunA
               })}
             </div>
           )}
-
-          {session.clubs.length > 0 &&
-            (() => {
-              const selectedBall = findBall(equipmentApi.equipment.current.ballId);
-              const ballOptions = BALLS.map((b) => ({
-                id: b.id,
-                label: `${b.brand} ${b.model}`,
-                description: b.description,
-                iconKind: "ball" as const,
-                iconColor: "#e6e6e0",
-              }));
-              return (
-                <div className="mb-4 rounded-lg border border-[#e5e2dc] bg-white p-5">
-                  <div className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
-                    Ball in play
-                  </div>
-                  <div className="max-w-[320px]">
-                    <EquipmentSelect
-                      options={ballOptions}
-                      value={equipmentApi.equipment.current.ballId}
-                      onChange={(id) => equipmentApi.setBall("current", id ?? "")}
-                      placeholder="Select ball…"
-                    />
-                  </div>
-                  {selectedBall && (
-                    <p className="mt-2 text-xs text-[rgba(28,27,24,0.5)]">
-                      {selectedBall.brand} {selectedBall.model}
-                      {selectedBall.description ? ` — ${selectedBall.description}` : ""}
-                    </p>
-                  )}
-                </div>
-              );
-            })()}
 
           {activeEntry &&
             (() => {

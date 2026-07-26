@@ -1,10 +1,9 @@
 import type { ClubStats } from "../../types/shot";
 import type { ClubType } from "../../types/club";
 import { categoryOf, NOMINAL_LOFT } from "../../types/club";
-import type { BallSpec, ClubBuild, ShaftFlex, ShaftSpec } from "../../types/equipment";
+import type { ClubBuild, ShaftFlex, ShaftSpec } from "../../types/equipment";
 import type { FittingNeeds } from "./needs";
 import { projectShaftChange } from "../analysis/impact";
-import { SHAFTS, BALLS } from "../../data/equipment";
 
 const FLEX_LABEL: Record<ShaftFlex, string> = {
   L: "Ladies",
@@ -23,29 +22,6 @@ export interface TopChange {
   specFrom?: string;
   specTo: string;
   improvement?: string;
-  /** A specific real catalog product this change points toward, e.g. "Fujikura Ventus Red 5R" —
-   *  shown as a small label under the title, distinct from the generic spec-change column. */
-  product?: string;
-}
-
-/** Picks the closest real shaft in the catalog to a flex/weight target, for the shaft-change
- *  card's "product" line — a single best-guess pick, not the old full scored catalog list. */
-function bestShaftMatch(category: "wood" | "iron", flexTarget: ShaftFlex, weightTargetGrams: number): ShaftSpec | undefined {
-  const candidates = SHAFTS.filter((s) => s.category === category && s.flexOptions.includes(flexTarget));
-  if (candidates.length === 0) return undefined;
-  return candidates.reduce((best, s) => {
-    const mid = (s.weightRangeGrams[0] + s.weightRangeGrams[1]) / 2;
-    const bestMid = (best.weightRangeGrams[0] + best.weightRangeGrams[1]) / 2;
-    return Math.abs(mid - weightTargetGrams) < Math.abs(bestMid - weightTargetGrams) ? s : best;
-  });
-}
-
-/** Picks a real lower-spin ball for the ball-switch card — any catalog ball whose driver spin
- *  tendency reads "low", preferring the lowest compression as a (rough) tiebreak. */
-function bestLowSpinBall(): BallSpec | undefined {
-  const candidates = BALLS.filter((b) => b.driverSpinTendency === "low");
-  if (candidates.length === 0) return undefined;
-  return candidates.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
 }
 
 /** Distills the Fitter's shaft/head math into up to three plain "change this" cards, ranked by how
@@ -57,7 +33,6 @@ export function deriveTopChanges(
   stats: ClubStats | null,
   currentBuild: ClubBuild | undefined,
   currentShaft: ShaftSpec | undefined,
-  currentBall?: BallSpec,
 ): TopChange[] {
   const category = categoryOf(club);
   const changes: TopChange[] = [];
@@ -73,8 +48,6 @@ export function deriveTopChanges(
     const specFrom =
       currentFlex || currentWeight ? `${currentFlex ? FLEX_LABEL[currentFlex] : "?"} / ${currentWeight ?? "?"}g` : undefined;
     const specTo = `${targetLabel} / ${needs.weightTargetGrams}g`;
-    const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
-    const matchedShaft = bestShaftMatch(shaftCategory, needs.flexTarget, needs.weightTargetGrams);
     changes.push({
       confidence: hasMeasuredClubSpeed ? "high" : "low",
       title: flexMismatch || weightMismatch ? "Adjust shaft flex and weight" : "Confirm shaft flex and weight",
@@ -85,29 +58,7 @@ export function deriveTopChanges(
         : `No measured club speed yet — ${targetLabel} flex around ${needs.weightTargetGrams}g is an estimate from your skill level, not your actual swing.`,
       specFrom,
       specTo,
-      product: matchedShaft ? `${matchedShaft.brand} ${matchedShaft.model}` : undefined,
     });
-  }
-
-  // 1b. Ball switch — only when spin needs to come down and the ball currently in play is
-  //     already a higher-spin construction (or unknown), since a low-spin shaft change alone
-  //     won't fix a ball that's compounding the problem.
-  if ((category === "driver" || category === "wood") && needs.spinDelta === -1 && currentBall?.driverSpinTendency !== "low") {
-    const lowSpinBall = bestLowSpinBall();
-    if (lowSpinBall) {
-      const currentBallLabel = currentBall ? `${currentBall.brand} ${currentBall.model}` : "current ball";
-      changes.push({
-        confidence: hasMeasuredClubSpeed && stats && stats.spinRate.n > 0 ? "medium" : "low",
-        title: "Switch to a lower-spin ball",
-        description: currentBall
-          ? `You're currently gaming a ${currentBallLabel} — with spin already running high off the driver, a firmer, lower-spin ball compounds the issue rather than correcting it.`
-          : `Spin is running high off the driver — no current ball is logged, but a firmer, lower-spin construction would help rather than compound the issue.`,
-        specFrom: currentBallLabel,
-        specTo: `${lowSpinBall.brand} ${lowSpinBall.model}`,
-        improvement: "-150 to -250 RPM driver spin",
-        product: `${lowSpinBall.brand} ${lowSpinBall.model}`,
-      });
-    }
   }
 
   // 2. Loft (driver/wood only — no reliable dialed-in "current loft" is tracked, so this uses the
