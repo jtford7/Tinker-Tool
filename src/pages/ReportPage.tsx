@@ -30,9 +30,9 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
       .map((entry) => {
         const stats = computeClubStats({ ...entry, shots: flagOutliers(entry.shots) });
         if (!stats || stats.carryDistance.n === 0) return null;
-        return { club: entry.club, carry: stats.carryDistance.median, color: CATEGORY_COLOR[categoryOf(entry.club)].hex };
+        return { club: entry.club as string, carry: stats.carryDistance.median, color: CATEGORY_COLOR[categoryOf(entry.club)].hex };
       })
-      .filter((r): r is { club: string; carry: number; color: string } => r !== null)
+      .filter((r): r is NonNullable<typeof r> => r !== null)
       .sort((a, b) => NOMINAL_LOFT[a.club as keyof typeof NOMINAL_LOFT] - NOMINAL_LOFT[b.club as keyof typeof NOMINAL_LOFT]);
 
     return rows.map((r, i) => {

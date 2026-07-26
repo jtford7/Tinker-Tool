@@ -39,12 +39,10 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
     const ea = sa.clubs.find((c) => c.club === activeClub);
     const eb = sb.clubs.find((c) => c.club === activeClub);
     if (!ea || !eb) return null;
-    return {
-      sa,
-      sb,
-      statsA: computeClubStats({ ...ea, shots: flagOutliers(ea.shots) }),
-      statsB: computeClubStats({ ...eb, shots: flagOutliers(eb.shots) }),
-    };
+    const statsA = computeClubStats({ ...ea, shots: flagOutliers(ea.shots) });
+    const statsB = computeClubStats({ ...eb, shots: flagOutliers(eb.shots) });
+    if (!statsA || !statsB) return null;
+    return { sa, sb, statsA, statsB };
   }, [compareIds, sessions, activeClub]);
 
   const trend = useMemo(() => {
