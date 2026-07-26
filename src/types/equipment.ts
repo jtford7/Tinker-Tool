@@ -60,6 +60,10 @@ export interface ClubBuild {
   shaftFlex?: ShaftFlex;
   shaftWeightGrams?: number;
   gripModel?: string;
+  /** Loft in degrees. Undefined falls back to the club's standard nominal loft (see
+   *  `NOMINAL_LOFT` in types/club.ts) — set explicitly to override, most commonly for wedges
+   *  bent to a non-standard loft. */
+  loftDeg?: number;
 }
 
 export interface BagEquipment {

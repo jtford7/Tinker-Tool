@@ -1,6 +1,6 @@
 import type { ClubEntry, ClubStats } from "../../types/shot";
 import type { Flag } from "../../types/analysis";
-import { NOMINAL_LOFT, categoryOf } from "../../types/club";
+import { byClubOrder, categoryOf } from "../../types/club";
 import type { BagEquipment } from "../../types/equipment";
 import { findShaft } from "../../data/equipment";
 import { round } from "../stats";
@@ -11,13 +11,11 @@ interface ClubWithStats {
 }
 
 /** Bag-wide checks that only make sense comparing adjacent clubs: distance gapping, spin
- *  progression, and shaft weight/flex progression. Sorted by nominal loft ascending (driver -> LW),
- *  which is the practical "through the bag" order fitters gap against. */
+ *  progression, and shaft weight/flex progression. Sorted in the canonical driver -> LW club
+ *  order, which is the practical "through the bag" order fitters gap against. */
 export function analyzeGapping(clubs: ClubWithStats[], equipment?: BagEquipment): Flag[] {
   const flags: Flag[] = [];
-  const sorted = [...clubs].sort(
-    (a, b) => NOMINAL_LOFT[a.entry.club] - NOMINAL_LOFT[b.entry.club],
-  );
+  const sorted = [...clubs].sort((a, b) => byClubOrder(a.entry.club, b.entry.club));
 
   for (let i = 0; i < sorted.length - 1; i++) {
     const a = sorted[i];

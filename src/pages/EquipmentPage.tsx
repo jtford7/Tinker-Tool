@@ -1,7 +1,7 @@
 import type { useEquipmentSet } from "../hooks/useEquipmentSet";
 import type { EquipmentSet } from "../types/equipment";
 import type { Session } from "../types/shot";
-import { categoryOf } from "../types/club";
+import { byClubOrder, categoryOf } from "../types/club";
 import { BuildRow } from "../components/BuildRow";
 import { EquipmentSelect } from "../components/EquipmentSelect";
 import { BALLS } from "../data/equipment";
@@ -33,7 +33,8 @@ function BagColumn({
     iconColor: "#e6e6e0",
   }));
 
-  const ironWedgeClubs = clubs
+  const orderedClubs = clubs.slice().sort((a, b) => byClubOrder(a.club, b.club));
+  const ironWedgeClubs = orderedClubs
     .map((c) => c.club)
     .filter((club) => categoryOf(club) === "iron" || categoryOf(club) === "wedge");
 
@@ -58,14 +59,15 @@ function BagColumn({
         </p>
       ) : (
         <div>
-          <div className="hidden grid-cols-[3rem_1fr_1fr_5.5rem_5rem] gap-2 border-b border-[#e5e2dc] pb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)] sm:grid">
+          <div className="hidden grid-cols-[3rem_1fr_1fr_5.5rem_5rem_4.5rem] gap-2 border-b border-[#e5e2dc] pb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)] sm:grid">
             <span>Club</span>
             <span>Head</span>
             <span>Shaft</span>
             <span>Flex</span>
             <span>Weight</span>
+            <span>Loft</span>
           </div>
-          {clubs.map((c) => {
+          {orderedClubs.map((c) => {
             const isIronOrWedge = categoryOf(c.club) === "iron" || categoryOf(c.club) === "wedge";
             return (
               <BuildRow

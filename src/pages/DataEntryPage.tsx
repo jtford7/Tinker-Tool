@@ -9,7 +9,7 @@ import { UploadImport } from "../components/UploadImport";
 import { TemplateSection } from "../components/TemplateSection";
 import { SegmentedToggle } from "../components/SegmentedToggle";
 import { flagOutliers } from "../lib/aggregate";
-import { categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
+import { byClubOrder, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import type { Session } from "../types/shot";
 import { EquipmentSelect } from "../components/EquipmentSelect";
@@ -50,7 +50,8 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunA
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const activeEntry = session.clubs.find((c) => c.id === selectedClubId) ?? session.clubs[0];
+  const orderedClubs = session.clubs.slice().sort((a, b) => byClubOrder(a.club, b.club));
+  const activeEntry = orderedClubs.find((c) => c.id === selectedClubId) ?? orderedClubs[0];
 
   function handleImport(imports: { club: ClubType; shots: import("../types/shot").ShotEntry[] }[]) {
     // If the auto-added placeholder club (a single untouched all-zero shot) is about to receive
@@ -67,7 +68,14 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunA
 
   return (
     <div className="p-3 sm:p-4">
-      <div className="mb-4 flex justify-end">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="mb-2 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">New session</div>
+          <h1 className="mb-1.5 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[32px]">
+            Enter launch monitor data
+          </h1>
+          <p className="text-sm text-[rgba(28,27,24,0.55)]">Averages per club are fine — more shots per club improves confidence.</p>
+        </div>
         <SegmentedToggle
           value={mode}
           onChange={setMode}
@@ -86,7 +94,7 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunA
       ) : (
         <>
           <div className="mb-4 flex flex-wrap items-center gap-1.5">
-            {session.clubs.map((c) => {
+            {orderedClubs.map((c) => {
               const active = activeEntry?.id === c.id;
               const color = CATEGORY_COLOR[categoryOf(c.club)].hex;
               return (

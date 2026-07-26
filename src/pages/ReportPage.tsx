@@ -11,7 +11,7 @@ import { LaunchSpinChart } from "../components/charts/LaunchSpinChart";
 import { CarryHistogram } from "../components/charts/CarryHistogram";
 import { BagGappingChart } from "../components/BagGappingChart";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
-import { NOMINAL_LOFT, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
+import { byClubOrder, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
 
@@ -35,7 +35,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
         return { club: entry.club, carry: stats.carryDistance.median, color: CATEGORY_COLOR[categoryOf(entry.club)].hex };
       })
       .filter((r): r is NonNullable<typeof r> => r !== null)
-      .sort((a, b) => NOMINAL_LOFT[a.club] - NOMINAL_LOFT[b.club]);
+      .sort((a, b) => byClubOrder(a.club, b.club));
 
     return rows.map((r, i) => {
       const next = rows[i + 1];
@@ -122,7 +122,10 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
             </p>
           </section>
           <div className="flex flex-wrap justify-end gap-2">
-            {session.clubs.map((c) => (
+            {session.clubs
+              .slice()
+              .sort((a, b) => byClubOrder(a.club, b.club))
+              .map((c) => (
               <button
                 key={c.club}
                 type="button"

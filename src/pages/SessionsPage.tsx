@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { ClubType } from "../types/club";
-import { categoryOf } from "../types/club";
+import { byClubOrder, categoryOf } from "../types/club";
 import type { Session } from "../types/shot";
 import type { UnitSystem } from "../hooks/useUnits";
 import { useSavedSessions } from "../hooks/useSavedSessions";
@@ -70,7 +70,7 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
   const clubsAcrossSessions = useMemo(() => {
     const set = new Set<ClubType>();
     for (const s of sessions) for (const c of s.clubs) set.add(c.club);
-    return Array.from(set);
+    return Array.from(set).sort(byClubOrder);
   }, [sessions]);
 
   const activeClub = selectedClub ?? clubsAcrossSessions[0] ?? null;

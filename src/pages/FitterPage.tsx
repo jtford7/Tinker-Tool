@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Session } from "../types/shot";
 import type { EquipmentSet } from "../types/equipment";
 import type { Handedness } from "../hooks/useHandedness";
-import { categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
+import { byClubOrder, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
 import { DEFAULT_INTAKE } from "../types/fitter";
 import { computeFittingNeeds } from "../lib/fitter/needs";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
@@ -24,7 +24,8 @@ const INTAKE = DEFAULT_INTAKE;
 
 export function FitterPage({ session, equipment }: FitterPageProps) {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
-  const activeEntry = session.clubs.find((c) => c.id === selectedClubId) ?? session.clubs[0];
+  const orderedClubs = useMemo(() => session.clubs.slice().sort((a, b) => byClubOrder(a.club, b.club)), [session.clubs]);
+  const activeEntry = orderedClubs.find((c) => c.id === selectedClubId) ?? orderedClubs[0];
   const selectedClub: ClubType | undefined = activeEntry?.club;
 
   const stats = useMemo(() => {
@@ -66,7 +67,7 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
           </h1>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
-          {session.clubs.map((c) => (
+          {orderedClubs.map((c) => (
             <button
               key={c.id}
               type="button"
