@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ShotMetrics } from "../types/shot";
 import type { UnitSystem } from "../hooks/useUnits";
 import { formatSpeed, formatDistance, speedUnitLabel, distanceUnitLabel } from "../lib/units";
@@ -32,6 +33,12 @@ interface ClubQuickEntryProps {
  *  This is the quick path; "Edit individual shots" (in ClubEntryPanel) still reaches the full
  *  per-shot table for anyone who wants outlier flagging across many real shots. */
 export function ClubQuickEntry({ metrics, shotCount, units, onChangeMetric, onChangeShotCount }: ClubQuickEntryProps) {
+  // While a field is being actively typed into, its input shows exactly what was typed rather
+  // than the canonical formatted value — reformatting on every keystroke (e.g. rounding to one
+  // decimal) fights normal multi-digit entry, since each keystroke's formatted result gets fed
+  // back in as the next value. The draft clears on blur, snapping back to the canonical display.
+  const [drafts, setDrafts] = useState<Partial<Record<keyof ShotMetrics, string>>>({});
+
   function displayValue(f: QuickField): string {
     const raw = metrics[f.key];
     if (!Number.isFinite(raw)) return "";
@@ -82,8 +89,19 @@ export function ClubQuickEntry({ metrics, shotCount, units, onChangeMetric, onCh
               >
                 <input
                   type="number"
-                  value={displayValue(f)}
-                  onChange={(e) => parseAndStore(f, e.target.value)}
+                  value={drafts[f.key] ?? displayValue(f)}
+                  onChange={(e) => {
+                    setDrafts((d) => ({ ...d, [f.key]: e.target.value }));
+                    parseAndStore(f, e.target.value);
+                  }}
+                  onFocus={(e) => e.currentTarget.select()}
+                  onBlur={() =>
+                    setDrafts((d) => {
+                      const next = { ...d };
+                      delete next[f.key];
+                      return next;
+                    })
+                  }
                   placeholder="—"
                   className={`w-full min-w-0 bg-transparent font-numeric text-lg font-semibold focus:outline-none ${warning ? "text-red-700" : "text-[#1c1b18]"}`}
                 />

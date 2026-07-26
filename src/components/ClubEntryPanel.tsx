@@ -79,7 +79,7 @@ export function ClubEntryPanel({
           >
             {catColor.label}
           </span>
-          <h3 className="font-numeric text-sm font-semibold text-[#1c1b18]">{entry.club}</h3>
+          <h3 className="text-sm font-semibold text-[#1c1b18]">{entry.club}</h3>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
