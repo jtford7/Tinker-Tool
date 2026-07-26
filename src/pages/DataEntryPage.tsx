@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSession } from "../hooks/useSession";
 import type { useEquipmentSet } from "../hooks/useEquipmentSet";
 import { useSavedSessions } from "../hooks/useSavedSessions";
@@ -9,7 +9,7 @@ import { UploadImport } from "../components/UploadImport";
 import { TemplateSection } from "../components/TemplateSection";
 import { SegmentedToggle } from "../components/SegmentedToggle";
 import { flagOutliers } from "../lib/aggregate";
-import { categoryOf, clubDisplayLabel } from "../types/club";
+import { categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import type { Session } from "../types/shot";
 import { EquipmentSelect } from "../components/EquipmentSelect";
@@ -39,54 +39,35 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunA
     setManualShotCount,
   } = sessionApi;
   const { save } = useSavedSessions();
-  const [justSaved, setJustSaved] = useState(false);
   const [mode, setMode] = useState<EntryMode>("manual");
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
+  const [addingClub, setAddingClub] = useState(false);
 
-  function handleSave() {
-    save(session);
-    setJustSaved(true);
-    setTimeout(() => setJustSaved(false), 2500);
-  }
+  // Land on a single club card by default — "Driver" — rather than an empty picker, matching the
+  // home page's single-club focus. Only auto-adds once, on first visit to an empty session.
+  useEffect(() => {
+    if (session.clubs.length === 0) addClub("Driver" as ClubType);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const activeEntry = session.clubs.find((c) => c.id === selectedClubId) ?? session.clubs[0];
 
+  function handleImport(imports: { club: ClubType; shots: import("../types/shot").ShotEntry[] }[]) {
+    // If the auto-added placeholder club (a single untouched all-zero shot) is about to receive
+    // imported shots, drop the placeholder first so it doesn't drag the averages toward zero.
+    for (const { club } of imports) {
+      const placeholder = session.clubs.find(
+        (c) => c.club === club && c.shots.length === 1 && Object.values(c.shots[0].metrics).every((v) => v === 0),
+      );
+      if (placeholder) removeClub(placeholder.id);
+    }
+    importShots(imports);
+    setMode("manual");
+  }
+
   return (
     <div className="p-3 sm:p-4">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="block">
-            <span className="mb-1 block text-[10px] uppercase text-[rgba(28,27,24,0.5)]">Session name</span>
-            <input
-              value={session.name}
-              onChange={(e) =>
-                sessionApi.setSession((s) => ({ ...s, name: e.target.value }))
-              }
-              className="rounded border border-[#e5e2dc] bg-white px-2 py-1 text-sm text-[#1c1b18]"
-            />
-          </label>
-          <label className="block">
-            <span className="mb-1 block text-[10px] uppercase text-[rgba(28,27,24,0.5)]">Date</span>
-            <input
-              type="date"
-              value={session.date}
-              onChange={(e) =>
-                sessionApi.setSession((s) => ({ ...s, date: e.target.value }))
-              }
-              className="rounded border border-[#e5e2dc] bg-white px-2 py-1 font-numeric text-sm text-[#1c1b18]"
-            />
-          </label>
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={session.clubs.length === 0}
-            title="Save this session so it's tracked in Sessions for trend comparison"
-            className="rounded px-3 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
-            style={{ background: "var(--cat-driver)" }}
-          >
-            {justSaved ? "Saved ✓" : "💾 Save session"}
-          </button>
-        </div>
+      <div className="mb-4 flex justify-end">
         <SegmentedToggle
           value={mode}
           onChange={setMode}
@@ -99,35 +80,48 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunA
 
       {mode === "csv" ? (
         <>
-          <UploadImport onImport={importShots} onSaveSession={handleSave} />
-          <TemplateSection onImportShots={importShots} equipmentApi={equipmentApi} onSaveSession={handleSave} />
+          <UploadImport onImport={handleImport} onSaveSession={() => save(session)} />
+          <TemplateSection onImportShots={handleImport} equipmentApi={equipmentApi} onSaveSession={() => save(session)} />
         </>
       ) : (
         <>
-          <ClubPicker existing={session.clubs.map((c) => c.club)} onAdd={addClub} />
+          <div className="mb-4 flex flex-wrap items-center gap-1.5">
+            {session.clubs.map((c) => {
+              const active = activeEntry?.id === c.id;
+              const color = CATEGORY_COLOR[categoryOf(c.club)].hex;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setSelectedClubId(c.id)}
+                  className="rounded-full px-3.5 py-1.5 text-xs font-medium"
+                  style={{
+                    background: active ? color : "#fff",
+                    color: active ? "#fff" : "rgba(28,27,24,0.6)",
+                    border: `1px solid ${active ? color : "#e5e2dc"}`,
+                  }}
+                >
+                  {clubDisplayLabel(c.club)}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setAddingClub((v) => !v)}
+              className="rounded-full border border-dashed border-[#e5e2dc] px-3.5 py-1.5 text-xs font-medium text-[rgba(28,27,24,0.5)] hover:border-[#c9c4ba]"
+            >
+              {addingClub ? "Cancel" : "+ Add club"}
+            </button>
+          </div>
 
-          {session.clubs.length > 0 && (
-            <div className="mb-4 flex flex-wrap gap-1.5">
-              {session.clubs.map((c) => {
-                const active = activeEntry?.id === c.id;
-                const color = CATEGORY_COLOR[categoryOf(c.club)].hex;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setSelectedClubId(c.id)}
-                    className="rounded-full px-3.5 py-1.5 text-xs font-medium"
-                    style={{
-                      background: active ? color : "#fff",
-                      color: active ? "#fff" : "rgba(28,27,24,0.6)",
-                      border: `1px solid ${active ? color : "#e5e2dc"}`,
-                    }}
-                  >
-                    {clubDisplayLabel(c.club)}
-                  </button>
-                );
-              })}
-            </div>
+          {addingClub && (
+            <ClubPicker
+              existing={session.clubs.map((c) => c.club)}
+              onAdd={(club) => {
+                addClub(club);
+                setAddingClub(false);
+              }}
+            />
           )}
 
           {session.clubs.length > 0 &&
@@ -218,4 +212,3 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunA
     </div>
   );
 }
-
