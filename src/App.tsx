@@ -111,6 +111,7 @@ function App() {
             sessionApi={sessionApi}
             equipmentApi={equipmentApi}
             units={units}
+            onRunAnalysis={() => setTab("Dashboard")}
           />
         )}
         {tab === "Equipment" && (

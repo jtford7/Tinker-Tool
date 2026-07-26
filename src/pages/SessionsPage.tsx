@@ -174,13 +174,16 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
                     const avgCarry = sessionAvgCarry(s);
                     const dispersion = sessionDispersion(s);
                     return (
-                      <tr key={s.id} className="border-b border-[#e5e2dc] last:border-b-0 hover:bg-[#faf9f6]">
+                      <tr
+                        key={s.id}
+                        onClick={() => toggleCompare(s.id)}
+                        className="cursor-pointer border-b border-[#e5e2dc] last:border-b-0 hover:bg-[#faf9f6]"
+                        style={{ background: checked ? "rgba(30,77,54,0.05)" : undefined }}
+                      >
                         <td className="px-3 py-2.5">
-                          <button
-                            type="button"
-                            onClick={() => toggleCompare(s.id)}
-                            aria-label="Select for comparison"
-                            className="h-4 w-4 shrink-0 rounded border"
+                          <span
+                            aria-hidden="true"
+                            className="block h-4 w-4 shrink-0 rounded border"
                             style={{
                               borderColor: checked ? "#1e4d36" : "#e5e2dc",
                               background: checked ? "#1e4d36" : "transparent",
@@ -199,7 +202,8 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
                         <td className="whitespace-nowrap px-3 py-2.5 text-right">
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.stopPropagation();
                               if (
                                 session.clubs.length === 0 ||
                                 confirm(`Load "${s.name}"? "${session.name}" has unsaved data that will be lost unless you've already saved it.`)
@@ -213,7 +217,8 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
                           </button>
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.stopPropagation();
                               if (confirm(`Delete "${s.name}"? This can't be undone.`)) remove(s.id);
                             }}
                             className="rounded border border-red-300 px-2 py-1 text-red-600 hover:bg-red-50"

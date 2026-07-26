@@ -28,11 +28,9 @@ interface FittingTargetsSectionProps {
 export function FittingTargetsSection({ club, units, avgBallSpeed, avgLaunchAngle, avgSpinRate, avgCarry }: FittingTargetsSectionProps) {
   const [gender, setGender] = useState<Gender>("male");
   const [age, setAge] = useState<AgeGroup>("30-50");
-  const [tier, setTier] = useState<SwingSpeedTier>("moderate");
-  const [tierTouched, setTierTouched] = useState(false);
+  const [tier, setTier] = useState<SwingSpeedTier>(suggestedTier("male", "30-50"));
 
-  const effectiveTier = tierTouched ? tier : suggestedTier(gender, age);
-  const targets = fittingTargetsFor(effectiveTier);
+  const targets = fittingTargetsFor(tier);
 
   return (
     <div className="rounded-lg border border-[#e5e2dc] bg-white p-4">
@@ -47,7 +45,10 @@ export function FittingTargetsSection({ club, units, avgBallSpeed, avgLaunchAngl
           <Field label="Gender">
             <SegmentedToggle
               value={gender}
-              onChange={setGender}
+              onChange={(v) => {
+                setGender(v);
+                setTier(suggestedTier(v, age));
+              }}
               options={[
                 { value: "male", label: "Male" },
                 { value: "female", label: "Female" },
@@ -57,7 +58,10 @@ export function FittingTargetsSection({ club, units, avgBallSpeed, avgLaunchAngl
           <Field label="Age group">
             <SegmentedToggle
               value={age}
-              onChange={setAge}
+              onChange={(v) => {
+                setAge(v);
+                setTier(suggestedTier(gender, v));
+              }}
               options={[
                 { value: "<30", label: "<30" },
                 { value: "30-50", label: "30-50" },
@@ -67,11 +71,8 @@ export function FittingTargetsSection({ club, units, avgBallSpeed, avgLaunchAngl
           </Field>
           <Field label="Swing speed">
             <SegmentedToggle
-              value={effectiveTier}
-              onChange={(v) => {
-                setTier(v);
-                setTierTouched(true);
-              }}
+              value={tier}
+              onChange={setTier}
               options={[
                 { value: "slow", label: "Slow" },
                 { value: "moderate", label: "Moderate" },

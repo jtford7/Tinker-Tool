@@ -117,19 +117,24 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={onDrop}
-        className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors ${
+        className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-4 py-10 text-center transition-colors ${
           isDragging
             ? "border-[var(--cat-driver)] bg-[color-mix(in_oklab,var(--cat-driver)_10%,transparent)]"
             : "border-[#e5e2dc] hover:border-[#c9c4ba] hover:bg-white"
         }`}
       >
-        <span className="text-2xl" aria-hidden="true">
+        <span
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--cat-driver)] text-[var(--cat-driver)]"
+          aria-hidden="true"
+        >
           ⇪
         </span>
-        <span className="text-sm font-medium text-[#1c1b18]">
-          {loading ? "Parsing…" : "Drop a file here, or click to browse"}
+        <span className="text-base font-semibold text-[#1c1b18]">
+          {loading ? "Parsing…" : "Drop a session file here, or click to browse"}
         </span>
-        <span className="text-[10px] text-[rgba(28,27,24,0.5)]">{ACCEPTED_EXT[source]}</span>
+        <span className="text-[13px] text-[rgba(28,27,24,0.5)]">
+          {source === "trackman" ? "TrackMan report PDF, CSV, or XLSX" : "Foresight CSV or XLSX"} — one row per shot
+        </span>
         <input
           type="file"
           accept={ACCEPTED_EXT[source]}

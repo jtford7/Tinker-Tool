@@ -1,9 +1,17 @@
 import type { ClubStats } from "../../types/shot";
 import type { ClubType } from "../../types/club";
 import { categoryOf, NOMINAL_LOFT } from "../../types/club";
-import type { ClubBuild, ShaftSpec } from "../../types/equipment";
+import type { ClubBuild, ShaftFlex, ShaftSpec } from "../../types/equipment";
 import type { FittingNeeds } from "./needs";
 import { projectShaftChange } from "../analysis/impact";
+
+const FLEX_LABEL: Record<ShaftFlex, string> = {
+  L: "Ladies",
+  A: "Senior",
+  R: "Regular",
+  S: "Stiff",
+  X: "Extra Stiff",
+};
 
 export type Confidence = "high" | "medium" | "low";
 
@@ -36,16 +44,18 @@ export function deriveTopChanges(
   const flexMismatch = currentFlex !== undefined && currentFlex !== needs.flexTarget;
   const weightMismatch = currentWeight !== undefined && Math.abs(currentWeight - needs.weightTargetGrams) >= 8;
   if (flexMismatch || weightMismatch || (!currentFlex && !currentWeight)) {
-    const specFrom = currentFlex || currentWeight ? `${currentFlex ?? "?"} / ${currentWeight ?? "?"}g` : undefined;
-    const specTo = `${needs.flexTarget} / ${needs.weightTargetGrams}g`;
+    const targetLabel = FLEX_LABEL[needs.flexTarget];
+    const specFrom =
+      currentFlex || currentWeight ? `${currentFlex ? FLEX_LABEL[currentFlex] : "?"} / ${currentWeight ?? "?"}g` : undefined;
+    const specTo = `${targetLabel} / ${needs.weightTargetGrams}g`;
     changes.push({
       confidence: hasMeasuredClubSpeed ? "high" : "low",
       title: flexMismatch || weightMismatch ? "Adjust shaft flex and weight" : "Confirm shaft flex and weight",
       description: hasMeasuredClubSpeed
-        ? `Measured club speed points to a ${needs.flexTarget} flex around ${needs.weightTargetGrams}g for ${club} — ${
+        ? `Measured club speed points to a ${targetLabel} flex around ${needs.weightTargetGrams}g for ${club} — ${
             currentFlex || currentWeight ? "your current build doesn't match that." : "you haven't logged a current build to compare against."
           }`
-        : `No measured club speed yet — ${needs.flexTarget} flex around ${needs.weightTargetGrams}g is an estimate from your skill level, not your actual swing.`,
+        : `No measured club speed yet — ${targetLabel} flex around ${needs.weightTargetGrams}g is an estimate from your skill level, not your actual swing.`,
       specFrom,
       specTo,
     });

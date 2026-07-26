@@ -18,11 +18,12 @@ interface DataEntryPageProps {
   sessionApi: ReturnType<typeof useSession>;
   equipmentApi: ReturnType<typeof useEquipmentSet>;
   units: UnitSystem;
+  onRunAnalysis: () => void;
 }
 
 type EntryMode = "manual" | "csv";
 
-export function DataEntryPage({ session, sessionApi, equipmentApi, units }: DataEntryPageProps) {
+export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunAnalysis }: DataEntryPageProps) {
   const {
     addClub,
     removeClub,
@@ -94,8 +95,6 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units }: Data
         />
       </div>
 
-      {session.clubs.length === 0 && <GettingStarted />}
-
       {mode === "csv" ? (
         <>
           <UploadImport onImport={importShots} onSaveSession={handleSave} />
@@ -166,47 +165,22 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units }: Data
                 />
               );
             })()}
+
+          {session.clubs.length > 0 && (
+            <div className="mt-3 flex justify-end">
+              <button
+                type="button"
+                onClick={onRunAnalysis}
+                className="rounded px-5 py-2.5 text-sm font-semibold text-white"
+                style={{ background: "var(--cat-driver)" }}
+              >
+                Run analysis →
+              </button>
+            </div>
+          )}
         </>
       )}
     </div>
   );
 }
 
-const STEPS = [
-  {
-    color: "var(--cat-driver)",
-    title: "Get shot data in",
-    body: "Type in your averages per club (fastest), drop a TrackMan/Foresight CSV, or paste a block from a spreadsheet.",
-  },
-  {
-    color: "var(--cat-wood)",
-    title: "Set equipment",
-    body: "On the Equipment tab, tell it what you're currently gaming — and optionally a candidate build you're considering — from the seeded 2017–2025 database.",
-  },
-  {
-    color: "var(--cat-iron)",
-    title: "Get recommendations",
-    body: "The Dashboard tab flags what's off in your current setup with the math shown. The Recommendations tab goes further — it recommends specific shafts/heads/balls, even for a club with no data yet.",
-  },
-];
-
-function GettingStarted() {
-  return (
-    <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-      {STEPS.map((step, i) => (
-        <div key={step.title} className="rounded-lg border-l-4 bg-white p-3" style={{ borderLeftColor: step.color }}>
-          <div className="mb-1 flex items-center gap-2">
-            <span
-              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
-              style={{ backgroundColor: step.color }}
-            >
-              {i + 1}
-            </span>
-            <h3 className="text-xs font-semibold text-[#1c1b18]">{step.title}</h3>
-          </div>
-          <p className="text-xs text-[rgba(28,27,24,0.55)]">{step.body}</p>
-        </div>
-      ))}
-    </div>
-  );
-}

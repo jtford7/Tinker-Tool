@@ -43,15 +43,15 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
     return rows.map((r, i) => {
       const next = rows[i + 1];
       const gap = next ? r.carry - next.carry : null;
-      const flagged = gap !== null && (gap < 5 || gap > 20);
+      const flagged = gap !== null && gap > 30;
       return { ...r, flagged };
     });
   }, [session.clubs]);
 
   const gapTakeaway = useMemo(() => {
     const flaggedRow = gapRows.find((r) => r.flagged);
-    if (!flaggedRow) return "No overlap or yardage gaps flagged across the bag.";
-    return `Check the gap around ${flaggedRow.club} — it's under 5yds (overlap) or over 20yds (hole) from its neighbor.`;
+    if (!flaggedRow) return "No yardage gaps flagged across the bag.";
+    return `Gap around ${flaggedRow.club} exceeds 30 yards from its neighbor — consider adding a club to fill it.`;
   }, [gapRows]);
 
   if (session.clubs.length === 0) {

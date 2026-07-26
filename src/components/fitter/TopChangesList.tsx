@@ -2,7 +2,7 @@ import type { TopChange } from "../../lib/fitter/topChanges";
 
 const CONFIDENCE_STYLE: Record<TopChange["confidence"], { label: string; bg: string; color: string }> = {
   high: { label: "HIGH CONFIDENCE", bg: "rgba(30,77,54,0.1)", color: "#1e4d36" },
-  medium: { label: "MEDIUM CONFIDENCE", bg: "rgba(184,134,11,0.12)", color: "#8a6508" },
+  medium: { label: "MEDIUM CONFIDENCE", bg: "rgba(184,134,11,0.12)", color: "#B8860B" },
   low: { label: "LOW CONFIDENCE", bg: "rgba(59,91,125,0.12)", color: "#3b5b7d" },
 };
 
