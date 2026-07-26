@@ -22,7 +22,7 @@ const STEPS = [
   {
     color: "var(--cat-iron)",
     title: "Get recommendations",
-    body: "The Report tab flags what's off in your current setup with the math shown. The Fitter tab recommends specific shafts, heads, and balls.",
+    body: "The Dashboard tab flags what's off in your current setup with the math shown. The Recommendations tab recommends specific shafts, heads, and balls.",
   },
 ];
 

@@ -131,7 +131,7 @@ const STEPS = [
   {
     color: "var(--cat-iron)",
     title: "Get recommendations",
-    body: "The Report tab flags what's off in your current setup with the math shown. The Fitter tab goes further — it recommends specific shafts/heads/balls, even for a club with no data yet.",
+    body: "The Dashboard tab flags what's off in your current setup with the math shown. The Recommendations tab goes further — it recommends specific shafts/heads/balls, even for a club with no data yet.",
   },
 ];
 

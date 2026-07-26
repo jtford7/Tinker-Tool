@@ -101,7 +101,7 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
             Currently gaming: {currentHead ? `${currentHead.brand} ${currentHead.model}` : "I don't know (head)"} /{" "}
             {currentShaft ? `${currentShaft.brand} ${currentShaft.model}` : "I don't know (shaft)"} /{" "}
             {currentBall ? `${currentBall.brand} ${currentBall.model}` : "I don't know (ball)"} — set these on
-            Data Entry or the Equipment tab.
+            Data Input or the Equipment tab.
           </p>
         )}
       </section>

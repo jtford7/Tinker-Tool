@@ -12,12 +12,12 @@ import { useHandedness } from "./hooks/useHandedness";
 /** The guided walkthrough: steps 1-4 are the linear fitting flow (each has a Back/Next footer);
  *  Landing and Sessions are utility tabs reachable directly but not part of the numbered flow. */
 const STEPS = [
-  { tab: "Data Entry", hint: "Get shot data in — import a file or add clubs by hand." },
+  { tab: "Data Input", hint: "Get shot data in — import a file or add clubs by hand." },
   { tab: "Equipment", hint: "Confirm what's currently in the bag, and a candidate build to compare." },
-  { tab: "Fitter", hint: "Answer a few questions to get shaft/head/ball recommendations." },
-  { tab: "Report", hint: "See the full fitting analysis." },
+  { tab: "Recommendations", hint: "Answer a few questions to get shaft/head/ball recommendations." },
+  { tab: "Dashboard", hint: "See the full fitting analysis." },
 ] as const;
-const TABS = ["Landing", ...STEPS.map((s) => s.tab), "Sessions"] as const;
+const TABS = ["Landing", ...STEPS.map((s) => s.tab), "History"] as const;
 type Tab = (typeof TABS)[number];
 
 function App() {
@@ -91,11 +91,11 @@ function App() {
         {tab === "Landing" && (
           <LandingPage
             session={sessionApi.session}
-            onGetStarted={() => setTab("Data Entry")}
-            onViewReport={() => setTab("Report")}
+            onGetStarted={() => setTab("Data Input")}
+            onViewReport={() => setTab("Dashboard")}
           />
         )}
-        {tab === "Data Entry" && (
+        {tab === "Data Input" && (
           <DataEntryPage
             session={sessionApi.session}
             sessionApi={sessionApi}
@@ -109,26 +109,26 @@ function App() {
             session={sessionApi.session}
           />
         )}
-        {tab === "Fitter" && (
+        {tab === "Recommendations" && (
           <FitterPage
             session={sessionApi.session}
             equipment={equipmentApi.equipment}
             handedness={handedness}
           />
         )}
-        {tab === "Report" && (
+        {tab === "Dashboard" && (
           <ReportPage
             session={sessionApi.session}
             equipment={equipmentApi.equipment}
             handedness={handedness}
           />
         )}
-        {tab === "Sessions" && (
+        {tab === "History" && (
           <SessionsPage
             session={sessionApi.session}
             onLoad={(s) => {
               sessionApi.setSession(s);
-              setTab("Data Entry");
+              setTab("Data Input");
             }}
             onStartNew={sessionApi.startNewSession}
           />
@@ -160,11 +160,11 @@ function App() {
               ) : (
                 <button
                   type="button"
-                  onClick={() => setTab("Sessions")}
+                  onClick={() => setTab("History")}
                   className="rounded px-4 py-1.5 text-xs font-medium text-white"
                   style={{ background: "var(--cat-driver)" }}
                 >
-                  Done — save to Sessions →
+                  Done — save to History →
                 </button>
               )}
             </div>

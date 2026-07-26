@@ -91,7 +91,7 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
         </div>
         <p className="text-xs text-[rgba(28,27,24,0.5)]">
           {session.clubs.length === 0
-            ? "Add shot data on the Data Entry tab before saving."
+            ? "Add shot data on the Data Input tab before saving."
             : `${session.clubs.length} club${session.clubs.length === 1 ? "" : "s"}, ${session.date}.`}
         </p>
       </section>
