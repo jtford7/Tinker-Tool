@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import type { Session } from "../types/shot";
-import type { EquipmentSet } from "../types/equipment";
+import type { useSession } from "../hooks/useSession";
+import type { useEquipmentSet } from "../hooks/useEquipmentSet";
 import type { Handedness } from "../hooks/useHandedness";
 import { categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
 import { DEFAULT_INTAKE } from "../types/fitter";
@@ -10,10 +10,11 @@ import { findBall, findShaft } from "../data/equipment";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { TopChangesList } from "../components/fitter/TopChangesList";
 import { deriveTopChanges } from "../lib/fitter/topChanges";
+import { EquipmentPage } from "./EquipmentPage";
 
 interface FitterPageProps {
-  session: Session;
-  equipment: EquipmentSet;
+  sessionApi: ReturnType<typeof useSession>;
+  equipmentApi: ReturnType<typeof useEquipmentSet>;
   handedness: Handedness;
 }
 
@@ -22,8 +23,11 @@ interface FitterPageProps {
 // default stands in rather than asking the golfer to fill out a form.
 const INTAKE = DEFAULT_INTAKE;
 
-export function FitterPage({ session, equipment }: FitterPageProps) {
+export function FitterPage({ sessionApi, equipmentApi }: FitterPageProps) {
+  const { session } = sessionApi;
+  const { equipment } = equipmentApi;
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
+  const [equipmentOpen, setEquipmentOpen] = useState(false);
   const activeEntry = session.clubs.find((c) => c.id === selectedClubId) ?? session.clubs[0];
   const selectedClub: ClubType | undefined = activeEntry?.club;
 
@@ -49,7 +53,7 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
   if (!activeEntry || !selectedClub) {
     return (
       <div className="p-3 sm:p-4">
-        <p className="text-sm text-[rgba(28,27,24,0.5)]">Add shot data on the Data Input tab to get recommendations.</p>
+        <p className="text-sm text-[rgba(28,27,24,0.5)]">Add shot data on the Dashboard tab to get recommendations.</p>
       </div>
     );
   }
@@ -82,6 +86,22 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="rounded-lg border border-[#e5e2dc] bg-white">
+        <button
+          type="button"
+          onClick={() => setEquipmentOpen((v) => !v)}
+          className="flex w-full items-center justify-between px-5 py-3.5 text-left text-sm font-semibold text-[#1c1b18]"
+        >
+          Equipment — current &amp; candidate builds
+          <span className="font-mono text-xs text-[rgba(28,27,24,0.4)]">{equipmentOpen ? "▲ hide" : "▼ edit"}</span>
+        </button>
+        {equipmentOpen && (
+          <div className="border-t border-[#e5e2dc]">
+            <EquipmentPage equipment={equipment} equipmentApi={equipmentApi} session={session} compact />
+          </div>
+        )}
       </div>
 
       <TopChangesList changes={topChanges} />
