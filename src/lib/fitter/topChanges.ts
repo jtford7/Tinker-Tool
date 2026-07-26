@@ -2,6 +2,7 @@ import type { ClubStats } from "../../types/shot";
 import type { ClubType } from "../../types/club";
 import { categoryOf, NOMINAL_LOFT } from "../../types/club";
 import type { BallSpec, ClubBuild, ShaftFlex, ShaftSpec } from "../../types/equipment";
+import type { Handedness } from "../../hooks/useHandedness";
 import type { FittingNeeds } from "./needs";
 import { projectShaftChange } from "../analysis/impact";
 import { SHAFTS, BALLS } from "../../data/equipment";
@@ -58,6 +59,7 @@ export function deriveTopChanges(
   currentBuild: ClubBuild | undefined,
   currentShaft: ShaftSpec | undefined,
   currentBall?: BallSpec,
+  handedness: Handedness = "right",
 ): TopChange[] {
   const category = categoryOf(club);
   const changes: TopChange[] = [];
@@ -130,13 +132,18 @@ export function deriveTopChanges(
   // 3. Lie angle — always low confidence: a consistent horizontal miss can come from lie angle,
   //    face angle, path, or grip, and this app can't isolate which without a real fitting session.
   if (stats && stats.curveDistance.n >= 3 && Math.abs(stats.curveDistance.median) > 4) {
-    const missRight = stats.curveDistance.median > 0;
+    // curveDistance is stored player-relative (+ = this golfer's own slice/fade side), which is
+    // what the upright/flat fix below keys off — that relationship is the same for both hands.
+    // The plain-English "right"/"left" in the sentence is a real-world compass direction, though,
+    // and slice-side mirrors to the golfer's left for a left-handed golfer, so it needs translating.
+    const missSlice = stats.curveDistance.median > 0;
+    const missRight = handedness === "left" ? !missSlice : missSlice;
     changes.push({
       confidence: "low",
       title: "Consider lie angle",
       description: `A consistent ${missRight ? "right" : "left"}-side miss can point to lie angle, but face angle/path/gear-effect can cause the same pattern — this app can't isolate which without a real fitting session (see the shot-shape flags below).`,
       specFrom: "Standard",
-      specTo: missRight ? "Slightly upright" : "Slightly flat",
+      specTo: missSlice ? "Slightly upright" : "Slightly flat",
     });
   }
 

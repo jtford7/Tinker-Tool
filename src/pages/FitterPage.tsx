@@ -22,7 +22,7 @@ interface FitterPageProps {
 // default stands in rather than asking the golfer to fill out a form.
 const INTAKE = DEFAULT_INTAKE;
 
-export function FitterPage({ session, equipment }: FitterPageProps) {
+export function FitterPage({ session, equipment, handedness }: FitterPageProps) {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
   const orderedClubs = useMemo(() => session.clubs.slice().sort((a, b) => byClubOrder(a.club, b.club)), [session.clubs]);
   const activeEntry = orderedClubs.find((c) => c.id === selectedClubId) ?? orderedClubs[0];
@@ -43,8 +43,11 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
   const currentBall = findBall(equipment.current.ballId);
 
   const topChanges = useMemo(
-    () => (selectedClub && needs ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall) : []),
-    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall],
+    () =>
+      selectedClub && needs
+        ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness)
+        : [],
+    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness],
   );
 
   if (!activeEntry || !selectedClub) {
