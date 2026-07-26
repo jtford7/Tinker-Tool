@@ -24,7 +24,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
   if (session.clubs.length === 0) {
     return (
       <div className="p-3 sm:p-4">
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-[rgba(28,27,24,0.5)]">
           Add shot data on the Data Entry tab to generate a fitting report.
         </p>
       </div>
@@ -37,7 +37,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800"
+          className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
         >
           Export PDF
         </button>
@@ -45,7 +45,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
 
       <div className="printable-report space-y-6">
         <section>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.55)]">
             Recommendation Plan
           </h2>
           {analysis.recommendations.length === 0 ? (
@@ -58,10 +58,10 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
           ) : (
             <ol className="space-y-1.5">
               {analysis.recommendations.map((r) => (
-                <li key={r.priority} className="rounded border border-zinc-800 bg-zinc-900/40 px-3 py-2 text-xs">
-                  <span className="font-numeric text-zinc-500">{r.priority}.</span>{" "}
-                  <span className="font-medium text-zinc-100">{r.action}</span>
-                  <p className="mt-0.5 text-zinc-400">{r.rationale}</p>
+                <li key={r.priority} className="rounded border border-[#e5e2dc] bg-white px-3 py-2 text-xs">
+                  <span className="font-numeric text-[rgba(28,27,24,0.5)]">{r.priority}.</span>{" "}
+                  <span className="font-medium text-[#1c1b18]">{r.action}</span>
+                  <p className="mt-0.5 text-[rgba(28,27,24,0.55)]">{r.rationale}</p>
                 </li>
               ))}
             </ol>
@@ -70,7 +70,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
 
         {analysis.bagLevelFlags.length > 0 && (
           <section>
-            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
+            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.55)]">
               Bag-Level Gapping
             </h2>
             <div className="space-y-1.5">
@@ -82,7 +82,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
         )}
 
         <section>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
+          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.55)]">
             Per-Club Assessment
           </h2>
           <div className="space-y-4">
@@ -107,27 +107,27 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
               return (
                 <div
                   key={ca.club}
-                  className="rounded-lg border-l-4 border-zinc-800 bg-zinc-900/40 p-3"
+                  className="rounded-lg border-l-4 border-[#e5e2dc] bg-white p-3"
                   style={{ borderLeftColor: catColor.hex }}
                 >
                   <div className="mb-2 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span
-                        className="rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-950"
+                        className="rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white"
                         style={{ backgroundColor: catColor.hex }}
                       >
                         {catColor.label}
                       </span>
-                      <h3 className="font-numeric text-sm font-semibold text-zinc-100">{ca.club}</h3>
+                      <h3 className="font-numeric text-sm font-semibold text-[#1c1b18]">{ca.club}</h3>
                     </div>
                     <span
-                      className="rounded px-2 py-0.5 text-[10px] font-medium text-zinc-950"
+                      className="rounded px-2 py-0.5 text-[10px] font-medium text-white"
                       style={{ backgroundColor: ca.goodStuff ? STATUS_COLOR.good : STATUS_COLOR.warning }}
                     >
                       {ca.goodStuff ? "Good stuff" : "Opportunity found"}
                     </span>
                   </div>
-                  <p className="mb-2 text-xs text-zinc-400">{ca.verdict}</p>
+                  <p className="mb-2 text-xs text-[rgba(28,27,24,0.55)]">{ca.verdict}</p>
 
                   <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1fr_auto]">
                     <div className="space-y-1.5">
@@ -135,21 +135,21 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
                         <FlagRow key={i} flag={f} />
                       ))}
                       {impact && (
-                        <div className="mt-2 rounded border border-zinc-700 bg-zinc-950/40 px-3 py-2 text-xs">
+                        <div className="mt-2 rounded border border-[#e5e2dc] bg-[#faf9f6] px-3 py-2 text-xs">
                           <p className="font-medium" style={{ color: catColor.hex }}>
                             Projected impact of candidate shaft
                           </p>
-                          <p className="mt-1 text-zinc-300">{impact.description}</p>
-                          <p className="mt-1 font-numeric text-zinc-300">
+                          <p className="mt-1 text-[rgba(28,27,24,0.7)]">{impact.description}</p>
+                          <p className="mt-1 font-numeric text-[rgba(28,27,24,0.7)]">
                             Launch {impact.launchDelta} · Spin {impact.spinDelta} · Carry {impact.carryDelta}
                           </p>
-                          <p className="mt-1 text-[10px] text-zinc-500">{impact.caveat}</p>
+                          <p className="mt-1 text-[10px] text-[rgba(28,27,24,0.5)]">{impact.caveat}</p>
                         </div>
                       )}
                     </div>
                     {dispersionPoints.length > 0 && (
                       <div className="shrink-0">
-                        <p className="mb-1 text-center text-[10px] uppercase text-zinc-500">Dispersion</p>
+                        <p className="mb-1 text-center text-[10px] uppercase text-[rgba(28,27,24,0.5)]">Dispersion</p>
                         <DispersionChart
                           points={dispersionPoints}
                           color={catColor.hex}

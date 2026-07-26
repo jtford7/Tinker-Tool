@@ -26,7 +26,7 @@ export function DispersionChart({ points, color, width = 320, height = 320, hand
 
   const included = points.filter((p) => !p.excluded && Number.isFinite(p.side) && Number.isFinite(p.carry));
   if (included.length === 0) {
-    return <p className="text-xs text-zinc-500">No carry/side data available for this club.</p>;
+    return <p className="text-xs text-[rgba(28,27,24,0.5)]">No carry/side data available for this club.</p>;
   }
 
   const carries = included.map((p) => p.carry);
@@ -49,17 +49,17 @@ export function DispersionChart({ points, color, width = 320, height = 320, hand
       <g transform={`translate(${padding.left},${padding.top})`}>
         {[carryLo, (carryLo + carryHi) / 2, carryHi].map((cv, i) => (
           <g key={i}>
-            <line x1={0} x2={innerW} y1={y(cv)} y2={y(cv)} stroke="#2c2c2a" strokeWidth={1} />
-            <text x={4} y={y(cv) - 3} fontSize={9} fill="#898781">
+            <line x1={0} x2={innerW} y1={y(cv)} y2={y(cv)} stroke="#e5e2dc" strokeWidth={1} />
+            <text x={4} y={y(cv) - 3} fontSize={9} fill="rgba(28,27,24,0.45)">
               {Math.round(cv)}y
             </text>
           </g>
         ))}
         {/* target line */}
-        <line x1={x(0)} x2={x(0)} y1={0} y2={innerH} stroke="#383835" strokeWidth={1} strokeDasharray="3 3" />
+        <line x1={x(0)} x2={x(0)} y1={0} y2={innerH} stroke="#c9c4ba" strokeWidth={1} strokeDasharray="3 3" />
         {included.map((p, i) => (
           <g key={i}>
-            <circle cx={x(p.side)} cy={y(p.carry)} r={6} fill="#1a1a19" />
+            <circle cx={x(p.side)} cy={y(p.carry)} r={6} fill="#faf9f6" />
             <circle cx={x(p.side)} cy={y(p.carry)} r={4} fill={color}>
               <title>
                 Carry {p.carry.toFixed(1)}yds, {p.side >= 0 ? "+" : ""}
@@ -68,7 +68,7 @@ export function DispersionChart({ points, color, width = 320, height = 320, hand
             </circle>
           </g>
         ))}
-        <text x={innerW / 2} y={innerH + 16} textAnchor="middle" fontSize={10} fill="#898781">
+        <text x={innerW / 2} y={innerH + 16} textAnchor="middle" fontSize={10} fill="rgba(28,27,24,0.45)">
           {handedness === "right" ? "← left / right →" : "← right / left →"}
         </text>
       </g>

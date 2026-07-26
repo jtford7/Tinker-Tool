@@ -18,8 +18,8 @@ export function WhatIfPanel({ club }: WhatIfPanelProps) {
   const isNeutral = weightDelta === 0 && launchStep === 0 && spinStep === 0;
 
   return (
-    <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-      <h3 className="mb-3 text-xs font-medium text-zinc-300">
+    <div className="rounded-lg border border-[#e5e2dc] bg-white p-3">
+      <h3 className="mb-3 text-xs font-medium text-[rgba(28,27,24,0.7)]">
         What if — {club} shaft weight/profile
       </h3>
       <div className="space-y-3">
@@ -52,19 +52,19 @@ export function WhatIfPanel({ club }: WhatIfPanelProps) {
         />
       </div>
 
-      <div className="mt-3 rounded border border-zinc-700 bg-zinc-950/60 px-3 py-2 text-xs">
+      <div className="mt-3 rounded border border-[#e5e2dc] bg-[#f1efe9] px-3 py-2 text-xs">
         {isNeutral ? (
-          <p className="text-zinc-500">Move a slider to see a projected impact.</p>
+          <p className="text-[rgba(28,27,24,0.5)]">Move a slider to see a projected impact.</p>
         ) : (
           <>
-            <p className="font-numeric text-zinc-200">
+            <p className="font-numeric text-[#1c1b18]">
               Launch {impact.launchMid >= 0 ? "+" : ""}
               {impact.launchLo} to {impact.launchMid >= 0 ? "+" : ""}
               {impact.launchHi}° · Spin {impact.spinMid >= 0 ? "+" : ""}
               {impact.spinLo} to {impact.spinMid >= 0 ? "+" : ""}
               {impact.spinHi}rpm · Carry {impact.carryLo}-{impact.carryHi}yds
             </p>
-            <p className="mt-1 text-[10px] text-zinc-500">{CAVEAT}</p>
+            <p className="mt-1 text-[10px] text-[rgba(28,27,24,0.5)]">{CAVEAT}</p>
           </>
         )}
       </div>
@@ -91,9 +91,9 @@ function SliderRow({
 }) {
   return (
     <div>
-      <div className="mb-1 flex items-center justify-between text-[10px] text-zinc-500">
+      <div className="mb-1 flex items-center justify-between text-[10px] text-[rgba(28,27,24,0.5)]">
         <span>{label}</span>
-        <span className="font-numeric text-zinc-300">{format(value)}</span>
+        <span className="font-numeric text-[rgba(28,27,24,0.7)]">{format(value)}</span>
       </div>
       <input
         type="range"
@@ -102,7 +102,7 @@ function SliderRow({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-zinc-700 accent-[var(--cat-wood)]"
+        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#e5e2dc] accent-[var(--cat-wood)]"
       />
     </div>
   );

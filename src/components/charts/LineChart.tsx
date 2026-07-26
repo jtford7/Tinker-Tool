@@ -14,7 +14,7 @@ export function LineChart({ points, unit = "", width = 480, height = 160, decima
   const innerH = height - padding.top - padding.bottom;
 
   if (points.length === 0) {
-    return <p className="text-xs text-zinc-500">No data yet.</p>;
+    return <p className="text-xs text-[rgba(28,27,24,0.5)]">No data yet.</p>;
   }
 
   const values = points.map((p) => p.value);
@@ -43,19 +43,19 @@ export function LineChart({ points, unit = "", width = 480, height = 160, decima
       <g transform={`translate(${padding.left},${padding.top})`}>
         {gridLines.map((gv, i) => (
           <g key={i}>
-            <line x1={0} x2={innerW} y1={y(gv)} y2={y(gv)} stroke="#2c2c2a" strokeWidth={1} />
+            <line x1={0} x2={innerW} y1={y(gv)} y2={y(gv)} stroke="#e5e2dc" strokeWidth={1} />
             {Math.abs(y(gv) - endLabelY) > 12 && (
-              <text x={-8} y={y(gv)} dy="0.32em" textAnchor="end" fontSize={10} fill="#898781">
+              <text x={-8} y={y(gv)} dy="0.32em" textAnchor="end" fontSize={10} fill="rgba(28,27,24,0.45)">
                 {gv.toFixed(decimals)}
               </text>
             )}
           </g>
         ))}
-        <path d={linePath} fill="none" stroke="var(--seq-blue-300)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+        <path d={linePath} fill="none" stroke="var(--seq-blue-500)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         {points.map((p, i) => (
           <g key={i}>
-            <circle cx={x(i)} cy={y(p.value)} r={6} fill="#1a1a19" />
-            <circle cx={x(i)} cy={y(p.value)} r={4} fill="var(--seq-blue-300)">
+            <circle cx={x(i)} cy={y(p.value)} r={6} fill="#faf9f6" />
+            <circle cx={x(i)} cy={y(p.value)} r={4} fill="var(--seq-blue-500)">
               <title>
                 {p.label}: {p.value.toFixed(decimals)}
                 {unit}
@@ -64,7 +64,7 @@ export function LineChart({ points, unit = "", width = 480, height = 160, decima
           </g>
         ))}
         {points.map((p, i) => (
-          <text key={i} x={x(i)} y={innerH + 16} textAnchor="middle" fontSize={10} fill="#898781">
+          <text key={i} x={x(i)} y={innerH + 16} textAnchor="middle" fontSize={10} fill="rgba(28,27,24,0.45)">
             {p.label}
           </text>
         ))}
@@ -75,7 +75,7 @@ export function LineChart({ points, unit = "", width = 480, height = 160, decima
             textAnchor="end"
             fontSize={11}
             fontFamily="var(--font-mono)"
-            fill="#c3c2b7"
+            fill="#1c1b18"
           >
             {points[points.length - 1].value.toFixed(decimals)}
             {unit}

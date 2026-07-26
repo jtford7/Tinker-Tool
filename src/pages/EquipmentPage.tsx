@@ -38,10 +38,10 @@ function BagColumn({
     .filter((club) => categoryOf(club) === "iron" || categoryOf(club) === "wedge");
 
   return (
-    <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-      <h3 className="mb-2 text-sm font-semibold text-zinc-100">{title}</h3>
+    <div className="rounded-lg border border-[#e5e2dc] bg-white p-3">
+      <h3 className="mb-2 text-sm font-semibold text-[#1c1b18]">{title}</h3>
       <div className="mb-3">
-        <label className="mb-1 block text-[10px] uppercase text-zinc-500">Ball</label>
+        <label className="mb-1 block text-[10px] uppercase text-[rgba(28,27,24,0.5)]">Ball</label>
         <EquipmentSelect
           options={ballOptions}
           value={bag.ballId}
@@ -51,12 +51,12 @@ function BagColumn({
       </div>
 
       {clubs.length === 0 ? (
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-[rgba(28,27,24,0.5)]">
           Add clubs on the Data Entry tab to build out this bag.
         </p>
       ) : (
         <div>
-          <div className="hidden grid-cols-[3rem_1fr_1fr_5.5rem_5rem] gap-2 border-b border-zinc-700 pb-1 text-[10px] uppercase text-zinc-500 sm:grid">
+          <div className="hidden grid-cols-[3rem_1fr_1fr_5.5rem_5rem] gap-2 border-b border-[#e5e2dc] pb-1 text-[10px] uppercase text-[rgba(28,27,24,0.5)] sm:grid">
             <span>Club</span>
             <span>Head</span>
             <span>Shaft</span>
@@ -89,7 +89,7 @@ function BagColumn({
 export function EquipmentPage({ equipment, equipmentApi, session }: EquipmentPageProps) {
   return (
     <div className="p-3 sm:p-4">
-      <p className="mb-4 text-[10px] text-zinc-600">
+      <p className="mb-4 text-[10px] text-[rgba(28,27,24,0.4)]">
         Specs and descriptions in this catalog (weight/torque ranges, compression, spin/launch
         tendencies) are general product knowledge, not scraped or verified against manufacturer
         spec sheets — treat them as a reasonable starting point, not exact figures.

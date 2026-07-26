@@ -38,16 +38,16 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
 
   return (
     <div className="space-y-6 p-3 sm:p-4">
-      <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+      <section className="rounded-lg border border-[#e5e2dc] bg-white p-3">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-zinc-100">Current session</h2>
+          <h2 className="text-sm font-semibold text-[#1c1b18]">Current session</h2>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => save(session)}
               disabled={session.clubs.length === 0}
-              className="rounded px-3 py-1.5 text-xs font-medium text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-40"
-              style={{ background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }}
+              className="rounded px-3 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
+              style={{ background: "var(--cat-driver)" }}
             >
               Save "{session.name}"
             </button>
@@ -61,13 +61,13 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
                   onStartNew();
                 }
               }}
-              className="rounded border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800"
+              className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
             >
               Start new session
             </button>
           </div>
         </div>
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-[rgba(28,27,24,0.5)]">
           {session.clubs.length === 0
             ? "Add shot data on the Data Entry tab before saving."
             : `${session.clubs.length} club${session.clubs.length === 1 ? "" : "s"}, ${session.date}.`}
@@ -75,11 +75,11 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-400">
+        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.55)]">
           Saved Sessions
         </h2>
         {sessions.length === 0 ? (
-          <p className="text-xs text-zinc-500">No saved sessions yet.</p>
+          <p className="text-xs text-[rgba(28,27,24,0.5)]">No saved sessions yet.</p>
         ) : (
           <div className="space-y-1.5">
             {sessions
@@ -88,13 +88,13 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
               .map((s) => (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between rounded-md border-l-4 bg-zinc-900/60 px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-md border-l-4 bg-white px-3 py-2 text-xs"
                   style={{ borderLeftColor: "var(--cat-hybrid)" }}
                 >
                   <div>
-                    <span className="font-medium text-zinc-100">{s.name}</span>
-                    <span className="ml-2 font-numeric text-zinc-500">{s.date}</span>
-                    <span className="ml-2 text-zinc-500">
+                    <span className="font-medium text-[#1c1b18]">{s.name}</span>
+                    <span className="ml-2 font-numeric text-[rgba(28,27,24,0.5)]">{s.date}</span>
+                    <span className="ml-2 text-[rgba(28,27,24,0.5)]">
                       {s.clubs.length} club{s.clubs.length === 1 ? "" : "s"}
                     </span>
                   </div>
@@ -109,7 +109,7 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
                           onLoad(s);
                         }
                       }}
-                      className="rounded border border-zinc-700 px-2 py-1 text-zinc-300 hover:bg-zinc-800"
+                      className="rounded border border-[#e5e2dc] px-2 py-1 text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
                     >
                       Load
                     </button>
@@ -118,7 +118,7 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
                       onClick={() => {
                         if (confirm(`Delete "${s.name}"? This can't be undone.`)) remove(s.id);
                       }}
-                      className="rounded border border-red-900 px-2 py-1 text-red-400 hover:bg-red-950"
+                      className="rounded border border-red-300 px-2 py-1 text-red-600 hover:bg-red-50"
                     >
                       Delete
                     </button>
@@ -132,11 +132,11 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
       {clubsAcrossSessions.length > 0 && (
         <section>
           <div className="mb-3 flex items-center gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-400">Trends</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.55)]">Trends</h2>
             <select
               value={activeClub ?? ""}
               onChange={(e) => setSelectedClub(e.target.value as ClubType)}
-              className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 font-numeric text-xs text-zinc-200"
+              className="rounded border border-[#e5e2dc] bg-white px-2 py-1 font-numeric text-xs text-[#1c1b18]"
             >
               {clubsAcrossSessions.map((c) => (
                 <option key={c} value={c}>
@@ -146,13 +146,13 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
             </select>
           </div>
           {trend.length < 2 ? (
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-[rgba(28,27,24,0.5)]">
               Save at least 2 sessions with {activeClub} data to see a trend.
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-              <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-                <h3 className="mb-2 text-xs font-medium text-zinc-300">Club Speed</h3>
+              <div className="rounded-lg border border-[#e5e2dc] bg-white p-3">
+                <h3 className="mb-2 text-xs font-medium text-[rgba(28,27,24,0.7)]">Club Speed</h3>
                 <LineChart
                   points={trend
                     .map((t) => ({ label: t.date.slice(5), value: t.stats!.clubSpeed.median }))
@@ -160,8 +160,8 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
                   unit=" mph"
                 />
               </div>
-              <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-                <h3 className="mb-2 text-xs font-medium text-zinc-300">Smash Factor</h3>
+              <div className="rounded-lg border border-[#e5e2dc] bg-white p-3">
+                <h3 className="mb-2 text-xs font-medium text-[rgba(28,27,24,0.7)]">Smash Factor</h3>
                 <LineChart
                   points={trend
                     .map((t) => ({ label: t.date.slice(5), value: t.stats!.smashFactor.median }))
@@ -169,8 +169,8 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
                   decimals={3}
                 />
               </div>
-              <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-                <h3 className="mb-2 text-xs font-medium text-zinc-300">Dispersion (curve std dev)</h3>
+              <div className="rounded-lg border border-[#e5e2dc] bg-white p-3">
+                <h3 className="mb-2 text-xs font-medium text-[rgba(28,27,24,0.7)]">Dispersion (curve std dev)</h3>
                 <LineChart
                   points={trend
                     .map((t) => ({ label: t.date.slice(5), value: t.stats!.curveDistance.stdDev }))

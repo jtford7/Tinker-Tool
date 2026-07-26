@@ -53,7 +53,7 @@ export function IntakeForm({ intake, onChange, handedness }: IntakeFormProps) {
         <select
           value={intake.priority}
           onChange={(e) => set("priority", e.target.value as Priority)}
-          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200"
+          className="w-full rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-xs text-[#1c1b18]"
         >
           {PRIORITIES.map((p) => (
             <option key={p.value} value={p.value}>
@@ -66,7 +66,7 @@ export function IntakeForm({ intake, onChange, handedness }: IntakeFormProps) {
         <select
           value={intake.skillLevel}
           onChange={(e) => set("skillLevel", e.target.value as SkillLevel)}
-          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200"
+          className="w-full rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-xs text-[#1c1b18]"
         >
           {SKILL_LEVELS.map((s) => (
             <option key={s.value} value={s.value}>
@@ -79,7 +79,7 @@ export function IntakeForm({ intake, onChange, handedness }: IntakeFormProps) {
         <select
           value={intake.missTendency}
           onChange={(e) => set("missTendency", e.target.value as MissTendency)}
-          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200"
+          className="w-full rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-xs text-[#1c1b18]"
         >
           {MISS_TENDENCIES.map((m) => (
             <option key={m.value} value={m.value}>
@@ -92,7 +92,7 @@ export function IntakeForm({ intake, onChange, handedness }: IntakeFormProps) {
         <select
           value={intake.flightPreference}
           onChange={(e) => set("flightPreference", e.target.value as FlightPreference)}
-          className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200"
+          className="w-full rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-xs text-[#1c1b18]"
         >
           {FLIGHT_PREFS.map((f) => (
             <option key={f.value} value={f.value}>
@@ -108,7 +108,7 @@ export function IntakeForm({ intake, onChange, handedness }: IntakeFormProps) {
             onChange={(e) => set("notes", e.target.value)}
             rows={2}
             placeholder="e.g. plays in windy conditions, recovering from an injury, wants to carry one less club…"
-            className="w-full rounded border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-zinc-200 focus:border-purple-400 focus:outline-none"
+            className="w-full rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-xs text-[#1c1b18] focus:border-[#1e4d36] focus:outline-none"
           />
         </Field>
       </div>
@@ -119,7 +119,7 @@ export function IntakeForm({ intake, onChange, handedness }: IntakeFormProps) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[10px] uppercase text-zinc-500">{label}</span>
+      <span className="mb-1 block text-[10px] uppercase text-[rgba(28,27,24,0.5)]">{label}</span>
       {children}
     </label>
   );

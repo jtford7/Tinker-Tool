@@ -18,7 +18,7 @@ export function ClubPicker({ existing, onAdd }: ClubPickerProps) {
             key={club}
             type="button"
             onClick={() => onAdd(club)}
-            className="rounded border border-zinc-700 px-2 py-1 font-numeric text-xs text-zinc-300 transition-colors hover:text-zinc-950"
+            className="rounded border border-[#e5e2dc] px-2 py-1 font-numeric text-xs text-[rgba(28,27,24,0.7)] transition-colors hover:text-white"
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundColor = color;
               e.currentTarget.style.borderColor = color;

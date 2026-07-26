@@ -69,9 +69,9 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
   }
 
   return (
-    <div className="mb-4 rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-      <h3 className="mb-1 text-sm font-semibold text-zinc-100">Fill-in template</h3>
-      <p className="mb-2 text-xs text-zinc-400">
+    <div className="mb-4 rounded-lg border border-[#e5e2dc] bg-white p-3">
+      <h3 className="mb-1 text-sm font-semibold text-[#1c1b18]">Fill-in template</h3>
+      <p className="mb-2 text-xs text-[rgba(28,27,24,0.55)]">
         Download a spreadsheet with dropdowns for shot data, current equipment, and candidate
         equipment you're considering — fill in whatever you have, then upload it back.
       </p>
@@ -80,11 +80,11 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
           type="button"
           onClick={handleDownload}
           disabled={downloading}
-          className="rounded border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800 disabled:opacity-50"
+          className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs font-medium text-[#1c1b18] hover:bg-[#f1efe9] disabled:opacity-50"
         >
           {downloading ? "Building…" : "⇩ Download template"}
         </button>
-        <label className="cursor-pointer rounded bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-600">
+        <label className="cursor-pointer rounded bg-[#1e4d36] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#163a28]">
           {uploading ? "Reading…" : "⇧ Upload filled template"}
           <input
             type="file"
@@ -100,20 +100,20 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
       </div>
 
       {error && (
-        <p className="mt-2 rounded border border-red-800 bg-red-950/30 px-2 py-1.5 text-xs text-red-300">
+        <p className="mt-2 rounded border border-red-300 bg-red-50 px-2 py-1.5 text-xs text-red-700">
           {error}
         </p>
       )}
       {summary && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 rounded border border-emerald-800 bg-emerald-950/30 px-2 py-1.5">
-          <p className="text-xs text-emerald-300">{summary}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2 rounded border border-[rgba(30,77,54,0.35)] bg-[rgba(30,77,54,0.08)] px-2 py-1.5">
+          <p className="text-xs text-[#1e4d36]">{summary}</p>
           <button
             type="button"
             onClick={() => {
               onSaveSession();
               setSaved(true);
             }}
-            className="rounded border border-emerald-700 px-2 py-1 text-[10px] font-medium text-emerald-200 hover:bg-emerald-900"
+            className="rounded border border-[rgba(30,77,54,0.4)] px-2 py-1 text-[10px] font-medium text-[#1e4d36] hover:bg-[rgba(30,77,54,0.08)]"
           >
             {saved ? "Saved ✓" : "💾 Save session for comparison"}
           </button>
@@ -122,7 +122,7 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
       {warnings.length > 0 && (
         <div className="mt-2 space-y-1">
           {warnings.map((w, i) => (
-            <p key={i} className="rounded border border-amber-800 bg-amber-950/30 px-2 py-1 text-[10px] text-amber-300">
+            <p key={i} className="rounded border border-[rgba(184,134,11,0.35)] bg-[rgba(184,134,11,0.08)] px-2 py-1 text-[10px] text-[#8a6508]">
               {w}
             </p>
           ))}

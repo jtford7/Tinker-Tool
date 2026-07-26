@@ -51,13 +51,13 @@ export function PasteImport({ club, onAdd }: PasteImportProps) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="rounded border border-zinc-700 px-2 py-1 text-xs text-zinc-300 hover:bg-zinc-800"
+        className="rounded border border-[#e5e2dc] px-2 py-1 text-xs text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
       >
         Paste shots
       </button>
       {open && (
-        <div className="absolute right-0 z-20 mt-1 w-80 rounded border border-zinc-700 bg-zinc-900 p-3 shadow-lg">
-          <p className="mb-1.5 text-xs text-zinc-400">
+        <div className="absolute right-0 z-20 mt-1 w-80 rounded border border-[#e5e2dc] bg-white p-3 shadow-lg">
+          <p className="mb-1.5 text-xs text-[rgba(28,27,24,0.55)]">
             Paste rows copied from a spreadsheet or this app's own table (with or without a header row).
           </p>
           <textarea
@@ -66,12 +66,12 @@ export function PasteImport({ club, onAdd }: PasteImportProps) {
             onChange={(e) => handleChange(e.target.value)}
             rows={4}
             placeholder={"Ball Speed\tClub Speed\tSmash Factor\t…"}
-            className="w-full rounded border border-zinc-700 bg-zinc-950 p-2 font-numeric text-xs text-zinc-200 focus:border-purple-400 focus:outline-none"
+            className="w-full rounded border border-[#e5e2dc] bg-[#faf9f6] p-2 font-numeric text-xs text-[#1c1b18] focus:border-[#1e4d36] focus:outline-none"
           />
           {warnings.length > 0 && (
             <div className="mt-1.5 space-y-1">
               {warnings.map((w, i) => (
-                <p key={i} className="rounded border border-amber-800 bg-amber-950/30 px-2 py-1 text-[10px] text-amber-300">
+                <p key={i} className="rounded border border-[rgba(184,134,11,0.35)] bg-[rgba(184,134,11,0.08)] px-2 py-1 text-[10px] text-[#8a6508]">
                   {w}
                 </p>
               ))}
@@ -82,7 +82,7 @@ export function PasteImport({ club, onAdd }: PasteImportProps) {
               type="button"
               onClick={commit}
               disabled={rowCount === 0}
-              className="rounded bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded bg-[#1e4d36] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#163a28] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Add {rowCount || ""} shot{rowCount === 1 ? "" : "s"}
             </button>
@@ -93,7 +93,7 @@ export function PasteImport({ club, onAdd }: PasteImportProps) {
                 setText("");
                 setWarnings([]);
               }}
-              className="rounded border border-zinc-700 px-3 py-1.5 text-xs text-zinc-400 hover:bg-zinc-800"
+              className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.55)] hover:bg-[#f1efe9]"
             >
               Cancel
             </button>

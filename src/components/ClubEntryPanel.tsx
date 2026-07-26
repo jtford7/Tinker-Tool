@@ -46,25 +46,25 @@ export function ClubEntryPanel({
 
   return (
     <div
-      className="mb-6 rounded-lg border-l-4 border-zinc-800 bg-zinc-900/40"
+      className="mb-6 rounded-lg border-l-4 border-[#e5e2dc] bg-white"
       style={{ borderLeftColor: catColor.hex }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5e2dc] px-3 py-2">
         <div className="flex items-center gap-2">
           <span
-            className="rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-zinc-950"
+            className="rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white"
             style={{ backgroundColor: catColor.hex }}
           >
             {catColor.label}
           </span>
-          <h3 className="font-numeric text-sm font-semibold text-zinc-100">{entry.club}</h3>
+          <h3 className="font-numeric text-sm font-semibold text-[#1c1b18]">{entry.club}</h3>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={onAddShot}
-            className="rounded px-2 py-1 text-xs font-medium text-white shadow-sm"
-            style={{ background: "linear-gradient(135deg, var(--cat-driver), var(--cat-wood))" }}
+            className="rounded px-2 py-1 text-xs font-medium text-white"
+            style={{ background: "var(--cat-driver)" }}
           >
             + Shot
           </button>
@@ -81,7 +81,7 @@ export function ClubEntryPanel({
                 onRemoveClub();
               }
             }}
-            className="rounded border border-red-800 px-2 py-1 text-xs text-red-400 hover:bg-red-950"
+            className="rounded border border-red-300 px-2 py-1 text-xs text-red-600 hover:bg-red-50"
           >
             Remove club
           </button>
@@ -101,12 +101,12 @@ export function ClubEntryPanel({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-xs">
           <thead>
-            <tr className="border-b border-zinc-800 text-zinc-500">
+            <tr className="border-b border-[#e5e2dc] text-[rgba(28,27,24,0.5)]">
               <th className="px-2 py-1 text-left font-normal">#</th>
               {COLUMNS.map((key) => (
                 <th key={key} className="whitespace-nowrap px-1.5 py-1 text-right font-normal">
                   {METRIC_LABELS[key]}
-                  <span className="ml-0.5 text-zinc-600">{METRIC_UNITS[key]}</span>
+                  <span className="ml-0.5 text-[rgba(28,27,24,0.4)]">{METRIC_UNITS[key]}</span>
                 </th>
               ))}
               <th className="px-2 py-1"></th>
@@ -116,15 +116,15 @@ export function ClubEntryPanel({
             {entry.shots.map((shot, i) => (
               <tr
                 key={shot.id}
-                className={`border-b border-zinc-900 ${shot.excluded ? "opacity-40" : ""}`}
+                className={`border-b border-[#e5e2dc] ${shot.excluded ? "opacity-40" : ""}`}
               >
-                <td className="px-2 py-1 text-zinc-500">{i + 1}</td>
+                <td className="px-2 py-1 text-[rgba(28,27,24,0.5)]">{i + 1}</td>
                 {COLUMNS.map((key) => {
                   const isOutlier = shot.outlierFlags?.includes(key);
                   return (
                     <td
                       key={key}
-                      className={`px-1 py-1 ${isOutlier ? "bg-yellow-950/40" : ""}`}
+                      className={`px-1 py-1 ${isOutlier ? "bg-[rgba(184,134,11,0.1)]" : ""}`}
                     >
                       <NumberCell
                         value={shot.metrics[key]}
@@ -157,14 +157,14 @@ export function ClubEntryPanel({
                     type="button"
                     title="Include/exclude from median calc"
                     onClick={() => onToggleExclude(shot.id)}
-                    className="mr-2 text-[10px] text-zinc-500 hover:text-zinc-300"
+                    className="mr-2 text-[10px] text-[rgba(28,27,24,0.5)] hover:text-[rgba(28,27,24,0.7)]"
                   >
                     {shot.excluded ? "excluded" : "include"}
                   </button>
                   <button
                     type="button"
                     onClick={() => onRemoveShot(shot.id)}
-                    className="text-[10px] text-red-500 hover:text-red-400"
+                    className="text-[10px] text-red-600 hover:text-red-600"
                   >
                     ✕
                   </button>
@@ -174,8 +174,8 @@ export function ClubEntryPanel({
           </tbody>
           {stats && (
             <tfoot>
-              <tr className="border-t border-zinc-700 font-numeric text-zinc-300">
-                <td className="px-2 py-1.5 text-[10px] uppercase text-zinc-500">Median</td>
+              <tr className="border-t border-[#e5e2dc] font-numeric text-[rgba(28,27,24,0.7)]">
+                <td className="px-2 py-1.5 text-[10px] uppercase text-[rgba(28,27,24,0.5)]">Median</td>
                 {COLUMNS.map((key) => (
                   <td key={key} className="px-1.5 py-1.5 text-right">
                     {Number.isFinite(stats[key].median)
@@ -185,7 +185,7 @@ export function ClubEntryPanel({
                 ))}
                 <td />
               </tr>
-              <tr className="text-zinc-600">
+              <tr className="text-[rgba(28,27,24,0.4)]">
                 <td className="px-2 py-1 text-[10px] uppercase">Std Dev</td>
                 {COLUMNS.map((key) => (
                   <td key={key} className="px-1.5 py-1 text-right font-numeric text-[10px]">

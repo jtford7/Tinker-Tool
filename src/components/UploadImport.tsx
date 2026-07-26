@@ -94,15 +94,15 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
   }
 
   return (
-    <div className="mb-4 rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+    <div className="mb-4 rounded-lg border border-[#e5e2dc] bg-white p-3">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-zinc-100">Import shot data</h3>
+        <h3 className="text-sm font-semibold text-[#1c1b18]">Import shot data</h3>
         <div className="flex items-center gap-1.5 text-xs">
-          <span className="text-zinc-500">Source:</span>
+          <span className="text-[rgba(28,27,24,0.5)]">Source:</span>
           <select
             value={source}
             onChange={(e) => setSource(e.target.value as Source)}
-            className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs text-zinc-200"
+            className="rounded border border-[#e5e2dc] bg-white px-2 py-1 text-xs text-[#1c1b18]"
           >
             <option value="trackman">TrackMan</option>
             <option value="foresight">Foresight</option>
@@ -120,16 +120,16 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
         className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors ${
           isDragging
             ? "border-[var(--cat-driver)] bg-[color-mix(in_oklab,var(--cat-driver)_10%,transparent)]"
-            : "border-zinc-700 hover:border-zinc-600 hover:bg-zinc-900/60"
+            : "border-[#e5e2dc] hover:border-[#c9c4ba] hover:bg-white"
         }`}
       >
         <span className="text-2xl" aria-hidden="true">
           ⇪
         </span>
-        <span className="text-sm font-medium text-zinc-200">
+        <span className="text-sm font-medium text-[#1c1b18]">
           {loading ? "Parsing…" : "Drop a file here, or click to browse"}
         </span>
-        <span className="text-[10px] text-zinc-500">{ACCEPTED_EXT[source]}</span>
+        <span className="text-[10px] text-[rgba(28,27,24,0.5)]">{ACCEPTED_EXT[source]}</span>
         <input
           type="file"
           accept={ACCEPTED_EXT[source]}
@@ -143,13 +143,13 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
       </label>
 
       {source === "trackman" ? (
-        <p className="mt-2 text-xs text-zinc-500">
+        <p className="mt-2 text-xs text-[rgba(28,27,24,0.5)]">
           TrackMan Report PDF and full-session CSV/XLSX are supported, verified against real
           sample exports. Iron/wedge club-name spelling in the CSV/XLSX path is inferred from the
           PDF report's naming convention (not confirmed against a real multi-club file).
         </p>
       ) : (
-        <p className="mt-2 text-xs text-amber-400">
+        <p className="mt-2 text-xs text-[#8a6508]">
           ⚠️ Foresight CSV/XLSX support is best-effort and unverified — no real Foresight export
           was available to build against, so the column layout is reconstructed from secondhand
           descriptions. Double-check results carefully, and send a real export to fix this.
@@ -157,21 +157,21 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
       )}
 
       {error && (
-        <p className="mt-2 rounded border border-red-800 bg-red-950/30 px-2 py-1.5 text-xs text-red-300">
+        <p className="mt-2 rounded border border-red-300 bg-red-50 px-2 py-1.5 text-xs text-red-700">
           {error}
         </p>
       )}
 
       {justImported && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 rounded border border-emerald-800 bg-emerald-950/30 px-2 py-1.5">
-          <p className="text-xs text-emerald-300">Imported into the session below.</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2 rounded border border-[rgba(30,77,54,0.35)] bg-[rgba(30,77,54,0.08)] px-2 py-1.5">
+          <p className="text-xs text-[#1e4d36]">Imported into the session below.</p>
           <button
             type="button"
             onClick={() => {
               onSaveSession();
               setSaved(true);
             }}
-            className="rounded border border-emerald-700 px-2 py-1 text-[10px] font-medium text-emerald-200 hover:bg-emerald-900"
+            className="rounded border border-[rgba(30,77,54,0.4)] px-2 py-1 text-[10px] font-medium text-[#1e4d36] hover:bg-[rgba(30,77,54,0.08)]"
           >
             {saved ? "Saved ✓" : "💾 Save session for comparison"}
           </button>
@@ -180,13 +180,13 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
 
       {parsed && (
         <div className="mt-3">
-          <p className="mb-2 text-xs text-zinc-400">
+          <p className="mb-2 text-xs text-[rgba(28,27,24,0.55)]">
             Preview — {fileName}. Confirm the club mapping before importing.
           </p>
           {warnings.length > 0 && (
             <div className="mb-2 space-y-1">
               {warnings.map((w, i) => (
-                <p key={i} className="rounded border border-amber-800 bg-amber-950/30 px-2 py-1 text-[10px] text-amber-300">
+                <p key={i} className="rounded border border-[rgba(184,134,11,0.35)] bg-[rgba(184,134,11,0.08)] px-2 py-1 text-[10px] text-[#8a6508]">
                   {w}
                 </p>
               ))}
@@ -195,7 +195,7 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[400px] text-xs">
               <thead>
-                <tr className="border-b border-zinc-700 text-zinc-500">
+                <tr className="border-b border-[#e5e2dc] text-[rgba(28,27,24,0.5)]">
                   <th className="px-2 py-1 text-left font-normal">Detected Club</th>
                   <th className="px-2 py-1 text-left font-normal">Maps To</th>
                   <th className="px-2 py-1 text-left font-normal">Shots</th>
@@ -203,13 +203,13 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
               </thead>
               <tbody>
                 {parsed.map((c, i) => (
-                  <tr key={i} className="border-b border-zinc-900">
-                    <td className="px-2 py-1.5 font-numeric text-zinc-300">{c.rawName}</td>
+                  <tr key={i} className="border-b border-[#e5e2dc]">
+                    <td className="px-2 py-1.5 font-numeric text-[rgba(28,27,24,0.7)]">{c.rawName}</td>
                     <td className="px-2 py-1.5">
                       <select
                         value={c.club ?? ""}
                         onChange={(e) => updateMapping(i, e.target.value as ClubType)}
-                        className="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-1 font-numeric text-xs text-zinc-200"
+                        className="rounded border border-[#e5e2dc] bg-white px-1.5 py-1 font-numeric text-xs text-[#1c1b18]"
                       >
                         <option value="" disabled>
                           Unmapped
@@ -221,7 +221,7 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
                         ))}
                       </select>
                     </td>
-                    <td className="px-2 py-1.5 font-numeric text-zinc-400">{c.shots.length}</td>
+                    <td className="px-2 py-1.5 font-numeric text-[rgba(28,27,24,0.55)]">{c.shots.length}</td>
                   </tr>
                 ))}
               </tbody>
@@ -231,7 +231,7 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
             <button
               type="button"
               onClick={commit}
-              className="rounded bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-600"
+              className="rounded bg-[#1e4d36] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#163a28]"
             >
               Import into session
             </button>
@@ -241,7 +241,7 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
                 setParsed(null);
                 setFileName(null);
               }}
-              className="rounded border border-zinc-700 px-3 py-1.5 text-xs text-zinc-400 hover:bg-zinc-800"
+              className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.55)] hover:bg-[#f1efe9]"
             >
               Cancel
             </button>

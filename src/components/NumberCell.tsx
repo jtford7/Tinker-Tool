@@ -28,17 +28,17 @@ export function NumberCell({
         placeholder={Number.isFinite(value) ? undefined : "—"}
         onChange={(e) => onChange(e.target.valueAsNumber || 0)}
         title={warning}
-        className={`${width} rounded border bg-zinc-900 px-1.5 py-1 text-right font-numeric text-xs
-          ${warning ? "border-red-500/70 text-red-300" : overridden ? "border-amber-500/60 text-amber-300" : "border-zinc-700 text-zinc-100"}
-          focus:border-purple-400 focus:outline-none`}
+        className={`${width} rounded border bg-white px-1.5 py-1 text-right font-numeric text-xs
+          ${warning ? "border-red-400 text-red-700" : overridden ? "border-[rgba(184,134,11,0.6)] text-[#8a6508]" : "border-[#e5e2dc] text-[#1c1b18]"}
+          focus:border-[#1e4d36] focus:outline-none`}
       />
-      {warning && <span className="ml-1 text-[10px] text-red-400" title={warning}>⚠</span>}
+      {warning && <span className="ml-1 text-[10px] text-red-600" title={warning}>⚠</span>}
       {overridden && onResetOverride && (
         <button
           type="button"
           title="Reset to auto-calculated value"
           onClick={onResetOverride}
-          className="ml-1 text-[10px] text-amber-400 hover:text-amber-300"
+          className="ml-1 text-[10px] text-[#8a6508] hover:text-[#8a6508]"
         >
           ↺
         </button>

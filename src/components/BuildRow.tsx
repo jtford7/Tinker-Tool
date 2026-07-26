@@ -42,13 +42,13 @@ export function BuildRow({ club, build, onChange, onApplyToGroup, groupLabel }: 
   }));
 
   return (
-    <div className="border-b border-zinc-900 py-2 sm:py-1.5">
+    <div className="border-b border-[#e5e2dc] py-2 sm:py-1.5">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-[3rem_1fr_1fr_5.5rem_5rem] sm:items-center sm:gap-2">
-        <span className="font-numeric text-xs font-semibold text-zinc-300 sm:font-normal sm:text-zinc-400">
+        <span className="font-numeric text-xs font-semibold text-[rgba(28,27,24,0.7)] sm:font-normal sm:text-[rgba(28,27,24,0.55)]">
           {club}
         </span>
         <div>
-          <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Head</span>
+          <span className="mb-1 block text-[9px] uppercase text-[rgba(28,27,24,0.5)] sm:hidden">Head</span>
           <EquipmentSelect
             options={headOptions}
             value={build?.headId}
@@ -57,7 +57,7 @@ export function BuildRow({ club, build, onChange, onApplyToGroup, groupLabel }: 
           />
         </div>
         <div>
-          <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Shaft</span>
+          <span className="mb-1 block text-[9px] uppercase text-[rgba(28,27,24,0.5)] sm:hidden">Shaft</span>
           <EquipmentSelect
             options={shaftOptions}
             value={build?.shaftId}
@@ -67,11 +67,11 @@ export function BuildRow({ club, build, onChange, onApplyToGroup, groupLabel }: 
         </div>
         <div className="flex gap-2 sm:contents">
           <div className="flex-1 sm:flex-none">
-            <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Flex</span>
+            <span className="mb-1 block text-[9px] uppercase text-[rgba(28,27,24,0.5)] sm:hidden">Flex</span>
             <select
               value={build?.shaftFlex ?? ""}
               onChange={(e) => onChange({ shaftFlex: (e.target.value || undefined) as ShaftFlex })}
-              className="w-full rounded border border-zinc-700 bg-zinc-900 px-1 py-1.5 text-xs text-zinc-200"
+              className="w-full rounded border border-[#e5e2dc] bg-white px-1 py-1.5 text-xs text-[#1c1b18]"
             >
               <option value="">Unknown</option>
               {FLEXES.map((f) => (
@@ -82,14 +82,14 @@ export function BuildRow({ club, build, onChange, onApplyToGroup, groupLabel }: 
             </select>
           </div>
           <div className="flex-1 sm:flex-none">
-            <span className="mb-1 block text-[9px] uppercase text-zinc-500 sm:hidden">Weight (g)</span>
+            <span className="mb-1 block text-[9px] uppercase text-[rgba(28,27,24,0.5)] sm:hidden">Weight (g)</span>
             <input
               type="number"
               placeholder="Unknown"
               title="Leave blank if you don't know the shaft weight"
               value={build?.shaftWeightGrams ?? ""}
               onChange={(e) => onChange({ shaftWeightGrams: e.target.valueAsNumber || undefined })}
-              className="w-full rounded border border-zinc-700 bg-zinc-900 px-1.5 py-1.5 text-right font-numeric text-xs text-zinc-200"
+              className="w-full rounded border border-[#e5e2dc] bg-white px-1.5 py-1.5 text-right font-numeric text-xs text-[#1c1b18]"
             />
           </div>
         </div>
@@ -98,7 +98,7 @@ export function BuildRow({ club, build, onChange, onApplyToGroup, groupLabel }: 
         <button
           type="button"
           onClick={onApplyToGroup}
-          className="mt-1 text-[10px] text-zinc-500 underline decoration-dotted hover:text-zinc-300"
+          className="mt-1 text-[10px] text-[rgba(28,27,24,0.5)] underline decoration-dotted hover:text-[rgba(28,27,24,0.7)]"
         >
           Apply this head/shaft/flex/weight to {groupLabel ?? "the group"} →
         </button>
