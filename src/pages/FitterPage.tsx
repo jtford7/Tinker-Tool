@@ -9,6 +9,7 @@ import { ballCompressionTarget, scoreBalls, scoreHeads, scoreShafts } from "../l
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
 import { findBall, findHead, findShaft } from "../data/equipment";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
+import { projectShaftChange } from "../lib/analysis/impact";
 import { IntakeForm } from "../components/fitter/IntakeForm";
 import { ScoredList } from "../components/fitter/ScoredList";
 
@@ -125,6 +126,15 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
             options={shaftOptions}
             accentColor={catColor.hex}
             currentId={currentShaft?.id}
+            specFor={(shaft) => {
+              const midWeight = Math.round((shaft.weightRangeGrams[0] + shaft.weightRangeGrams[1]) / 2);
+              const to = `${shaft.flexOptions.join("/")} flex, ~${midWeight}g`;
+              if (!currentShaft) return { to };
+              const currentMid = Math.round((currentShaft.weightRangeGrams[0] + currentShaft.weightRangeGrams[1]) / 2);
+              const from = `${currentShaft.flexOptions.join("/")}, ~${currentMid}g`;
+              const impact = projectShaftChange(currentShaft, shaft);
+              return { from, to, improvement: impact ? `Carry ${impact.carryDelta}` : undefined };
+            }}
           />
         </div>
         <div className="rounded-lg border border-[#e5e2dc] bg-white p-3">
@@ -133,10 +143,23 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
             options={headOptions}
             accentColor={catColor.hex}
             currentId={currentHead?.id}
+            specFor={(head) => ({
+              from: currentHead ? `${currentHead.brand} ${currentHead.model}` : undefined,
+              to: `${head.brand} ${head.model}`,
+            })}
           />
         </div>
         <div className="rounded-lg border border-[#e5e2dc] bg-white p-3">
-          <ScoredList title="Ball" options={ballOptions} accentColor={catColor.hex} currentId={currentBall?.id} />
+          <ScoredList
+            title="Ball"
+            options={ballOptions}
+            accentColor={catColor.hex}
+            currentId={currentBall?.id}
+            specFor={(ball) => ({
+              from: currentBall ? `${currentBall.brand} ${currentBall.model}` : undefined,
+              to: `${ball.brand} ${ball.model}`,
+            })}
+          />
         </div>
       </section>
 
