@@ -20,7 +20,7 @@ export function FittingTargetBar({ label, value, targetLo, targetHi, unit, decim
 
   return (
     <div>
-      <div className="mb-1 flex items-baseline justify-between text-xs">
+      <div className="mb-1 flex flex-col gap-0.5 text-xs sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
         <span className="font-medium text-[#1c1b18]">{label}</span>
         <span className="font-numeric text-[rgba(28,27,24,0.6)]">
           Your avg{" "}

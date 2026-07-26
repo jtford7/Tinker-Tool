@@ -44,33 +44,14 @@ function App() {
   return (
     <div className="flex min-h-svh flex-col">
       <header className="no-print sticky top-0 z-10 border-b border-[#e5e2dc] bg-[#faf9f6]/92 px-3 py-2 backdrop-blur sm:px-4 sm:py-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap">
           <div className="flex min-w-0 shrink-0 items-center gap-2.5">
             <CompassIcon />
             <h1 className="truncate text-base font-bold uppercase tracking-tight text-[#1c1b18] sm:text-lg">
               Tinker Tool
             </h1>
           </div>
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <nav className="flex gap-1 overflow-x-auto">
-              {TABS.map((t) => {
-                const active = tab === t;
-                return (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTab(t)}
-                    className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium sm:px-4 sm:text-[13.5px]"
-                    style={{
-                      color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
-                      background: active ? "rgba(30,77,54,0.08)" : "transparent",
-                    }}
-                  >
-                    {TAB_LABELS[t]}
-                  </button>
-                );
-              })}
-            </nav>
+          <div className="order-3 flex shrink-0 items-center gap-2 sm:order-none sm:gap-3">
             <SegmentedToggle
               value={handedness}
               onChange={setHandedness}
@@ -90,6 +71,28 @@ function App() {
               ]}
             />
           </div>
+          {/* w-full forces its own line in the flex-wrap row on mobile (title + toggles share the
+             row above it); at sm+ it drops back into the single row alongside them, scrolling
+             internally if the tabs still don't all fit. */}
+          <nav className="order-2 flex w-full min-w-0 gap-1 overflow-x-auto sm:order-none sm:w-auto sm:flex-1">
+            {TABS.map((t) => {
+              const active = tab === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTab(t)}
+                  className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium sm:px-4 sm:text-[13.5px]"
+                  style={{
+                    color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
+                    background: active ? "rgba(30,77,54,0.08)" : "transparent",
+                  }}
+                >
+                  {TAB_LABELS[t]}
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
