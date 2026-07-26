@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSession } from "./hooks/useSession";
+import { LandingPage } from "./pages/LandingPage";
 import { DataEntryPage } from "./pages/DataEntryPage";
 import { EquipmentPage } from "./pages/EquipmentPage";
 import { ReportPage } from "./pages/ReportPage";
@@ -9,18 +10,18 @@ import { useEquipmentSet } from "./hooks/useEquipmentSet";
 import { useHandedness } from "./hooks/useHandedness";
 
 /** The guided walkthrough: steps 1-4 are the linear fitting flow (each has a Back/Next footer);
- *  Sessions is a utility tab (save/compare) reachable directly but not part of the numbered flow. */
+ *  Landing and Sessions are utility tabs reachable directly but not part of the numbered flow. */
 const STEPS = [
   { tab: "Data Entry", hint: "Get shot data in — import a file or add clubs by hand." },
   { tab: "Equipment", hint: "Confirm what's currently in the bag, and a candidate build to compare." },
   { tab: "Fitter", hint: "Answer a few questions to get shaft/head/ball recommendations." },
   { tab: "Report", hint: "See the full fitting analysis." },
 ] as const;
-const TABS = [...STEPS.map((s) => s.tab), "Sessions"] as const;
+const TABS = ["Landing", ...STEPS.map((s) => s.tab), "Sessions"] as const;
 type Tab = (typeof TABS)[number];
 
 function App() {
-  const [tab, setTab] = useState<Tab>("Data Entry");
+  const [tab, setTab] = useState<Tab>("Landing");
   const sessionApi = useSession();
   const equipmentApi = useEquipmentSet();
   const { handedness, toggle: toggleHandedness } = useHandedness();
@@ -87,6 +88,13 @@ function App() {
       </header>
 
       <main className="flex-1 bg-[#faf9f6]">
+        {tab === "Landing" && (
+          <LandingPage
+            session={sessionApi.session}
+            onGetStarted={() => setTab("Data Entry")}
+            onViewReport={() => setTab("Report")}
+          />
+        )}
         {tab === "Data Entry" && (
           <DataEntryPage
             session={sessionApi.session}
