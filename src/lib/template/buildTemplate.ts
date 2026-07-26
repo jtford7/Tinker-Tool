@@ -85,6 +85,13 @@ function equipmentSheet(name: string): Sheet {
 
   const dv: DataValidationRule[] = [
     {
+      // The Club column is a dropdown too, not just pre-filled text — parsing reads this cell to
+      // know which club a row belongs to (rows can be reordered/deleted once this leaves the app),
+      // so keeping it constrained to a real club name is what makes that match trustworthy.
+      cellRange: { from: { row: 2, column: 1 }, to: { row: 1 + CLUB_TYPES.length + 1, column: 1 } },
+      validation: { type: "list", values: ["Ball", ...CLUB_TYPES], showDropdown: true },
+    },
+    {
       cellRange: { from: { row: 2, column: 2 }, to: { row: 2, column: 2 } },
       validation: { type: "list", valuesRange: listsRange(LISTS_COLUMNS.ball, BALL_LIST.length), showDropdown: true },
     },

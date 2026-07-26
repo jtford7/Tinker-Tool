@@ -71,23 +71,38 @@ function parseShotDataSheet(rows: Row[], warnings: string[]): ParsedTemplateClub
 function parseEquipmentSheet(rows: Row[], warnings: string[], sheetLabel: string): BagEquipment {
   const bag: BagEquipment = { builds: {} };
 
-  // Row 0 = header, row 1 = Ball, rows 2.. = one per CLUB_TYPES entry (in that fixed order).
-  const ballLabel = cellToString(rows[1]?.[1]);
-  if (ballLabel) {
-    const ball = findBallByLabel(ballLabel);
-    if (ball) bag.ballId = ball.id;
-    else warnings.push(`${sheetLabel}: couldn't match ball "${ballLabel}" to the catalog — skipped.`);
-  }
+  // Match each row by its own Club-name cell (column A) rather than assuming a fixed row order —
+  // once a workbook leaves this app, rows can get reordered, or a whole row deleted (e.g. someone
+  // removes "MiniDriver" because they don't carry one). A positional match (row 2+i = CLUB_TYPES[i])
+  // would silently shift every row after that disturbance onto the wrong club with no warning.
+  for (let r = 1; r < rows.length; r++) {
+    const row = rows[r];
+    if (!row) continue;
+    const label = cellToString(row[0]);
+    if (!label) continue;
 
-  CLUB_TYPES.forEach((club, i) => {
-    const row = rows[2 + i];
-    if (!row) return;
+    if (label.toLowerCase() === "ball") {
+      const ballLabel = cellToString(row[1]);
+      if (ballLabel) {
+        const ball = findBallByLabel(ballLabel);
+        if (ball) bag.ballId = ball.id;
+        else warnings.push(`${sheetLabel}: couldn't match ball "${ballLabel}" to the catalog — skipped.`);
+      }
+      continue;
+    }
+
+    const club = normalizeClubName(label) ?? (CLUB_TYPES.includes(label as ClubType) ? (label as ClubType) : null);
+    if (!club) {
+      warnings.push(`${sheetLabel} row ${r + 1}: couldn't recognize club "${label}" — skipped.`);
+      continue;
+    }
+
     const headLabel = cellToString(row[1]);
     const shaftLabelStr = cellToString(row[2]);
     const flexRaw = cellToString(row[3]);
     const weight = cellToNumber(row[4]);
 
-    if (!headLabel && !shaftLabelStr && !flexRaw && Number.isNaN(weight)) return;
+    if (!headLabel && !shaftLabelStr && !flexRaw && Number.isNaN(weight)) continue;
 
     const build: NonNullable<BagEquipment["builds"][ClubType]> = {};
     if (headLabel) {
@@ -106,7 +121,7 @@ function parseEquipmentSheet(rows: Row[], warnings: string[], sheetLabel: string
     if (Number.isFinite(weight)) build.shaftWeightGrams = weight;
 
     if (Object.keys(build).length > 0) bag.builds[club] = build;
-  });
+  }
 
   return bag;
 }
