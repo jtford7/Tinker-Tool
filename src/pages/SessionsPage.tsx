@@ -14,6 +14,15 @@ interface SessionsPageProps {
 export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps) {
   const { sessions, save, remove } = useSavedSessions();
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+
+  function toggleCompare(id: string) {
+    setCompareIds((prev) => {
+      let next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      if (next.length > 2) next = next.slice(1);
+      return next;
+    });
+  }
 
   const clubsAcrossSessions = useMemo(() => {
     const set = new Set<ClubType>();
@@ -22,6 +31,21 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
   }, [sessions]);
 
   const activeClub = selectedClub ?? clubsAcrossSessions[0] ?? null;
+
+  const compareStats = useMemo(() => {
+    if (compareIds.length !== 2 || !activeClub) return null;
+    const [sa, sb] = compareIds.map((id) => sessions.find((s) => s.id === id));
+    if (!sa || !sb) return null;
+    const ea = sa.clubs.find((c) => c.club === activeClub);
+    const eb = sb.clubs.find((c) => c.club === activeClub);
+    if (!ea || !eb) return null;
+    return {
+      sa,
+      sb,
+      statsA: computeClubStats({ ...ea, shots: flagOutliers(ea.shots) }),
+      statsB: computeClubStats({ ...eb, shots: flagOutliers(eb.shots) }),
+    };
+  }, [compareIds, sessions, activeClub]);
 
   const trend = useMemo(() => {
     if (!activeClub) return [];
@@ -75,9 +99,16 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.55)]">
-          Saved Sessions
-        </h2>
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.55)]">
+            Saved Sessions
+          </h2>
+          {sessions.length > 0 && (
+            <span className="text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
+              Select two to compare
+            </span>
+          )}
+        </div>
         {sessions.length === 0 ? (
           <p className="text-xs text-[rgba(28,27,24,0.5)]">No saved sessions yet.</p>
         ) : (
@@ -85,18 +116,32 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
             {sessions
               .slice()
               .sort((a, b) => b.date.localeCompare(a.date))
-              .map((s) => (
+              .map((s) => {
+                const checked = compareIds.includes(s.id);
+                return (
                 <div
                   key={s.id}
                   className="flex items-center justify-between rounded-md border-l-4 bg-white px-3 py-2 text-xs"
                   style={{ borderLeftColor: "var(--cat-hybrid)" }}
                 >
-                  <div>
-                    <span className="font-medium text-[#1c1b18]">{s.name}</span>
-                    <span className="ml-2 font-numeric text-[rgba(28,27,24,0.5)]">{s.date}</span>
-                    <span className="ml-2 text-[rgba(28,27,24,0.5)]">
-                      {s.clubs.length} club{s.clubs.length === 1 ? "" : "s"}
-                    </span>
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => toggleCompare(s.id)}
+                      aria-label="Select for comparison"
+                      className="h-4 w-4 shrink-0 rounded border"
+                      style={{
+                        borderColor: checked ? "#1e4d36" : "#e5e2dc",
+                        background: checked ? "#1e4d36" : "transparent",
+                      }}
+                    />
+                    <div>
+                      <span className="font-medium text-[#1c1b18]">{s.name}</span>
+                      <span className="ml-2 font-numeric text-[rgba(28,27,24,0.5)]">{s.date}</span>
+                      <span className="ml-2 text-[rgba(28,27,24,0.5)]">
+                        {s.clubs.length} club{s.clubs.length === 1 ? "" : "s"}
+                      </span>
+                    </div>
                   </div>
                   <div className="flex gap-2">
                     <button
@@ -124,10 +169,56 @@ export function SessionsPage({ session, onLoad, onStartNew }: SessionsPageProps)
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
           </div>
         )}
       </section>
+
+      {compareStats && (
+        <section className="rounded-lg border border-[#e5e2dc] bg-white p-3">
+          <h2 className="mb-3 text-sm font-semibold text-[#1c1b18]">
+            Comparison &mdash; {activeClub}
+          </h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+              { label: "Club speed", key: "clubSpeed" as const, unit: "mph", decimals: 0, lowerIsBetter: false },
+              { label: "Smash factor", key: "smashFactor" as const, unit: "", decimals: 3, lowerIsBetter: false },
+              { label: "Dispersion (std dev)", key: "curveDistance" as const, unit: "yds", decimals: 1, lowerIsBetter: true, useStdDev: true },
+            ].map((m) => {
+              const va = m.useStdDev ? compareStats.statsA[m.key].stdDev : compareStats.statsA[m.key].median;
+              const vb = m.useStdDev ? compareStats.statsB[m.key].stdDev : compareStats.statsB[m.key].median;
+              const delta = vb - va;
+              const better = m.lowerIsBetter ? delta <= 0 : delta >= 0;
+              return (
+                <div key={m.label}>
+                  <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.45)]">
+                    {m.label}
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-numeric text-lg text-[rgba(28,27,24,0.4)]">
+                      {Number.isFinite(va) ? va.toFixed(m.decimals) : "—"}
+                    </span>
+                    <span className="text-[rgba(28,27,24,0.3)]">&rarr;</span>
+                    <span className="font-numeric text-lg font-semibold text-[#1c1b18]">
+                      {Number.isFinite(vb) ? vb.toFixed(m.decimals) : "—"}
+                    </span>
+                    {Number.isFinite(delta) && (
+                      <span
+                        className="font-numeric text-xs font-semibold"
+                        style={{ color: better ? "#1e4d36" : "#e8590c" }}
+                      >
+                        {delta >= 0 ? "+" : ""}
+                        {delta.toFixed(m.decimals)} {m.unit}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {clubsAcrossSessions.length > 0 && (
         <section>

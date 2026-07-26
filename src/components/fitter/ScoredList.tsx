@@ -7,6 +7,12 @@ interface ScoredListProps<T extends { id: string; brand: string; model: string }
   currentId?: string;
 }
 
+const CONFIDENCE = [
+  { label: "HIGH CONFIDENCE", bg: "rgba(30,77,54,0.1)", color: "#1e4d36" },
+  { label: "MEDIUM CONFIDENCE", bg: "rgba(184,134,11,0.12)", color: "#8a6508" },
+  { label: "LOW CONFIDENCE", bg: "rgba(59,91,125,0.12)", color: "#3b5b7d" },
+];
+
 export function ScoredList<T extends { id: string; brand: string; model: string }>({
   title,
   options,
@@ -28,23 +34,19 @@ export function ScoredList<T extends { id: string; brand: string; model: string 
       <div className="space-y-1.5">
         {options.map((o, i) => {
           const isCurrent = o.item.id === currentId;
+          const conf = CONFIDENCE[Math.min(i, 2)];
           return (
             <div
               key={o.item.id}
               className="rounded-md border-l-4 bg-white px-3 py-2 text-xs"
               style={{ borderLeftColor: i === 0 ? accentColor : "#e5e2dc" }}
             >
-              <div className="flex items-center justify-between">
-                <span className="font-medium text-[#1c1b18]">
-                  {i === 0 && (
-                    <span
-                      className="mr-1.5 rounded px-1 py-0.5 text-[9px] font-semibold uppercase text-white"
-                      style={{ backgroundColor: accentColor }}
-                    >
-                      Top pick
-                    </span>
-                  )}
-                  {o.item.brand} {o.item.model}
+              <div className="mb-1 flex items-center justify-between">
+                <span
+                  className="rounded px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wide"
+                  style={{ background: conf.bg, color: conf.color }}
+                >
+                  {conf.label}
                 </span>
                 {isCurrent && (
                   <span className="rounded border border-[#c9c4ba] px-1.5 py-0.5 text-[9px] uppercase text-[rgba(28,27,24,0.55)]">
@@ -52,6 +54,9 @@ export function ScoredList<T extends { id: string; brand: string; model: string 
                   </span>
                 )}
               </div>
+              <span className="font-medium text-[#1c1b18]">
+                {o.item.brand} {o.item.model}
+              </span>
               {o.reasons.length > 0 && (
                 <ul className="mt-1 space-y-0.5 text-[rgba(28,27,24,0.55)]">
                   {o.reasons.map((r, ri) => (

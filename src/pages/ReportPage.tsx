@@ -45,6 +45,22 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
 
       <div className="printable-report space-y-6">
         <section>
+          <div
+            className="font-mono text-[11px] font-semibold uppercase tracking-wide"
+            style={{ color: analysis.recommendations.length > 0 ? "var(--status-critical)" : "var(--status-good)" }}
+          >
+            {analysis.recommendations.length > 0 ? "Verdict" : "All clear"}
+          </div>
+          <h1 className="mb-1.5 mt-1 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[30px]">
+            {analysis.recommendations[0]?.action ?? "Your setup checks out."}
+          </h1>
+          <p className="max-w-2xl text-sm text-[rgba(28,27,24,0.6)]">
+            {analysis.recommendations[0]?.rationale ??
+              "No material issues flagged across your bag — current setup matches your numbers."}
+          </p>
+        </section>
+
+        <section>
           <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.55)]">
             Recommendation Plan
           </h2>
