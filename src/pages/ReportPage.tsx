@@ -12,7 +12,7 @@ import { CarryHistogram } from "../components/charts/CarryHistogram";
 import { BagGappingChart } from "../components/BagGappingChart";
 import { WhatIfPanel } from "../components/WhatIfPanel";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
-import { NOMINAL_LOFT, categoryOf } from "../types/club";
+import { NOMINAL_LOFT, categoryOf, type ClubType } from "../types/club";
 import { CATEGORY_COLOR, STATUS_COLOR } from "../lib/categoryColor";
 import { driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
 
@@ -24,7 +24,7 @@ interface ReportPageProps {
 
 export function ReportPage({ session, equipment, handedness }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
-  const [selectedClub, setSelectedClub] = useState<string | null>(null);
+  const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   const activeClub = selectedClub ?? session.clubs[0]?.club ?? null;
 
   const gapRows = useMemo(() => {
@@ -32,10 +32,10 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
       .map((entry) => {
         const stats = computeClubStats({ ...entry, shots: flagOutliers(entry.shots) });
         if (!stats || stats.carryDistance.n === 0) return null;
-        return { club: entry.club as string, carry: stats.carryDistance.median, color: CATEGORY_COLOR[categoryOf(entry.club)].hex };
+        return { club: entry.club, carry: stats.carryDistance.median, color: CATEGORY_COLOR[categoryOf(entry.club)].hex };
       })
       .filter((r): r is NonNullable<typeof r> => r !== null)
-      .sort((a, b) => NOMINAL_LOFT[a.club as keyof typeof NOMINAL_LOFT] - NOMINAL_LOFT[b.club as keyof typeof NOMINAL_LOFT]);
+      .sort((a, b) => NOMINAL_LOFT[a.club] - NOMINAL_LOFT[b.club]);
 
     return rows.map((r, i) => {
       const next = rows[i + 1];
@@ -65,7 +65,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
   const activeEntry = session.clubs.find((c) => c.club === activeClub);
   const activeShots = activeEntry ? flagOutliers(activeEntry.shots) : [];
   const activeStats = activeEntry ? computeClubStats({ ...activeEntry, shots: activeShots }) : null;
-  const activeCatColor = activeClub ? CATEGORY_COLOR[categoryOf(activeClub as never)] : CATEGORY_COLOR.driver;
+  const activeCatColor = activeClub ? CATEGORY_COLOR[categoryOf(activeClub)] : CATEGORY_COLOR.driver;
 
   const dispersionPoints = activeShots.map((s) => ({
     side: s.metrics.curveDistance,
@@ -79,7 +79,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
   }));
   const carryValues = activeShots.filter((s) => !s.excluded).map((s) => s.metrics.carryDistance);
   const launchSpinWindow =
-    activeClub && categoryOf(activeClub as never) === "driver" && activeStats && activeStats.clubSpeed.n > 0
+    activeClub && categoryOf(activeClub) === "driver" && activeStats && activeStats.clubSpeed.n > 0
       ? (() => {
           const [launchLo, launchHi] = driverLaunchWindow(activeStats.clubSpeed.median);
           const [spinLo, spinHi] = driverSpinWindow(activeStats.clubSpeed.median);
@@ -93,8 +93,8 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
       ).length
     : 0;
 
-  const currentBuild = activeClub ? equipment.current.builds[activeClub as never] : undefined;
-  const candidateBuild = activeClub ? equipment.candidate.builds[activeClub as never] : undefined;
+  const currentBuild = activeClub ? equipment.current.builds[activeClub] : undefined;
+  const candidateBuild = activeClub ? equipment.candidate.builds[activeClub] : undefined;
   const impact =
     currentBuild?.shaftId && candidateBuild?.shaftId
       ? projectShaftChange(findShaft(currentBuild.shaftId), findShaft(candidateBuild.shaftId))
@@ -239,7 +239,7 @@ export function ReportPage({ session, equipment, handedness }: ReportPageProps) 
               )}
             </div>
             <div className="no-print mt-3">
-              <WhatIfPanel club={activeClub as string} />
+              <WhatIfPanel club={activeClub ?? ""} />
             </div>
           </section>
         )}

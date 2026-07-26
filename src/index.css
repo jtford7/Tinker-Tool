@@ -1,5 +1,8 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+/* Inter Tight / IBM Plex Mono are loaded via <link> in index.html, not @import here — Tailwind's
+   own `@import "tailwindcss"` expands into non-import content, which pushed a same-file @import
+   after it in the final bundle and violated the CSS rule that @import must precede all other
+   rules (browsers silently drop an @import in that position). */
 
 @theme {
   --font-sans: "Inter Tight", system-ui, "Segoe UI", Roboto, sans-serif;
