@@ -11,15 +11,11 @@ import { useHandedness } from "./hooks/useHandedness";
 import { useUnits } from "./hooks/useUnits";
 import { SegmentedToggle } from "./components/SegmentedToggle";
 
-/** The guided walkthrough: steps 1-4 are the linear fitting flow (each has a Back/Next footer);
- *  Landing and Sessions are utility tabs reachable directly but not part of the numbered flow. */
-const STEPS = [
-  { tab: "Data Input", hint: "Get shot data in — import a file or add clubs by hand." },
-  { tab: "Equipment", hint: "Confirm what's currently in the bag, and a candidate build to compare." },
-  { tab: "Recommendations", hint: "Answer a few questions to get shaft/head/ball recommendations." },
-  { tab: "Dashboard", hint: "See the full fitting analysis." },
-] as const;
-const TABS = ["Landing", ...STEPS.map((s) => s.tab), "History"] as const;
+/** Flat tab bar, no numbered wizard steps — every tab is reachable directly at any time.
+ *  Equipment is a deliberate addition beyond the reference nav (Landing/Data input/Dashboard/
+ *  Recommendations/History): it's where the current + candidate bag builds get set, which the
+ *  Dashboard and Recommendations pages both depend on for their comparisons. */
+const TABS = ["Landing", "Data Input", "Equipment", "Recommendations", "Dashboard", "History"] as const;
 type Tab = (typeof TABS)[number];
 
 function App() {
@@ -28,10 +24,6 @@ function App() {
   const equipmentApi = useEquipmentSet();
   const { handedness, setHandedness } = useHandedness();
   const { units, setUnits } = useUnits();
-
-  const stepIndex = STEPS.findIndex((s) => s.tab === tab);
-  const nextStep = stepIndex >= 0 ? STEPS[stepIndex + 1] : undefined;
-  const prevStep = stepIndex > 0 ? STEPS[stepIndex - 1] : undefined;
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -67,28 +59,19 @@ function App() {
             />
             <nav className="flex gap-1 overflow-x-auto">
               {TABS.map((t) => {
-                const stepNum = STEPS.findIndex((s) => s.tab === t);
                 const active = tab === t;
                 return (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setTab(t)}
-                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 sm:py-1.5 sm:text-sm ${
-                      active ? "text-white" : "text-[rgba(28,27,24,0.55)] hover:bg-[#f1efe9] hover:text-[#1c1b18]"
-                    }`}
-                    style={active ? { background: "var(--cat-driver)" } : undefined}
+                    className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium sm:px-4 sm:text-[13.5px]"
+                    style={{
+                      color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
+                      background: active ? "rgba(30,77,54,0.08)" : "transparent",
+                    }}
                   >
-                    {stepNum >= 0 && (
-                      <span
-                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold ${
-                          active ? "bg-white/25 text-white" : "bg-[#e5e2dc] text-[rgba(28,27,24,0.5)]"
-                        }`}
-                      >
-                        {stepNum + 1}
-                      </span>
-                    )}
-                    {t}
+                    {t === "Data Input" ? "Data input" : t}
                   </button>
                 );
               })}
@@ -101,6 +84,7 @@ function App() {
         {tab === "Landing" && (
           <LandingPage
             session={sessionApi.session}
+            handedness={handedness}
             onGetStarted={() => setTab("Data Input")}
             onViewReport={() => setTab("Dashboard")}
           />
@@ -146,46 +130,6 @@ function App() {
             onStartNew={sessionApi.startNewSession}
             units={units}
           />
-        )}
-
-        {stepIndex >= 0 && (
-          <div className="no-print border-t border-[#e5e2dc] px-3 py-3 sm:px-4">
-            <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3">
-              {prevStep ? (
-                <button
-                  type="button"
-                  onClick={() => setTab(prevStep.tab)}
-                  className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.6)] hover:bg-[#f1efe9]"
-                >
-                  ← Back to {prevStep.tab}
-                </button>
-              ) : (
-                <span />
-              )}
-              {nextStep ? (
-                <button
-                  type="button"
-                  onClick={() => setTab(nextStep.tab)}
-                  className="rounded px-4 py-1.5 text-xs font-medium text-white"
-                  style={{ background: "var(--cat-driver)" }}
-                >
-                  Next: {nextStep.tab} →
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setTab("History")}
-                  className="rounded px-4 py-1.5 text-xs font-medium text-white"
-                  style={{ background: "var(--cat-driver)" }}
-                >
-                  Done — save to History →
-                </button>
-              )}
-            </div>
-            {nextStep && (
-              <p className="mx-auto mt-1.5 max-w-3xl text-center text-[10px] text-[rgba(28,27,24,0.45)]">{nextStep.hint}</p>
-            )}
-          </div>
         )}
       </main>
     </div>

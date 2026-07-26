@@ -33,7 +33,7 @@ export function FittingTargetsSection({ club, units, avgBallSpeed, avgLaunchAngl
   const targets = fittingTargetsFor(tier);
 
   return (
-    <div className="rounded-lg border border-[#e5e2dc] bg-white p-4">
+    <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="text-sm font-semibold text-[#1c1b18]">Fitting targets &mdash; {club}</div>

@@ -10,7 +10,7 @@ interface BagGappingChartProps {
 }
 
 /** Horizontal bar-per-club gapping readout, sorted driver-to-wedge — bars flagged orange where
- *  the gap to the next club is under/over the ~10-15yd fitting convention. */
+ *  the gap to the next club exceeds 30yds. */
 export function BagGappingChart({ rows }: BagGappingChartProps) {
   if (rows.length === 0) {
     return <p className="text-xs text-[rgba(28,27,24,0.5)]">Add shot data for at least two clubs to see gapping.</p>;

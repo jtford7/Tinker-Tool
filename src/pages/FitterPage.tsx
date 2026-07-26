@@ -57,10 +57,10 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
     <div className="space-y-4 p-3 sm:p-4">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
+          <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
             Recommendations
           </div>
-          <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[30px]">
+          <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[32px]">
             Three changes, ranked by confidence
           </h1>
         </div>

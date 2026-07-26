@@ -76,17 +76,11 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
   const activeClub = selectedClub ?? clubsAcrossSessions[0] ?? null;
 
   const compareStats = useMemo(() => {
-    if (compareIds.length !== 2 || !activeClub) return null;
+    if (compareIds.length !== 2) return null;
     const [sa, sb] = compareIds.map((id) => sessions.find((s) => s.id === id));
     if (!sa || !sb) return null;
-    const ea = sa.clubs.find((c) => c.club === activeClub);
-    const eb = sb.clubs.find((c) => c.club === activeClub);
-    if (!ea || !eb) return null;
-    const statsA = computeClubStats({ ...ea, shots: flagOutliers(ea.shots) });
-    const statsB = computeClubStats({ ...eb, shots: flagOutliers(eb.shots) });
-    if (!statsA || !statsB) return null;
-    return { sa, sb, statsA, statsB };
-  }, [compareIds, sessions, activeClub]);
+    return { sa, sb };
+  }, [compareIds, sessions]);
 
   const trend = useMemo(() => {
     if (!activeClub) return [];
@@ -103,6 +97,14 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
 
   return (
     <div className="space-y-6 p-3 sm:p-4">
+      <div>
+        <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">Session history</div>
+        <h1 className="mb-2 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[32px]">
+          Compare fitting sessions
+        </h1>
+        <p className="text-sm text-[rgba(28,27,24,0.55)]">Select two sessions to compare.</p>
+      </div>
+
       <section className="rounded-lg border border-[#e5e2dc] bg-white p-3">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-[#1c1b18]">Current session</h2>
@@ -235,50 +237,73 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
         )}
       </section>
 
-      {compareStats && (
-        <section className="rounded-lg border border-[#e5e2dc] bg-white p-3">
-          <h2 className="mb-3 text-sm font-semibold text-[#1c1b18]">
-            Comparison &mdash; {activeClub}
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {[
-              { label: "Club speed", key: "clubSpeed" as const, unit: "mph", decimals: 0, lowerIsBetter: false },
-              { label: "Smash factor", key: "smashFactor" as const, unit: "", decimals: 3, lowerIsBetter: false },
-              { label: "Dispersion (std dev)", key: "curveDistance" as const, unit: "yds", decimals: 1, lowerIsBetter: true, useStdDev: true },
-            ].map((m) => {
-              const va = m.useStdDev ? compareStats.statsA[m.key].stdDev : compareStats.statsA[m.key].median;
-              const vb = m.useStdDev ? compareStats.statsB[m.key].stdDev : compareStats.statsB[m.key].median;
-              const delta = vb - va;
-              const better = m.lowerIsBetter ? delta <= 0 : delta >= 0;
-              return (
-                <div key={m.label}>
-                  <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.45)]">
-                    {m.label}
+      {compareStats &&
+        (() => {
+          const { sa, sb } = compareStats;
+          const carryA = sessionAvgCarry(sa);
+          const carryB = sessionAvgCarry(sb);
+          const dispA = sessionDispersion(sa);
+          const dispB = sessionDispersion(sb);
+          const deltaCarry = carryA !== undefined && carryB !== undefined ? carryB - carryA : undefined;
+          const deltaDisp = dispA !== undefined && dispB !== undefined ? dispB - dispA : undefined;
+          return (
+            <section className="rounded-lg border border-[#e5e2dc] bg-white p-7">
+              <h2 className="mb-5 text-sm font-semibold text-[#1c1b18]">Comparison</h2>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                <div>
+                  <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.45)]">
+                    Session
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-numeric text-lg text-[rgba(28,27,24,0.4)]">{sa.date}</span>
+                    <span className="text-[rgba(28,27,24,0.3)]">&rarr;</span>
+                    <span className="font-numeric text-lg font-semibold text-[#1c1b18]">{sb.date}</span>
+                  </div>
+                </div>
+                <div>
+                  <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.45)]">
+                    Avg carry
                   </div>
                   <div className="flex items-baseline gap-2">
                     <span className="font-numeric text-lg text-[rgba(28,27,24,0.4)]">
-                      {Number.isFinite(va) ? va.toFixed(m.decimals) : "—"}
+                      {carryA !== undefined ? Math.round(carryA) : "—"}
                     </span>
                     <span className="text-[rgba(28,27,24,0.3)]">&rarr;</span>
                     <span className="font-numeric text-lg font-semibold text-[#1c1b18]">
-                      {Number.isFinite(vb) ? vb.toFixed(m.decimals) : "—"}
+                      {carryB !== undefined ? Math.round(carryB) : "—"}
                     </span>
-                    {Number.isFinite(delta) && (
-                      <span
-                        className="font-numeric text-xs font-semibold"
-                        style={{ color: better ? "#1e4d36" : "#e8590c" }}
-                      >
-                        {delta >= 0 ? "+" : ""}
-                        {delta.toFixed(m.decimals)} {m.unit}
+                    {deltaCarry !== undefined && (
+                      <span className="font-numeric text-xs font-semibold" style={{ color: deltaCarry >= 0 ? "#1e4d36" : "#e8590c" }}>
+                        {deltaCarry >= 0 ? "+" : ""}
+                        {Math.round(deltaCarry)} yds
                       </span>
                     )}
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+                <div>
+                  <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.45)]">
+                    Dispersion
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-numeric text-lg text-[rgba(28,27,24,0.4)]">
+                      {dispA !== undefined ? dispA.toFixed(1) : "—"}
+                    </span>
+                    <span className="text-[rgba(28,27,24,0.3)]">&rarr;</span>
+                    <span className="font-numeric text-lg font-semibold text-[#1c1b18]">
+                      {dispB !== undefined ? dispB.toFixed(1) : "—"}
+                    </span>
+                    {deltaDisp !== undefined && (
+                      <span className="font-numeric text-xs font-semibold" style={{ color: deltaDisp <= 0 ? "#1e4d36" : "#e8590c" }}>
+                        {deltaDisp >= 0 ? "+" : ""}
+                        {deltaDisp.toFixed(1)} yds
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })()}
 
       {clubsAcrossSessions.length > 0 && (
         <section>

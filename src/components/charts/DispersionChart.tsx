@@ -56,11 +56,11 @@ export function DispersionChart({ points, color, width = 320, height = 320, hand
           </g>
         ))}
         {/* target line */}
-        <line x1={x(0)} x2={x(0)} y1={0} y2={innerH} stroke="#c9c4ba" strokeWidth={1} strokeDasharray="3 3" />
+        <line x1={x(0)} x2={x(0)} y1={0} y2={innerH} stroke="#b8860b" strokeWidth={1} strokeDasharray="3 4" />
         {included.map((p, i) => (
           <g key={i}>
             <circle cx={x(p.side)} cy={y(p.carry)} r={6} fill="#faf9f6" />
-            <circle cx={x(p.side)} cy={y(p.carry)} r={4} fill={color}>
+            <circle cx={x(p.side)} cy={y(p.carry)} r={4} fill={Math.abs(p.side) > 16 ? "#e8590c" : color}>
               <title>
                 Carry {p.carry.toFixed(1)}yds, {p.side >= 0 ? "+" : ""}
                 {p.side.toFixed(1)}yds side

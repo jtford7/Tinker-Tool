@@ -152,7 +152,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <div className="rounded-lg border border-[#e5e2dc] bg-white p-4">
+          <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
             <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Dispersion &mdash; {activeClub}</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
               Downrange vs. left/right offset
@@ -164,12 +164,16 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
             )}
             <p className="mt-3 border-t border-[#e5e2dc] pt-2.5 text-xs text-[rgba(28,27,24,0.55)]">
               {activeStats && activeStats.curveDistance.n > 0
-                ? `Miss pattern skews ${activeStats.curveDistance.median >= 0 ? "right" : "left"} by ${Math.abs(activeStats.curveDistance.median).toFixed(1)}yds on average.`
+                ? (() => {
+                    const wideMisses = dispersionPoints.filter((p) => Math.abs(p.side) > 16).length;
+                    const base = `Miss pattern skews ${activeStats.curveDistance.median >= 0 ? "right" : "left"} by ${Math.abs(activeStats.curveDistance.median).toFixed(1)}yds on average`;
+                    return wideMisses > 0 ? `${base}, with ${wideMisses} shot${wideMisses === 1 ? "" : "s"} outside the normal window.` : `${base}.`;
+                  })()
                 : "Add curve/side data to see a dispersion trend."}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#e5e2dc] bg-white p-4">
+          <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
             <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Launch &amp; spin window</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
               {launchSpinWindow ? `Green box = optimal for ${activeClub}` : "No optimal window computed for this club"}
@@ -186,7 +190,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#e5e2dc] bg-white p-4">
+          <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
             <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Carry distance distribution</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
               {activeClub} &middot; {carryValues.length} shots
@@ -203,7 +207,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#e5e2dc] bg-white p-4">
+          <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
             <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Gapping across the bag</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
               Median carry per club, driver to wedge

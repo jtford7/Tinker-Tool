@@ -1,125 +1,158 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Session } from "../types/shot";
+import type { Handedness } from "../hooks/useHandedness";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
 
 interface LandingPageProps {
   session: Session;
+  handedness: Handedness;
   onGetStarted: () => void;
   onViewReport: () => void;
 }
 
 const STEPS = [
   {
-    color: "var(--cat-driver)",
-    title: "Get shot data in",
-    body: "Drop a TrackMan/Foresight file, paste a block from a spreadsheet, or add a club and type numbers in by hand.",
+    n: "01",
+    title: "Upload",
+    body: "Enter club-by-club averages manually or drop a launch monitor CSV export.",
   },
   {
-    color: "var(--cat-wood)",
-    title: "Set equipment",
-    body: "Tell it what you're currently gaming — and optionally a candidate build you're considering — from the seeded 2017–2025 database.",
+    n: "02",
+    title: "Analyze",
+    body: "We compare your numbers against optimal windows for your swing speed and club type.",
   },
   {
-    color: "var(--cat-iron)",
-    title: "Get recommendations",
-    body: "The Dashboard tab flags what's off in your current setup with the math shown. The Recommendations tab recommends specific shafts, heads, and balls.",
+    n: "03",
+    title: "Fit",
+    body: "Get ranked spec changes with the data behind each one and an expected improvement.",
   },
 ];
 
-const SAMPLE_METRICS = [
-  { label: "Ball speed", value: "149", unit: "MPH" },
-  { label: "Carry", value: "248", unit: "YDS" },
-  { label: "Spin rate", value: "2,700", unit: "RPM" },
-  { label: "Launch angle", value: "10.8", unit: "°" },
+const SAMPLE_TARGETS = [
+  { label: "Ball speed", target: 149, unit: "MPH", decimals: 0 },
+  { label: "Carry", target: 248, unit: "YDS", decimals: 0 },
+  { label: "Spin rate", target: 2700, unit: "RPM", decimals: 0 },
+  { label: "Launch angle", target: 10.8, unit: "°", decimals: 1 },
 ];
 
-export function LandingPage({ session, onGetStarted, onViewReport }: LandingPageProps) {
+/** Counts each metric up from 0 to its target over ~1.1s with a cubic ease-out, mirroring the
+ *  reference mockup's hero animation on mount. */
+function useHeroProgress() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const start = performance.now();
+    const dur = 1100;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / dur);
+      setProgress(1 - Math.pow(1 - p, 3));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  return progress;
+}
+
+export function LandingPage({ session, handedness, onGetStarted, onViewReport }: LandingPageProps) {
   const driverEntry = session.clubs.find((c) => c.club === "Driver");
   const driverStats = useMemo(
     () => (driverEntry ? computeClubStats({ ...driverEntry, shots: flagOutliers(driverEntry.shots) }) : null),
     [driverEntry],
   );
+  const progress = useHeroProgress();
 
   const hasRealDriverData = driverStats && driverStats.ballSpeed.n > 0;
-  const metrics = hasRealDriverData
+  const targets = hasRealDriverData
     ? [
-        { label: "Ball speed", value: Math.round(driverStats!.ballSpeed.median).toString(), unit: "MPH" },
-        { label: "Carry", value: Math.round(driverStats!.carryDistance.median).toString(), unit: "YDS" },
-        { label: "Spin rate", value: Math.round(driverStats!.spinRate.median).toLocaleString(), unit: "RPM" },
-        { label: "Launch angle", value: driverStats!.launchAngle.median.toFixed(1), unit: "°" },
+        { label: "Ball speed", target: driverStats!.ballSpeed.median, unit: "MPH", decimals: 0 },
+        { label: "Carry", target: driverStats!.carryDistance.median, unit: "YDS", decimals: 0 },
+        { label: "Spin rate", target: driverStats!.spinRate.median, unit: "RPM", decimals: 0 },
+        { label: "Launch angle", target: driverStats!.launchAngle.median, unit: "°", decimals: 1 },
       ]
-    : SAMPLE_METRICS;
+    : SAMPLE_TARGETS;
+  const metrics = targets.map((m) => {
+    const v = m.target * progress;
+    return { label: m.label, unit: m.unit, value: m.decimals === 0 ? Math.round(v).toLocaleString() : v.toFixed(m.decimals) };
+  });
+
+  const rawSide = hasRealDriverData && driverStats!.curveDistance.n > 0 ? driverStats!.curveDistance.median : 8;
+  const effectiveSide = handedness === "left" ? -rawSide : rawSide;
+  const missDir = effectiveSide >= 0 ? "Right" : "Left";
 
   return (
     <div>
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-4 py-16 sm:px-8 sm:py-[88px] lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <div className="mb-5 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
             Data-driven club fitting
           </div>
-          <h1 className="mb-6 text-[44px] font-bold leading-[1.05] tracking-tight text-[#1c1b18] sm:text-[56px]">
+          <h1 className="mb-6 text-[44px] font-bold leading-[1.03] tracking-tight text-[#1c1b18] sm:text-[60px]">
             Fit your clubs with data, not guesswork.
           </h1>
-          <p className="mb-8 max-w-[440px] text-lg leading-relaxed text-[rgba(28,27,24,0.65)]">
+          <p className="mb-9 max-w-[460px] text-lg leading-relaxed text-[rgba(28,27,24,0.65)]">
             Upload launch monitor sessions and get a plain-language verdict on shaft, loft, and lie — backed by the shot data, not a sales pitch.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={onGetStarted}
-              className="rounded px-6 py-3 text-sm font-semibold text-white"
+              className="rounded px-[26px] py-3.5 text-[15px] font-semibold text-white"
               style={{ background: "var(--cat-driver)" }}
             >
               Start an analysis
             </button>
-            {session.clubs.length > 0 && (
-              <button type="button" onClick={onViewReport} className="text-sm text-[rgba(28,27,24,0.55)] underline decoration-dotted">
-                See your fitting report
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={onViewReport}
+              className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
+            >
+              See a sample dashboard
+            </button>
           </div>
         </div>
 
-        <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
+        <div className="rounded-lg border border-[#e5e2dc] bg-white p-7">
           <div className="mb-1.5 flex items-center justify-between">
             <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
-              Driver &middot; {hasRealDriverData ? "your last session" : "sample session"}
+              Driver &middot; {hasRealDriverData ? "last session" : "sample session"}
             </div>
             <div className="font-mono text-[11px] font-semibold text-[#1e4d36]">{hasRealDriverData ? "LIVE" : "SAMPLE"}</div>
           </div>
           <div className="my-3 h-px bg-[#e5e2dc]" />
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-2 gap-6">
             {metrics.map((m) => (
               <div key={m.label}>
                 <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
                   {m.label}
                 </div>
-                <div className="font-numeric text-[36px] font-semibold leading-none tracking-tight text-[#1c1b18]">
+                <div className="font-numeric text-[42px] font-semibold leading-none tracking-tight text-[#1c1b18]">
                   {m.value}
-                  <span className="ml-1 text-base text-[rgba(28,27,24,0.4)]">{m.unit}</span>
+                  <span className="ml-1 text-base text-[rgba(28,27,24,0.45)]">{m.unit}</span>
                 </div>
               </div>
             ))}
           </div>
+          <div className="mt-6 flex items-center gap-1.5 border-t border-[#e5e2dc] pt-4">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e8590c]" />
+            <span className="text-[13px] text-[rgba(28,27,24,0.65)]">
+              {missDir}-side dispersion trending high &mdash; shaft may be too stiff
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1200px] px-4 pb-20 sm:px-6">
-        <div className="mb-10 h-px bg-[#e5e2dc]" />
-        <div className="mb-7 font-mono text-xs font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
+      <div className="mx-auto max-w-[1200px] px-4 pb-24 sm:px-8">
+        <div className="mb-14 h-px bg-[#e5e2dc]" />
+        <div className="mb-8 font-mono text-xs font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
           How it works
         </div>
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <div key={step.title}>
-              <div
-                className="mb-3 flex h-9 w-9 items-center justify-center rounded-full font-numeric text-sm font-bold text-white"
-                style={{ background: step.color }}
-              >
-                {i + 1}
-              </div>
-              <div className="mb-1.5 text-lg font-semibold tracking-tight text-[#1c1b18]">{step.title}</div>
-              <p className="text-sm leading-relaxed text-[rgba(28,27,24,0.6)]">{step.body}</p>
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
+          {STEPS.map((step) => (
+            <div key={step.n}>
+              <div className="mb-3.5 font-mono text-[34px] font-bold text-[#1e4d36]">{step.n}</div>
+              <div className="mb-2 text-[19px] font-semibold tracking-tight text-[#1c1b18]">{step.title}</div>
+              <p className="text-[14.5px] leading-relaxed text-[rgba(28,27,24,0.6)]">{step.body}</p>
             </div>
           ))}
         </div>
