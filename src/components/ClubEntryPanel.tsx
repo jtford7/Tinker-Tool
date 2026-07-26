@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ClubEntry, ShotEntry, ShotMetrics } from "../types/shot";
 import { METRIC_COLUMNS, METRIC_LABELS, METRIC_UNITS } from "../types/shot";
 import { categoryOf } from "../types/club";
@@ -43,6 +44,17 @@ export function ClubEntryPanel({
 }: ClubEntryPanelProps) {
   const stats = computeClubStats(entry);
   const catColor = CATEGORY_COLOR[categoryOf(entry.club)];
+  const [showShots, setShowShots] = useState(false);
+
+  const summaryFields = stats
+    ? [
+        { label: "Ball Speed", value: round(stats.ballSpeed.median, 0), unit: "MPH" },
+        { label: "Spin Rate", value: round(stats.spinRate.median, 0), unit: "RPM" },
+        { label: "Launch Angle", value: round(stats.launchAngle.median, 1), unit: "°" },
+        { label: "Carry Distance", value: round(stats.carryDistance.median, 0), unit: "YD" },
+        { label: "Dispersion (avg side)", value: round(Math.abs(stats.curveDistance.median), 1), unit: "YD" },
+      ]
+    : [];
 
   return (
     <div
@@ -98,6 +110,38 @@ export function ClubEntryPanel({
         />
       </div>
 
+      {stats && (
+        <div className="border-b border-[#e5e2dc] p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <div />
+            <span className="font-mono text-[11px] text-[rgba(28,27,24,0.45)]">{entry.shots.length} shots recorded</span>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+            {summaryFields.map((f) => (
+              <div key={f.label}>
+                <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
+                  {f.label}
+                </div>
+                <div className="flex items-center rounded border border-[#e5e2dc] bg-[#faf9f6] px-2.5 py-2">
+                  <span className="font-numeric text-lg font-semibold text-[#1c1b18]">
+                    {Number.isFinite(f.value) ? f.value : "—"}
+                  </span>
+                  <span className="ml-1.5 text-[11px] text-[rgba(28,27,24,0.4)]">{f.unit}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowShots((v) => !v)}
+            className="mt-2.5 text-[11px] text-[rgba(28,27,24,0.5)] underline decoration-dotted hover:text-[#1c1b18]"
+          >
+            {showShots ? "Hide" : "Edit"} individual shots &rarr;
+          </button>
+        </div>
+      )}
+
+      {(showShots || !stats) && (
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-xs">
           <thead>
@@ -200,6 +244,7 @@ export function ClubEntryPanel({
           )}
         </table>
       </div>
+      )}
     </div>
   );
 }
