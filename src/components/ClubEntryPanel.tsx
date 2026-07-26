@@ -58,7 +58,9 @@ export function ClubEntryPanel({
 
   const summaryFields = stats
     ? [
+        { label: "Club Speed", value: round(stats.clubSpeed.median, 0), unit: "MPH" },
         { label: "Ball Speed", value: round(stats.ballSpeed.median, 0), unit: "MPH" },
+        { label: "Smash Factor", value: round(stats.smashFactor.median, 3), unit: "" },
         { label: "Spin Rate", value: round(stats.spinRate.median, 0), unit: "RPM" },
         { label: "Launch Angle", value: round(stats.launchAngle.median, 1), unit: "°" },
         { label: "Carry Distance", value: round(stats.carryDistance.median, 0), unit: "YD" },
@@ -79,7 +81,7 @@ export function ClubEntryPanel({
           >
             {catColor.label}
           </span>
-          <h3 className="text-sm font-semibold text-[#1c1b18]">{entry.club}</h3>
+          <h3 className="text-[19px] font-semibold tracking-tight text-[#1c1b18]">{entry.club}</h3>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
@@ -146,7 +148,7 @@ export function ClubEntryPanel({
               <div />
               <span className="font-mono text-[11px] text-[rgba(28,27,24,0.45)]">{entry.shots.length} shots recorded</span>
             </div>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               {summaryFields.map((f) => (
                 <div key={f.label}>
                   <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">

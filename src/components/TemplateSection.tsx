@@ -11,6 +11,8 @@ interface TemplateSectionProps {
   onSaveSession: () => void;
 }
 
+/** Compact download/upload affordances for the fill-in-template spreadsheet — deliberately just
+ *  two icon buttons rather than a dedicated card/page, so the flow lives inline with manual entry. */
 export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: TemplateSectionProps) {
   const [downloading, setDownloading] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -69,23 +71,24 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
   }
 
   return (
-    <div className="mb-4 rounded-lg border border-[#e5e2dc] bg-white p-3">
-      <h3 className="mb-1 text-sm font-semibold text-[#1c1b18]">Fill-in template</h3>
-      <p className="mb-2 text-xs text-[rgba(28,27,24,0.55)]">
-        Download a spreadsheet with dropdowns for shot data, current equipment, and candidate
-        equipment you're considering — fill in whatever you have, then upload it back.
-      </p>
-      <div className="flex flex-wrap gap-2">
+    <div>
+      <div className="flex items-center gap-1.5">
         <button
           type="button"
           onClick={handleDownload}
           disabled={downloading}
-          className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs font-medium text-[#1c1b18] hover:bg-[#f1efe9] disabled:opacity-50"
+          title="Download fill-in template"
+          aria-label="Download fill-in template"
+          className="flex h-8 w-8 items-center justify-center rounded border border-[#e5e2dc] text-sm text-[#1c1b18] hover:bg-[#f1efe9] disabled:opacity-50"
         >
-          {downloading ? "Building…" : "⇩ Download template"}
+          {downloading ? "…" : "⇩"}
         </button>
-        <label className="cursor-pointer rounded bg-[#1e4d36] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#163a28]">
-          {uploading ? "Reading…" : "⇧ Upload filled template"}
+        <label
+          title="Upload filled template"
+          aria-label="Upload filled template"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-[#e5e2dc] text-sm text-[#1c1b18] hover:bg-[#f1efe9]"
+        >
+          {uploading ? "…" : "⇧+"}
           <input
             type="file"
             accept=".xlsx"
@@ -97,6 +100,7 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
             }}
           />
         </label>
+        <span className="text-xs text-[rgba(28,27,24,0.5)]">Fill-in template (equipment + shots)</span>
       </div>
 
       {error && (
