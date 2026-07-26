@@ -5,17 +5,14 @@ import type { Handedness } from "../hooks/useHandedness";
 import type { UnitSystem } from "../hooks/useUnits";
 import { FittingTargetsSection } from "../components/FittingTargetsSection";
 import { analyzeBag } from "../lib/analysis";
-import { projectShaftChange } from "../lib/analysis/impact";
-import { findShaft } from "../data/equipment";
 import { FlagRow } from "../components/FlagBadge";
 import { DispersionChart } from "../components/charts/DispersionChart";
 import { LaunchSpinChart } from "../components/charts/LaunchSpinChart";
 import { CarryHistogram } from "../components/charts/CarryHistogram";
 import { BagGappingChart } from "../components/BagGappingChart";
-import { WhatIfPanel } from "../components/WhatIfPanel";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
 import { NOMINAL_LOFT, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
-import { CATEGORY_COLOR, STATUS_COLOR } from "../lib/categoryColor";
+import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
 
 interface ReportPageProps {
@@ -64,7 +61,6 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
     );
   }
 
-  const activeCa = analysis.clubs.find((ca) => ca.club === activeClub);
   const activeEntry = session.clubs.find((c) => c.club === activeClub);
   const activeShots = activeEntry ? flagOutliers(activeEntry.shots) : [];
   const activeStats = activeEntry ? computeClubStats({ ...activeEntry, shots: activeShots }) : null;
@@ -95,13 +91,6 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
         (p) => p.launch < launchSpinWindow.launchLo || p.launch > launchSpinWindow.launchHi || p.spin < launchSpinWindow.spinLo || p.spin > launchSpinWindow.spinHi,
       ).length
     : 0;
-
-  const currentBuild = activeClub ? equipment.current.builds[activeClub] : undefined;
-  const candidateBuild = activeClub ? equipment.candidate.builds[activeClub] : undefined;
-  const impact =
-    currentBuild?.shaftId && candidateBuild?.shaftId
-      ? projectShaftChange(findShaft(currentBuild.shaftId), findShaft(candidateBuild.shaftId))
-      : null;
 
   return (
     <div className="space-y-5 p-3 sm:p-4">
@@ -226,40 +215,6 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
             avgSpinRate={activeStats && activeStats.spinRate.n > 0 ? activeStats.spinRate.median : undefined}
             avgCarry={activeStats && activeStats.carryDistance.n > 0 ? activeStats.carryDistance.median : undefined}
           />
-        )}
-
-        {activeCa && (
-          <section className="rounded-lg border-l-4 bg-white p-3" style={{ borderLeftColor: activeCatColor.hex }}>
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[#1c1b18]">Flags for {activeClub}</h2>
-              <span
-                className="rounded px-2 py-0.5 text-[10px] font-medium text-white"
-                style={{ backgroundColor: activeCa.goodStuff ? STATUS_COLOR.good : STATUS_COLOR.warning }}
-              >
-                {activeCa.goodStuff ? "Good stuff" : "Opportunity found"}
-              </span>
-            </div>
-            <div className="space-y-1.5">
-              {activeCa.flags.map((f, i) => (
-                <FlagRow key={i} flag={f} />
-              ))}
-              {impact && (
-                <div className="mt-2 rounded border border-[#e5e2dc] bg-[#faf9f6] px-3 py-2 text-xs">
-                  <p className="font-medium" style={{ color: activeCatColor.hex }}>
-                    Projected impact of candidate shaft
-                  </p>
-                  <p className="mt-1 text-[rgba(28,27,24,0.7)]">{impact.description}</p>
-                  <p className="mt-1 font-numeric text-[rgba(28,27,24,0.7)]">
-                    Launch {impact.launchDelta} · Spin {impact.spinDelta} · Carry {impact.carryDelta}
-                  </p>
-                  <p className="mt-1 text-[10px] text-[rgba(28,27,24,0.5)]">{impact.caveat}</p>
-                </div>
-              )}
-            </div>
-            <div className="no-print mt-3">
-              <WhatIfPanel club={activeClub ?? ""} />
-            </div>
-          </section>
         )}
 
         {analysis.bagLevelFlags.length > 0 && (
