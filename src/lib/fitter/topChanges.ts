@@ -4,7 +4,7 @@ import { categoryOf, NOMINAL_LOFT } from "../../types/club";
 import type { BallSpec, ClubBuild, ShaftFlex, ShaftSpec } from "../../types/equipment";
 import type { Handedness } from "../../hooks/useHandedness";
 import type { FittingNeeds } from "./needs";
-import { projectShaftChange } from "../analysis/impact";
+import { computeShaftDeltaImpact, projectShaftChange } from "../analysis/impact";
 import { SHAFTS, BALLS } from "../../data/equipment";
 
 const FLEX_LABEL: Record<ShaftFlex, string> = {
@@ -77,6 +77,18 @@ export function deriveTopChanges(
     const specTo = `${targetLabel} / ${needs.weightTargetGrams}g`;
     const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
     const matchedShaft = bestShaftMatch(shaftCategory, needs.flexTarget, needs.weightTargetGrams);
+    // Quantify the change the same way the shaft-vs-shaft what-if comparison does, so this card
+    // isn't left with a blank "Expected improvement" whenever a current shaft is on file. Falls
+    // back to a weight-only estimate when a shaft weight is logged but not matched to a real
+    // catalog shaft (no flex/launch/spin profile to project from in that case).
+    const projection = matchedShaft ? projectShaftChange(currentShaft, matchedShaft) : null;
+    const weightOnlyImpact =
+      !projection && currentWeight !== undefined ? computeShaftDeltaImpact(needs.weightTargetGrams - currentWeight, 0, 0) : null;
+    const improvement = projection
+      ? `~${projection.carryDelta} carry`
+      : weightOnlyImpact
+        ? `~${weightOnlyImpact.carryLo}-${weightOnlyImpact.carryHi}yds carry`
+        : undefined;
     changes.push({
       confidence: hasMeasuredClubSpeed ? "high" : "low",
       title: flexMismatch || weightMismatch ? "Adjust shaft flex and weight" : "Confirm shaft flex and weight",
@@ -87,6 +99,7 @@ export function deriveTopChanges(
         : `No measured club speed yet — ${targetLabel} flex around ${needs.weightTargetGrams}g is an estimate from your skill level, not your actual swing.`,
       specFrom,
       specTo,
+      improvement,
       product: matchedShaft ? `${matchedShaft.brand} ${matchedShaft.model}` : undefined,
     });
   }
@@ -117,6 +130,11 @@ export function deriveTopChanges(
   if ((category === "driver" || category === "wood") && needs.launchDelta !== 0) {
     const nominal = NOMINAL_LOFT[club];
     const delta = needs.launchDelta === 1 ? 1.5 : -1.5;
+    // Same "~1yd per 0.3deg launch moved toward the optimal window" rule of thumb used by the
+    // shaft-vs-shaft what-if math (see analysis/impact.ts) — a small band around that estimate.
+    const carryMid = Math.round(Math.abs(delta) / 0.3);
+    const carryLo = Math.max(1, carryMid - 2);
+    const carryHi = carryMid + 2;
     changes.push({
       confidence: stats && stats.launchAngle.n > 0 ? "medium" : "low",
       title: needs.launchDelta === 1 ? `Increase ${club.toLowerCase()} loft` : `Decrease ${club.toLowerCase()} loft`,
@@ -126,6 +144,7 @@ export function deriveTopChanges(
           : `Based on your questionnaire answers, not measured launch data — add shot data for ${club} to confirm this actually needs a loft change.`,
       specFrom: `${nominal}°`,
       specTo: `${round1(nominal + delta)}°`,
+      improvement: `~${carryLo}-${carryHi}yds carry`,
     });
   }
 
@@ -144,6 +163,7 @@ export function deriveTopChanges(
       description: `A consistent ${missRight ? "right" : "left"}-side miss can point to lie angle, but face angle/path/gear-effect can cause the same pattern — this app can't isolate which without a real fitting session (see the shot-shape flags below).`,
       specFrom: "Standard",
       specTo: missSlice ? "Slightly upright" : "Slightly flat",
+      improvement: "Tighter left/right dispersion",
     });
   }
 
