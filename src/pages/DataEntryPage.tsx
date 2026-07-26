@@ -154,7 +154,8 @@ export function DataEntryPage({
         <ClubPicker
           existing={session.clubs.map((c) => c.club)}
           onAdd={(club) => {
-            addClub(club);
+            const newId = addClub(club);
+            setSelectedClubId(newId);
             setAddingClub(false);
           }}
         />

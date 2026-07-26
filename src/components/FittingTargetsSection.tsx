@@ -8,35 +8,47 @@ import {
   type Gender,
   type SwingSpeedTier,
 } from "../lib/fittingTargets";
+import { clubDisplayLabel, type ClubType } from "../types/club";
 import type { UnitSystem } from "../hooks/useUnits";
 import { formatSpeed, formatDistance, speedUnitLabel, distanceUnitLabel } from "../lib/units";
 
 interface FittingTargetsSectionProps {
-  club: string;
+  club: ClubType;
   units: UnitSystem;
   avgBallSpeed?: number;
   avgLaunchAngle?: number;
   avgSpinRate?: number;
   avgCarry?: number;
+  avgSmashFactor?: number;
+  avgDescentAngle?: number;
 }
 
 /** Compares the golfer's measured averages against a target window for their profile. Gender/age
  *  only pick a reasonable *default* swing-speed tier (general, well-documented averages skew
  *  slower for women/seniors) — the actual target numbers always come from the Swing Speed tier
- *  itself, since that's what ball-flight physics actually depends on. Driver-only for now, same as
- *  the launch/spin window above (the underlying benchmarks are driver-calibrated). */
-export function FittingTargetsSection({ club, units, avgBallSpeed, avgLaunchAngle, avgSpinRate, avgCarry }: FittingTargetsSectionProps) {
+ *  itself, since that's what ball-flight physics actually depends on. Works for any club in the
+ *  bag — the underlying benchmarks scale/rebase per club (see lib/fittingTargets.ts). */
+export function FittingTargetsSection({
+  club,
+  units,
+  avgBallSpeed,
+  avgLaunchAngle,
+  avgSpinRate,
+  avgCarry,
+  avgSmashFactor,
+  avgDescentAngle,
+}: FittingTargetsSectionProps) {
   const [gender, setGender] = useState<Gender>("male");
   const [age, setAge] = useState<AgeGroup>("30-50");
   const [tier, setTier] = useState<SwingSpeedTier>(suggestedTier("male", "30-50"));
 
-  const targets = fittingTargetsFor(tier);
+  const targets = fittingTargetsFor(tier, club);
 
   return (
     <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-sm font-semibold text-[#1c1b18]">Fitting targets &mdash; {club}</div>
+          <div className="text-sm font-semibold text-[#1c1b18]">Fitting targets &mdash; {clubDisplayLabel(club)}</div>
           <div className="font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
             Your average vs. the target window for this profile
           </div>
@@ -114,12 +126,28 @@ export function FittingTargetsSection({ club, units, avgBallSpeed, avgLaunchAngl
           targetHi={Number(formatDistance(targets.carryHi, units, 0))}
           unit={distanceUnitLabel(units)}
         />
+        <FittingTargetBar
+          label="Smash factor"
+          value={avgSmashFactor}
+          targetLo={targets.smashLo}
+          targetHi={targets.smashHi}
+          unit=""
+          decimals={2}
+        />
+        <FittingTargetBar
+          label="Descent angle"
+          value={avgDescentAngle}
+          targetLo={targets.descentLo}
+          targetHi={targets.descentHi}
+          unit="°"
+          decimals={1}
+        />
       </div>
 
       <p className="mt-3 border-t border-[#e5e2dc] pt-2.5 text-[10px] text-[rgba(28,27,24,0.45)]">
-        General fitting convention for the selected profile — not a personalized benchmark. Swing
-        speed is what actually drives these numbers; gender/age just preselect a reasonable
-        starting tier.
+        General fitting convention for the selected profile and club — not a personalized
+        benchmark. Swing speed is what actually drives these numbers; gender/age just preselect a
+        reasonable starting tier.
       </p>
     </div>
   );

@@ -13,7 +13,7 @@ import { BagGappingChart } from "../components/BagGappingChart";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
 import { byClubOrder, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
-import { driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
+import { clubLaunchSpinWindow, driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
 
 interface ReportPageProps {
   session: Session;
@@ -65,6 +65,10 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
   const activeShots = activeEntry ? flagOutliers(activeEntry.shots) : [];
   const activeStats = activeEntry ? computeClubStats({ ...activeEntry, shots: activeShots }) : null;
   const activeCatColor = activeClub ? CATEGORY_COLOR[categoryOf(activeClub)] : CATEGORY_COLOR.driver;
+  const activeClubAnalysis = activeClub ? analysis.clubs.find((c) => c.club === activeClub) : undefined;
+  const activeHasRedFlag = activeClubAnalysis?.flags.some((f) => f.severity === "red") ?? false;
+  const activeHasYellowFlag = activeClubAnalysis?.flags.some((f) => f.severity === "yellow") ?? false;
+  const activeTopFlag = activeClubAnalysis?.flags.find((f) => f.severity !== "green");
 
   const dispersionPoints = activeShots.map((s) => ({
     side: s.metrics.curveDistance,
@@ -77,14 +81,19 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
     excluded: s.excluded,
   }));
   const carryValues = activeShots.filter((s) => !s.excluded).map((s) => s.metrics.carryDistance);
-  const launchSpinWindow =
-    activeClub && categoryOf(activeClub) === "driver" && activeStats && activeStats.clubSpeed.n > 0
-      ? (() => {
-          const [launchLo, launchHi] = driverLaunchWindow(activeStats.clubSpeed.median);
-          const [spinLo, spinHi] = driverSpinWindow(activeStats.clubSpeed.median);
-          return { launchLo, launchHi, spinLo, spinHi };
-        })()
-      : undefined;
+  // Driver/mini-driver scale their window with the golfer's own measured clubhead speed; every
+  // other club uses a fixed, loft-driven window that doesn't need clubSpeed data to be present.
+  const launchSpinWindow = !activeClub
+    ? undefined
+    : categoryOf(activeClub) === "driver"
+      ? activeStats && activeStats.clubSpeed.n > 0
+        ? (() => {
+            const [launchLo, launchHi] = driverLaunchWindow(activeStats.clubSpeed.median);
+            const [spinLo, spinHi] = driverSpinWindow(activeStats.clubSpeed.median);
+            return { launchLo, launchHi, spinLo, spinHi };
+          })()
+        : undefined
+      : clubLaunchSpinWindow(activeClub);
 
   const outsideWindowCount = launchSpinWindow
     ? launchSpinPoints.filter(
@@ -109,16 +118,22 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
           <section className="max-w-2xl">
             <div
               className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wide"
-              style={{ color: analysis.recommendations.length > 0 ? "var(--status-critical)" : "var(--status-good)" }}
+              style={{
+                color: activeHasRedFlag
+                  ? "var(--status-critical)"
+                  : activeHasYellowFlag
+                    ? "var(--status-warning)"
+                    : "var(--status-good)",
+              }}
             >
-              {analysis.recommendations.length > 0 ? "Verdict" : "All clear"}
+              {activeHasRedFlag ? "Verdict" : activeHasYellowFlag ? "Worth a look" : "All clear"}
             </div>
             <h1 className="mb-1.5 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[30px]">
-              {analysis.recommendations[0]?.action ?? "Your setup checks out."}
+              {activeClubAnalysis?.verdict ?? (activeClub ? `Add shot data for ${clubDisplayLabel(activeClub)} to get a verdict.` : "Add shot data to get a verdict.")}
             </h1>
             <p className="text-sm text-[rgba(28,27,24,0.6)]">
-              {analysis.recommendations[0]?.rationale ??
-                "No material issues flagged across your bag — current setup matches your numbers."}
+              {activeTopFlag?.message ??
+                "No material issues flagged for this club — current setup matches your numbers."}
             </p>
           </section>
           <div className="flex flex-wrap justify-end gap-2">
@@ -145,7 +160,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
-            <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Dispersion &mdash; {activeClub}</div>
+            <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Dispersion &mdash; {activeClub ? clubDisplayLabel(activeClub) : ""}</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
               Downrange vs. left/right offset
             </div>
@@ -168,7 +183,9 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
           <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
             <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Launch &amp; spin window</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
-              {launchSpinWindow ? `Green box = optimal for ${activeClub}` : "No optimal window computed for this club"}
+              {launchSpinWindow
+                ? `Green box = optimal for ${activeClub ? clubDisplayLabel(activeClub) : ""}`
+                : "Add club speed data to compute a window for this club"}
             </div>
             {launchSpinPoints.length > 0 ? (
               <LaunchSpinChart points={launchSpinPoints} window={launchSpinWindow} color={activeCatColor.hex} width={480} height={260} />
@@ -178,14 +195,14 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
             <p className="mt-3 border-t border-[#e5e2dc] pt-2.5 text-xs text-[rgba(28,27,24,0.55)]">
               {launchSpinWindow
                 ? `${outsideWindowCount} of ${launchSpinPoints.length} shots fall outside the optimal launch/spin window.`
-                : "Optimal-window overlay is only computed for driver right now."}
+                : "Add club speed data for this club to compute an optimal-window overlay."}
             </p>
           </div>
 
           <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
             <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Carry distance distribution</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
-              {activeClub} &middot; {carryValues.length} shots
+              {activeClub ? clubDisplayLabel(activeClub) : ""} &middot; {carryValues.length} shots
             </div>
             {carryValues.length > 0 ? (
               <CarryHistogram values={carryValues} color={activeCatColor.hex} width={480} height={260} />
@@ -209,7 +226,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
           </div>
         </div>
 
-        {activeClub && categoryOf(activeClub) === "driver" && (
+        {activeClub && (
           <FittingTargetsSection
             club={activeClub}
             units={units}
@@ -217,6 +234,8 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
             avgLaunchAngle={activeStats && activeStats.launchAngle.n > 0 ? activeStats.launchAngle.median : undefined}
             avgSpinRate={activeStats && activeStats.spinRate.n > 0 ? activeStats.spinRate.median : undefined}
             avgCarry={activeStats && activeStats.carryDistance.n > 0 ? activeStats.carryDistance.median : undefined}
+            avgSmashFactor={activeStats && activeStats.smashFactor.n > 0 ? activeStats.smashFactor.median : undefined}
+            avgDescentAngle={activeStats && activeStats.descentAngle.n > 0 ? activeStats.descentAngle.median : undefined}
           />
         )}
 

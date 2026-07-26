@@ -21,13 +21,15 @@ export function useSession() {
   }, []);
 
   const addClub = useCallback((club: ClubType) => {
+    const newId = crypto.randomUUID();
     setSession((s) => {
       if (s.clubs.some((c) => c.club === club)) return s;
       return {
         ...s,
-        clubs: [...s.clubs, { id: crypto.randomUUID(), club, shots: [newShot(club)] }],
+        clubs: [...s.clubs, { id: newId, club, shots: [newShot(club)] }],
       };
     });
+    return newId;
   }, []);
 
   const removeClub = useCallback((clubEntryId: string) => {
