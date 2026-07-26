@@ -10,9 +10,6 @@ interface EquipmentPageProps {
   equipment: EquipmentSet;
   equipmentApi: ReturnType<typeof useEquipmentSet>;
   session: Session;
-  /** Suppresses the page header — used when embedded inside another page's own collapsible
-   *  section (e.g. Recommendations), which already provides its own heading. */
-  compact?: boolean;
 }
 
 function BagColumn({
@@ -57,7 +54,7 @@ function BagColumn({
 
       {clubs.length === 0 ? (
         <p className="text-sm text-[rgba(28,27,24,0.5)]">
-          Add clubs on the Dashboard tab to build out this bag.
+          Add clubs on the Data Input tab to build out this bag.
         </p>
       ) : (
         <div>
@@ -91,17 +88,13 @@ function BagColumn({
   );
 }
 
-export function EquipmentPage({ equipment, equipmentApi, session, compact = false }: EquipmentPageProps) {
+export function EquipmentPage({ equipment, equipmentApi, session }: EquipmentPageProps) {
   return (
-    <div className={compact ? "p-5" : "p-3 sm:p-4"}>
-      {!compact && (
-        <>
-          <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">Equipment</div>
-          <h1 className="mb-2 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[32px]">
-            Current &amp; candidate builds
-          </h1>
-        </>
-      )}
+    <div className="p-3 sm:p-4">
+      <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">Equipment</div>
+      <h1 className="mb-2 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[32px]">
+        Current &amp; candidate builds
+      </h1>
       <p className="mb-6 text-[13px] text-[rgba(28,27,24,0.5)]">
         Specs and descriptions in this catalog (weight/torque ranges, compression, spin/launch
         tendencies) are general product knowledge, not scraped or verified against manufacturer

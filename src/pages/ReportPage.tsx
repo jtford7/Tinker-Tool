@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
-import type { useSession } from "../hooks/useSession";
-import type { useEquipmentSet } from "../hooks/useEquipmentSet";
+import type { Session } from "../types/shot";
+import type { EquipmentSet } from "../types/equipment";
 import type { Handedness } from "../hooks/useHandedness";
 import type { UnitSystem } from "../hooks/useUnits";
 import { FittingTargetsSection } from "../components/FittingTargetsSection";
-import { DataEntryPage } from "./DataEntryPage";
 import { analyzeBag } from "../lib/analysis";
 import { projectShaftChange } from "../lib/analysis/impact";
 import { findShaft } from "../data/equipment";
@@ -20,18 +19,15 @@ import { CATEGORY_COLOR, STATUS_COLOR } from "../lib/categoryColor";
 import { driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
 
 interface ReportPageProps {
-  sessionApi: ReturnType<typeof useSession>;
-  equipmentApi: ReturnType<typeof useEquipmentSet>;
+  session: Session;
+  equipment: EquipmentSet;
   handedness: Handedness;
   units: UnitSystem;
 }
 
-export function ReportPage({ sessionApi, equipmentApi, handedness, units }: ReportPageProps) {
-  const { session } = sessionApi;
-  const { equipment } = equipmentApi;
+export function ReportPage({ session, equipment, handedness, units }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
-  const [dataEntryOpen, setDataEntryOpen] = useState(session.clubs.length === 0);
   const activeClub = selectedClub ?? session.clubs[0]?.club ?? null;
 
   const gapRows = useMemo(() => {
@@ -58,21 +54,12 @@ export function ReportPage({ sessionApi, equipmentApi, handedness, units }: Repo
     return `Gap around ${flaggedRow.club} exceeds 30 yards from its neighbor — consider adding a club to fill it.`;
   }, [gapRows]);
 
-  if (dataEntryOpen || session.clubs.length === 0) {
+  if (session.clubs.length === 0) {
     return (
       <div className="p-3 sm:p-4">
-        <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">New session</div>
-        <h1 className="mb-4 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[32px]">
-          Enter launch monitor data
-        </h1>
-        <DataEntryPage
-          session={session}
-          sessionApi={sessionApi}
-          equipmentApi={equipmentApi}
-          units={units}
-          onRunAnalysis={() => setDataEntryOpen(false)}
-          submitLabel="Continue to dashboard ↓"
-        />
+        <p className="text-sm text-[rgba(28,27,24,0.5)]">
+          Add shot data on the Data Input tab to generate a fitting report.
+        </p>
       </div>
     );
   }
@@ -118,14 +105,7 @@ export function ReportPage({ sessionApi, equipmentApi, handedness, units }: Repo
 
   return (
     <div className="space-y-5 p-3 sm:p-4">
-      <div className="no-print flex justify-end gap-2">
-        <button
-          type="button"
-          onClick={() => setDataEntryOpen(true)}
-          className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
-        >
-          Edit data ✎
-        </button>
+      <div className="no-print flex justify-end">
         <button
           type="button"
           onClick={() => window.print()}

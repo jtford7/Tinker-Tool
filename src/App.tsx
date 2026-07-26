@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useSession } from "./hooks/useSession";
 import { LandingPage } from "./pages/LandingPage";
+import { DataEntryPage } from "./pages/DataEntryPage";
+import { EquipmentPage } from "./pages/EquipmentPage";
 import { ReportPage } from "./pages/ReportPage";
 import { SessionsPage } from "./pages/SessionsPage";
 import { FitterPage } from "./pages/FitterPage";
@@ -10,11 +12,10 @@ import { useUnits } from "./hooks/useUnits";
 import { SegmentedToggle } from "./components/SegmentedToggle";
 
 /** Flat tab bar, no numbered wizard steps — every tab is reachable directly at any time.
- *  Data Input and Equipment are no longer standalone tabs — shot entry now lives inline at the
- *  top of Dashboard (collapsible, open by default until a club's been added), and equipment
- *  builds live inline in a collapsible section on Recommendations, since that's what its "spec
- *  change" math directly depends on. */
-const TABS = ["Landing", "Recommendations", "Dashboard", "History"] as const;
+ *  Equipment is a deliberate addition beyond the reference nav (Landing/Data input/Dashboard/
+ *  Recommendations/History): it's where the current + candidate bag builds get set, which the
+ *  Dashboard and Recommendations pages both depend on for their comparisons. */
+const TABS = ["Landing", "Data Input", "Equipment", "Recommendations", "Dashboard", "History"] as const;
 type Tab = (typeof TABS)[number];
 
 function App() {
@@ -70,7 +71,7 @@ function App() {
                       background: active ? "rgba(30,77,54,0.08)" : "transparent",
                     }}
                   >
-                    {t}
+                    {t === "Data Input" ? "Data input" : t}
                   </button>
                 );
               })}
@@ -84,21 +85,37 @@ function App() {
           <LandingPage
             session={sessionApi.session}
             handedness={handedness}
-            onGetStarted={() => setTab("Dashboard")}
+            onGetStarted={() => setTab("Data Input")}
             onViewReport={() => setTab("Dashboard")}
+          />
+        )}
+        {tab === "Data Input" && (
+          <DataEntryPage
+            session={sessionApi.session}
+            sessionApi={sessionApi}
+            equipmentApi={equipmentApi}
+            units={units}
+            onRunAnalysis={() => setTab("Dashboard")}
+          />
+        )}
+        {tab === "Equipment" && (
+          <EquipmentPage
+            equipment={equipmentApi.equipment}
+            equipmentApi={equipmentApi}
+            session={sessionApi.session}
           />
         )}
         {tab === "Recommendations" && (
           <FitterPage
-            sessionApi={sessionApi}
-            equipmentApi={equipmentApi}
+            session={sessionApi.session}
+            equipment={equipmentApi.equipment}
             handedness={handedness}
           />
         )}
         {tab === "Dashboard" && (
           <ReportPage
-            sessionApi={sessionApi}
-            equipmentApi={equipmentApi}
+            session={sessionApi.session}
+            equipment={equipmentApi.equipment}
             handedness={handedness}
             units={units}
           />
@@ -108,7 +125,7 @@ function App() {
             session={sessionApi.session}
             onLoad={(s) => {
               sessionApi.setSession(s);
-              setTab("Dashboard");
+              setTab("Data Input");
             }}
             onStartNew={sessionApi.startNewSession}
             units={units}

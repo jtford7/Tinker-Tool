@@ -21,12 +21,11 @@ interface DataEntryPageProps {
   equipmentApi: ReturnType<typeof useEquipmentSet>;
   units: UnitSystem;
   onRunAnalysis: () => void;
-  submitLabel?: string;
 }
 
 type EntryMode = "manual" | "csv";
 
-export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunAnalysis, submitLabel = "Run analysis →" }: DataEntryPageProps) {
+export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunAnalysis }: DataEntryPageProps) {
   const {
     addClub,
     removeClub,
@@ -210,7 +209,7 @@ export function DataEntryPage({ session, sessionApi, equipmentApi, units, onRunA
                 className="rounded px-5 py-2.5 text-sm font-semibold text-white"
                 style={{ background: "var(--cat-driver)" }}
               >
-                {submitLabel}
+                Run analysis →
               </button>
             </div>
           )}
