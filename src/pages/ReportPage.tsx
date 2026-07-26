@@ -58,7 +58,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
     return (
       <div className="p-3 sm:p-4">
         <p className="text-sm text-[rgba(28,27,24,0.5)]">
-          Add shot data on the Data Input tab to generate a fitting report.
+          Add shot data on the Data tab to generate a fitting report.
         </p>
       </div>
     );

@@ -54,7 +54,7 @@ function BagColumn({
 
       {clubs.length === 0 ? (
         <p className="text-sm text-[rgba(28,27,24,0.5)]">
-          Add clubs on the Data Input tab to build out this bag.
+          Add clubs on the Data tab to build out this bag.
         </p>
       ) : (
         <div>

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useSession } from "./hooks/useSession";
 import { LandingPage } from "./pages/LandingPage";
 import { DataEntryPage } from "./pages/DataEntryPage";
-import { EquipmentPage } from "./pages/EquipmentPage";
 import { ReportPage } from "./pages/ReportPage";
 import { SessionsPage } from "./pages/SessionsPage";
 import { FitterPage } from "./pages/FitterPage";
@@ -12,11 +11,28 @@ import { useUnits } from "./hooks/useUnits";
 import { SegmentedToggle } from "./components/SegmentedToggle";
 
 /** Flat tab bar, no numbered wizard steps — every tab is reachable directly at any time.
- *  Equipment is a deliberate addition beyond the reference nav (Landing/Data input/Dashboard/
- *  Recommendations/History): it's where the current + candidate bag builds get set, which the
- *  Dashboard and Recommendations pages both depend on for their comparisons. */
-const TABS = ["Landing", "Data Input", "Equipment", "Recommendations", "Dashboard", "History"] as const;
+ *  No standalone Equipment tab — current-build editing (head/shaft/flex/weight) is inline in
+ *  each club's panel on the Data tab already; only the candidate-bag comparison feature (used by
+ *  Dashboard's "projected impact of candidate shaft") doesn't have a home in this nav right now. */
+const TABS = ["Landing", "Data", "Dashboard", "Recommendations", "History"] as const;
 type Tab = (typeof TABS)[number];
+const TAB_LABELS: Record<Tab, string> = {
+  Landing: "Tinker",
+  Data: "Data",
+  Dashboard: "Dashboard",
+  Recommendations: "Recommendations",
+  History: "History",
+};
+
+function CompassIcon() {
+  return (
+    <div className="relative h-5 w-5 shrink-0">
+      <div className="absolute inset-0 rounded-full border-[1.5px] border-[#1e4d36]" />
+      <div className="absolute left-1/2 top-1/2 h-[3px] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1e4d36]" />
+      <div className="absolute left-1/2 top-[-2px] h-1.5 w-px -translate-x-1/2 bg-[#1e4d36]" />
+    </div>
+  );
+}
 
 function App() {
   const [tab, setTab] = useState<Tab>("Landing");
@@ -29,16 +45,32 @@ function App() {
     <div className="flex min-h-svh flex-col">
       <header className="no-print sticky top-0 z-10 border-b border-[#e5e2dc] bg-[#faf9f6]/92 px-3 py-2 backdrop-blur sm:px-4 sm:py-3">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
-            <img src="/favicon.svg" alt="Tinker Tool" className="h-7 w-7 shrink-0 rounded-lg sm:h-8 sm:w-8" />
-            <div className="min-w-0">
-              <h1 className="truncate text-base font-bold tracking-tight text-[#1c1b18] sm:text-lg">
-                Tinker Tool
-              </h1>
-              <p className="hidden font-mono text-xs uppercase tracking-wide text-[rgba(28,27,24,0.5)] sm:block">Club fitting analysis</p>
-            </div>
+          <div className="flex min-w-0 shrink-0 items-center gap-2.5">
+            <CompassIcon />
+            <h1 className="truncate text-base font-bold uppercase tracking-tight text-[#1c1b18] sm:text-lg">
+              Tinker Tool
+            </h1>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <nav className="flex gap-1 overflow-x-auto">
+              {TABS.map((t) => {
+                const active = tab === t;
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setTab(t)}
+                    className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium sm:px-4 sm:text-[13.5px]"
+                    style={{
+                      color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
+                      background: active ? "rgba(30,77,54,0.08)" : "transparent",
+                    }}
+                  >
+                    {TAB_LABELS[t]}
+                  </button>
+                );
+              })}
+            </nav>
             <SegmentedToggle
               value={handedness}
               onChange={setHandedness}
@@ -57,25 +89,6 @@ function App() {
                 { value: "metric", label: "M / KPH" },
               ]}
             />
-            <nav className="flex gap-1 overflow-x-auto">
-              {TABS.map((t) => {
-                const active = tab === t;
-                return (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTab(t)}
-                    className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium sm:px-4 sm:text-[13.5px]"
-                    style={{
-                      color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
-                      background: active ? "rgba(30,77,54,0.08)" : "transparent",
-                    }}
-                  >
-                    {t === "Data Input" ? "Data input" : t}
-                  </button>
-                );
-              })}
-            </nav>
           </div>
         </div>
       </header>
@@ -85,24 +98,17 @@ function App() {
           <LandingPage
             session={sessionApi.session}
             handedness={handedness}
-            onGetStarted={() => setTab("Data Input")}
+            onGetStarted={() => setTab("Data")}
             onViewReport={() => setTab("Dashboard")}
           />
         )}
-        {tab === "Data Input" && (
+        {tab === "Data" && (
           <DataEntryPage
             session={sessionApi.session}
             sessionApi={sessionApi}
             equipmentApi={equipmentApi}
             units={units}
             onRunAnalysis={() => setTab("Dashboard")}
-          />
-        )}
-        {tab === "Equipment" && (
-          <EquipmentPage
-            equipment={equipmentApi.equipment}
-            equipmentApi={equipmentApi}
-            session={sessionApi.session}
           />
         )}
         {tab === "Recommendations" && (
@@ -125,7 +131,7 @@ function App() {
             session={sessionApi.session}
             onLoad={(s) => {
               sessionApi.setSession(s);
-              setTab("Data Input");
+              setTab("Data");
             }}
             onStartNew={sessionApi.startNewSession}
             units={units}

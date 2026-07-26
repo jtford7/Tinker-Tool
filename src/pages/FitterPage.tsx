@@ -49,7 +49,7 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
   if (!activeEntry || !selectedClub) {
     return (
       <div className="p-3 sm:p-4">
-        <p className="text-sm text-[rgba(28,27,24,0.5)]">Add shot data on the Data Input tab to get recommendations.</p>
+        <p className="text-sm text-[rgba(28,27,24,0.5)]">Add shot data on the Data tab to get recommendations.</p>
       </div>
     );
   }
