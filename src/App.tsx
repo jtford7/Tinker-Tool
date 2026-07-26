@@ -17,7 +17,7 @@ import { SegmentedToggle } from "./components/SegmentedToggle";
 const TABS = ["Landing", "Data", "Dashboard", "Recommendations", "History"] as const;
 type Tab = (typeof TABS)[number];
 const TAB_LABELS: Record<Tab, string> = {
-  Landing: "Tinker",
+  Landing: "Home",
   Data: "Data",
   Dashboard: "Dashboard",
   Recommendations: "Recommendations",
@@ -45,12 +45,16 @@ function App() {
     <div className="flex min-h-svh flex-col">
       <header className="no-print sticky top-0 z-10 border-b border-[#e5e2dc] bg-[#faf9f6]/92 px-3 py-2 backdrop-blur sm:px-4 sm:py-3">
         <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap">
-          <div className="flex min-w-0 shrink-0 items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setTab("Landing")}
+            className="flex min-w-0 shrink-0 items-center gap-2.5"
+          >
             <CompassIcon />
             <h1 className="truncate text-base font-bold uppercase tracking-tight text-[#1c1b18] sm:text-lg">
               Tinker Tool
             </h1>
-          </div>
+          </button>
           <div className="order-3 flex shrink-0 items-center gap-2 sm:order-none sm:gap-3">
             <SegmentedToggle
               value={handedness}
