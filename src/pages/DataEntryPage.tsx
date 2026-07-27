@@ -12,6 +12,7 @@ import {
   byClubOrder,
   categoryOf,
   clubDisplayLabel,
+  clubMatchesFocus,
   DEFAULT_CLUB_FOR_FOCUS,
   type ClubType,
   type FittingFocus,
@@ -62,7 +63,20 @@ export function DataEntryPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const orderedClubs = session.clubs
+  // Scope the visible club tabs to the golfer's chosen fitting focus — a session can carry clubs
+  // from an earlier full-bag entry, and those shouldn't keep showing once the golfer narrows to,
+  // say, "Irons." Falls back to the full bag if nothing in the session actually matches the focus
+  // (e.g. they picked "Wedges" but this session only has irons), so a mismatched focus never hides
+  // everything. The "+ Add club" picker below has its own matching scope-with-fallback logic.
+  const focusedClubs = session.clubs.filter((c) => clubMatchesFocus(c.club, fittingFocus));
+  const scopedClubs = focusedClubs.length > 0 ? focusedClubs : session.clubs;
+  // If the golfer explicitly picked an off-focus club through the ClubPicker's "show all" escape
+  // hatch, keep it visible/selectable while it's the active one rather than having it vanish the
+  // instant it's added because it doesn't match the current focus.
+  const selectedOutsideFocus = session.clubs.find(
+    (c) => c.id === selectedClubId && !scopedClubs.some((sc) => sc.id === c.id),
+  );
+  const orderedClubs = (selectedOutsideFocus ? [...scopedClubs, selectedOutsideFocus] : scopedClubs)
     .slice()
     .sort((a, b) => byClubOrder(a.club, b.club));
   const activeEntry =
