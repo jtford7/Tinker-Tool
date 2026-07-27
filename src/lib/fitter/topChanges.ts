@@ -192,8 +192,11 @@ export function deriveTopChanges(
       product: matchedShaft ? `${matchedShaft.brand} ${matchedShaft.model}` : undefined,
     };
     if (matchedShaft && carryLo !== undefined && carryHi !== undefined) {
-      const partsCost = estimateShaftPriceUSD(matchedShaft) - (currentShaft ? estimateShaftPriceUSD(currentShaft) : 0);
-      const cost = (partsCost + INSTALL_LABOR_USD) * clubCount;
+      // Full price of the new shaft(s) plus labor — there's no trade-in credit for the shaft
+      // being replaced at a real fitting shop, so this shouldn't net against what the old one is
+      // separately worth. That undercounted the true cost whenever the old shaft happened to be
+      // similarly priced to the new one.
+      const cost = (estimateShaftPriceUSD(matchedShaft) + INSTALL_LABOR_USD) * clubCount;
       changes.push(attachValueJudgment(shaftChange, (carryLo + carryHi) / 2, "carryYds", cost, "shaft", true));
     } else {
       changes.push(shaftChange);
@@ -219,7 +222,9 @@ export function deriveTopChanges(
         improvement: "-150 to -250 RPM driver spin",
         product: `${lowSpinBall.brand} ${lowSpinBall.model}`,
       };
-      const ballCost = estimateBallPriceUSD(lowSpinBall) - (currentBall ? estimateBallPriceUSD(currentBall) : 0);
+      // Full dozen price of the new ball — you buy a new sleeve/dozen outright, you don't get a
+      // refund on the balls already in your bag, so this isn't a net-of-current delta either.
+      const ballCost = estimateBallPriceUSD(lowSpinBall);
       changes.push(attachValueJudgment(ballChange, 200, "spinRpm", ballCost, "ball"));
     }
   }
@@ -253,7 +258,9 @@ export function deriveTopChanges(
           improvement: carryLo > 0 || carryHi > 0 ? `~${carryLo}-${carryHi}yds carry` : undefined,
           product: `${matchedHead.brand} ${matchedHead.model}`,
         };
-        const headCost = estimateHeadPriceUSD(matchedHead) - (currentHead ? estimateHeadPriceUSD(currentHead) : 0) + INSTALL_LABOR_USD;
+        // Full price of the new head plus labor, same reasoning as the shaft cost above — no
+        // trade-in credit for the head being replaced, so this shouldn't net against its value.
+        const headCost = estimateHeadPriceUSD(matchedHead) + INSTALL_LABOR_USD;
         changes.push(attachValueJudgment(headChange, (carryLo + carryHi) / 2, "carryYds", headCost, "head", true));
       }
     }
