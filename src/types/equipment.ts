@@ -4,11 +4,22 @@ export type ShaftFlex = "L" | "A" | "R" | "S" | "X";
 
 export type LaunchSpinProfile = "low" | "mid" | "high";
 
+/** Player-type positioning within a brand+category — the main thing that actually splits price
+ *  within the same brand and year (a forged players iron and a cast game-improvement iron from
+ *  the same brand/season are priced differently; a tour driver and a max-forgiveness driver from
+ *  the same season usually aren't, so this matters more for irons/wedges than for driver/wood/
+ *  hybrid). Derived from the existing forgiveness/workability tendencies — "tour" = low
+ *  forgiveness/high workability (players'/blade), "game-improvement" = high forgiveness/low
+ *  workability (max-forgiveness/cast), "standard" = anything in between (players-distance /
+ *  mainstream). See lib/pricing.ts for how this feeds the price estimate. */
+export type EquipmentTier = "tour" | "standard" | "game-improvement";
+
 export interface HeadSpec {
   id: string;
   brand: string;
   model: string;
   category: "driver" | "wood" | "hybrid" | "iron" | "wedge";
+  tier: EquipmentTier;
   year?: number;
   loftOptions?: number[]; // available lofts, deg
   image?: string; // path under /equipment-images/, falls back to category silhouette

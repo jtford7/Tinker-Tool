@@ -1,4 +1,4 @@
-import type { BallSpec, HeadSpec, ShaftSpec } from "../types/equipment";
+import type { BallSpec, EquipmentTier, HeadSpec, ShaftSpec } from "../types/equipment";
 
 /**
  * Estimated USD pricing for catalog equipment, anchored to real, researched MSRP data rather than
@@ -8,12 +8,20 @@ import type { BallSpec, HeadSpec, ShaftSpec } from "../types/equipment";
  * JPX923, Cleveland RTX6, Fujikura Ventus, Mitsubishi Diamana, Project X, KBS Tour, True Temper
  * Dynamic Gold), then depreciated for older catalog years the same way a real discontinued model's
  * street price actually decays — there's no live pricing feed for a client-only app, but that's a
- * defensible, sourced starting point rather than a guessed tier multiplier. Golf balls carry a
- * direct per-model dozen MSRP instead (no year field on balls — dozen pricing doesn't decay the way
- * club tech does, and every ball in the catalog is a real, current product with a stable price).
- * Brands/categories without a directly sourced figure fall back to the brand's well-established
- * market-tier position (Miura/Honma/PXG premium, Tour Edge/Wilson budget) rather than a guess
- * pulled from nowhere.
+ * defensible, sourced starting point rather than a guessed brand multiplier. Heads are further
+ * split by tier (tour/standard/game-improvement, see HeadSpec.tier) since that's what actually
+ * splits price within one brand+category — a players iron and a game-improvement iron from the
+ * same brand aren't the same price, even though a brand-only anchor would treat them as one.
+ * Golf balls carry a direct per-model dozen MSRP instead (no year field on balls — dozen pricing
+ * doesn't decay the way club tech does, and every ball in the catalog is a real, current product
+ * with a stable price). Brands/categories without a directly sourced figure fall back to the
+ * brand's well-established market-tier position (Miura/Honma/PXG premium, Tour Edge/Wilson
+ * budget) rather than a guess pulled from nowhere.
+ *
+ * This is still an interim, brand+category+tier blend, not true per-model pricing (a Titleist GT2
+ * and GT3 driver are currently priced the same "Titleist driver, standard tier" number even though
+ * they're separately priced products) — the next step is per-model MSRP research to replace these
+ * anchors with a real number on each catalog entry directly.
  */
 
 /** Newest model-year the catalog is calibrated to — items this age or newer price at the full
@@ -67,6 +75,20 @@ const DEFAULT_HEAD_PRICE: Record<HeadSpec["category"], number> = {
   wedge: 160,
 };
 
+/** Tier spread on top of the brand+category anchor above (which represents that brand's mainstream
+ *  "standard" price point). Irons/wedges see the biggest real-world spread — a forged players iron
+ *  (tour tier) typically costs meaningfully more than a cast game-improvement iron from the same
+ *  brand/season (e.g. Ping Blueprint ~$285/club vs G430 ~$171/club), while a driver/wood/hybrid's
+ *  tour/LS variant is usually priced close to its game-improvement sibling in the same generation
+ *  (Callaway Elyte $619.99 vs Triple Diamond $669.99) — so the spread is much narrower there. */
+const TIER_MULTIPLIER: Record<HeadSpec["category"], Record<EquipmentTier, number>> = {
+  driver: { tour: 1.05, standard: 1.0, "game-improvement": 0.95 },
+  wood: { tour: 1.05, standard: 1.0, "game-improvement": 0.95 },
+  hybrid: { tour: 1.05, standard: 1.0, "game-improvement": 0.95 },
+  iron: { tour: 1.3, standard: 1.0, "game-improvement": 0.8 },
+  wedge: { tour: 1.1, standard: 1.0, "game-improvement": 0.95 },
+};
+
 /** Current-model MSRP (USD) per brand+shaft-category — aftermarket shafts sold standalone (not
  *  bundled into a stock club) do carry a real, published price. */
 const SHAFT_MSRP: Record<string, { wood: number; iron: number }> = {
@@ -103,7 +125,8 @@ export const INSTALL_LABOR_USD = 35;
 
 export function estimateHeadPriceUSD(head: HeadSpec): number {
   const base = HEAD_MSRP[head.brand]?.[head.category] ?? DEFAULT_HEAD_PRICE[head.category];
-  return Math.round(base * depreciationFactor(head.year));
+  const tierMultiplier = TIER_MULTIPLIER[head.category][head.tier];
+  return Math.round(base * tierMultiplier * depreciationFactor(head.year));
 }
 
 export function estimateShaftPriceUSD(shaft: ShaftSpec): number {
