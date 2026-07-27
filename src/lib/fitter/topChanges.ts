@@ -6,6 +6,29 @@ import type { Handedness } from "../../hooks/useHandedness";
 import type { FittingNeeds } from "./needs";
 import { computeShaftDeltaImpact, describeHeadChange, projectShaftChange, PROFILE_STEP } from "../analysis/impact";
 import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
+import { estimateBallPriceUSD, estimateHeadPriceUSD, estimateShaftPriceUSD } from "../pricing";
+import { judgeValue, type CostCategory, type ImpactMetric } from "./valueJudgment";
+
+/** Cost of a shop adjustment (loft bend, lie bend) that doesn't involve buying new equipment —
+ *  a flat estimate, not derived from the equipment catalog like head/shaft/ball costs are. */
+const SHOP_ADJUSTMENT_COST_USD = 30;
+
+function attachValueJudgment(
+  change: TopChange,
+  impactMagnitude: number,
+  metric: ImpactMetric,
+  costUSD: number,
+  costCategory: CostCategory,
+): TopChange {
+  const judgment = judgeValue(impactMagnitude, metric, costUSD, costCategory);
+  return {
+    ...change,
+    costUSD,
+    valueTier: judgment.verdict,
+    valueVerdict: judgment.verdictLabel,
+    valueRationale: judgment.rationale,
+  };
+}
 
 const FLEX_LABEL: Record<ShaftFlex, string> = {
   L: "Ladies",
@@ -27,6 +50,17 @@ export interface TopChange {
   /** A specific real catalog product this change points toward, e.g. "Fujikura Ventus Red 5R" —
    *  shown as a small label under the title, distinct from the generic spec-change column. */
   product?: string;
+  /** Estimated USD cost of making this change (catalog price estimate, or a flat shop-adjustment
+   *  fee) — the other half of "is this worth it," alongside the improvement above. */
+  costUSD?: number;
+  /** Which of the four value bands this fell into — for styling the verdict without string-
+   *  matching valueVerdict. See lib/fitter/valueJudgment.ts. */
+  valueTier?: "strong" | "worth-it" | "marginal" | "questionable";
+  /** Short "is this worth it" verdict label, e.g. "Worth the investment" or "Steep cost for the
+   *  gain". */
+  valueVerdict?: string;
+  /** The full plain-language sentence behind the verdict. */
+  valueRationale?: string;
 }
 
 /** Picks the closest real shaft in the catalog to a flex/weight target, for the shaft-change
@@ -102,12 +136,10 @@ export function deriveTopChanges(
     const projection = matchedShaft ? projectShaftChange(currentShaft, matchedShaft) : null;
     const weightOnlyImpact =
       !projection && currentWeight !== undefined ? computeShaftDeltaImpact(needs.weightTargetGrams - currentWeight, 0, 0) : null;
-    const improvement = projection
-      ? `~${projection.carryDelta} carry`
-      : weightOnlyImpact
-        ? `~${weightOnlyImpact.carryLo}-${weightOnlyImpact.carryHi}yds carry`
-        : undefined;
-    changes.push({
+    const carryLo = projection?.carryLo ?? weightOnlyImpact?.carryLo;
+    const carryHi = projection?.carryHi ?? weightOnlyImpact?.carryHi;
+    const improvement = carryLo !== undefined && carryHi !== undefined ? `~${carryLo}-${carryHi}yds carry` : undefined;
+    const shaftChange: TopChange = {
       confidence: hasMeasuredClubSpeed ? "high" : "low",
       title: flexMismatch || weightMismatch ? "Adjust shaft flex and weight" : "Confirm shaft flex and weight",
       description: hasMeasuredClubSpeed
@@ -119,7 +151,13 @@ export function deriveTopChanges(
       specTo,
       improvement,
       product: matchedShaft ? `${matchedShaft.brand} ${matchedShaft.model}` : undefined,
-    });
+    };
+    if (matchedShaft && carryLo !== undefined && carryHi !== undefined) {
+      const cost = estimateShaftPriceUSD(matchedShaft) - (currentShaft ? estimateShaftPriceUSD(currentShaft) : 0);
+      changes.push(attachValueJudgment(shaftChange, (carryLo + carryHi) / 2, "carryYds", cost, "shaft"));
+    } else {
+      changes.push(shaftChange);
+    }
   }
 
   // 1b. Ball switch — only when spin needs to come down and the ball currently in play is
@@ -129,7 +167,7 @@ export function deriveTopChanges(
     const lowSpinBall = bestLowSpinBall();
     if (lowSpinBall) {
       const currentBallLabel = currentBall ? `${currentBall.brand} ${currentBall.model}` : "current ball";
-      changes.push({
+      const ballChange: TopChange = {
         confidence: hasMeasuredClubSpeed && stats && stats.spinRate.n > 0 ? "medium" : "low",
         title: "Switch to a lower-spin ball",
         description: currentBall
@@ -139,7 +177,9 @@ export function deriveTopChanges(
         specTo: `${lowSpinBall.brand} ${lowSpinBall.model}`,
         improvement: "-150 to -250 RPM driver spin",
         product: `${lowSpinBall.brand} ${lowSpinBall.model}`,
-      });
+      };
+      const ballCost = estimateBallPriceUSD(lowSpinBall) - (currentBall ? estimateBallPriceUSD(currentBall) : 0);
+      changes.push(attachValueJudgment(ballChange, 200, "spinRpm", ballCost, "ball"));
     }
   }
 
@@ -161,7 +201,7 @@ export function deriveTopChanges(
         const spinStepDelta = PROFILE_STEP[matchedHead.spinTendency ?? "mid"] - PROFILE_STEP[currentHead?.spinTendency ?? "mid"];
         const { carryLo, carryHi } = computeShaftDeltaImpact(0, launchStepDelta, spinStepDelta);
         const currentHeadLabel = currentHead ? `${currentHead.brand} ${currentHead.model}` : "current head";
-        changes.push({
+        const headChange: TopChange = {
           confidence: hasMeasuredClubSpeed && stats && (stats.spinRate.n > 0 || stats.launchAngle.n > 0) ? "medium" : "low",
           title: currentHead ? "Consider a different head" : "Confirm head fits your numbers",
           description:
@@ -171,7 +211,9 @@ export function deriveTopChanges(
           specTo: `${matchedHead.brand} ${matchedHead.model}`,
           improvement: carryLo > 0 || carryHi > 0 ? `~${carryLo}-${carryHi}yds carry` : undefined,
           product: `${matchedHead.brand} ${matchedHead.model}`,
-        });
+        };
+        const headCost = estimateHeadPriceUSD(matchedHead) - (currentHead ? estimateHeadPriceUSD(currentHead) : 0);
+        changes.push(attachValueJudgment(headChange, (carryLo + carryHi) / 2, "carryYds", headCost, "head"));
       }
     }
   }
@@ -188,7 +230,7 @@ export function deriveTopChanges(
     const carryMid = Math.round(Math.abs(delta) / 0.3);
     const carryLo = Math.max(1, carryMid - 2);
     const carryHi = carryMid + 2;
-    changes.push({
+    const loftChange: TopChange = {
       confidence: stats && stats.launchAngle.n > 0 ? "medium" : "low",
       title: needs.launchDelta === 1 ? `Increase ${club.toLowerCase()} loft` : `Decrease ${club.toLowerCase()} loft`,
       description:
@@ -198,7 +240,9 @@ export function deriveTopChanges(
       specFrom: `${currentLoft}°${hasLoggedLoft ? "" : " (nominal — no loft logged)"}`,
       specTo: `${round1(currentLoft + delta)}°`,
       improvement: `~${carryLo}-${carryHi}yds carry`,
-    });
+    };
+    // A loft change is a bend at the shop, not a new part — flat adjustment fee, not a catalog price.
+    changes.push(attachValueJudgment(loftChange, (carryLo + carryHi) / 2, "carryYds", SHOP_ADJUSTMENT_COST_USD, "adjustment"));
   }
 
   // 3. Lie angle — always low confidence: a consistent horizontal miss can come from lie angle,

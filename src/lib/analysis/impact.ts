@@ -81,6 +81,8 @@ export function projectShaftChange(
     launchDelta: `${launchMid >= 0 ? "+" : ""}${launchLo} to ${launchMid >= 0 ? "+" : ""}${launchHi}°`,
     spinDelta: `${spinMid >= 0 ? "+" : ""}${spinLo} to ${spinMid >= 0 ? "+" : ""}${spinHi}rpm`,
     carryDelta: `${carryLo}-${carryHi}yds`,
+    carryLo,
+    carryHi,
     caveat: CAVEAT,
   };
 }

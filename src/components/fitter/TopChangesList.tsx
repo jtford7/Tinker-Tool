@@ -6,6 +6,13 @@ const CONFIDENCE_STYLE: Record<TopChange["confidence"], { label: string; bg: str
   low: { label: "LOW CONFIDENCE", bg: "rgba(59,91,125,0.12)", color: "#3b5b7d" },
 };
 
+const VALUE_TIER_STYLE: Record<NonNullable<TopChange["valueTier"]>, { bg: string; border: string; color: string }> = {
+  strong: { bg: "rgba(30,77,54,0.06)", border: "rgba(30,77,54,0.3)", color: "#1e4d36" },
+  "worth-it": { bg: "rgba(30,77,54,0.06)", border: "rgba(30,77,54,0.3)", color: "#1e4d36" },
+  marginal: { bg: "rgba(184,134,11,0.08)", border: "rgba(184,134,11,0.35)", color: "#8a6508" },
+  questionable: { bg: "rgba(232,89,12,0.08)", border: "rgba(232,89,12,0.35)", color: "#c2410c" },
+};
+
 interface TopChangesListProps {
   changes: TopChange[];
 }
@@ -58,8 +65,27 @@ export function TopChangesList({ changes }: TopChangesListProps) {
                   Expected improvement
                 </div>
                 <div className="font-numeric text-[15px] font-semibold text-[#1e4d36]">{c.improvement ?? "—"}</div>
+                {c.costUSD !== undefined && (
+                  <div className="mt-1 font-numeric text-[12px] text-[rgba(28,27,24,0.5)]">
+                    Est. cost {c.costUSD <= 0 ? "—" : `~$${Math.round(c.costUSD)}`}
+                  </div>
+                )}
               </div>
             </div>
+            {c.valueTier && c.valueVerdict && c.valueRationale && (
+              <div
+                className="mt-5 rounded-md border px-3.5 py-2.5"
+                style={{ background: VALUE_TIER_STYLE[c.valueTier].bg, borderColor: VALUE_TIER_STYLE[c.valueTier].border }}
+              >
+                <span
+                  className="font-mono text-[10.5px] font-bold uppercase tracking-wide"
+                  style={{ color: VALUE_TIER_STYLE[c.valueTier].color }}
+                >
+                  {c.valueVerdict}
+                </span>
+                <p className="mt-1 text-xs leading-relaxed text-[rgba(28,27,24,0.65)]">{c.valueRationale}</p>
+              </div>
+            )}
           </div>
         );
       })}
