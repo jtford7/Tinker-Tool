@@ -94,7 +94,9 @@ export function FitterPage({ session, equipment, handedness, fittingFocus }: Fit
             Recommendations
           </div>
           <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[32px]">
-            Three changes, ranked by confidence
+            {topChanges.length === 0
+              ? "No changes to flag"
+              : `${topChanges.length} change${topChanges.length === 1 ? "" : "s"}, ranked by confidence`}
           </h1>
         </div>
         <div className="flex flex-wrap justify-end gap-2">

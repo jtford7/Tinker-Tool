@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ClubType } from "../types/club";
 import { byClubOrder, categoryOf } from "../types/club";
 import type { Session } from "../types/shot";
@@ -58,6 +58,11 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
   const { sessions, save, remove } = useSavedSessions();
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  // The save call itself is silent (no return value to react to) — without this, a successful
+  // click looks identical to a no-op, which is exactly what read as "the save button doesn't
+  // work." Resets whenever the session changes so a stale checkmark doesn't linger over new data.
+  const [justSaved, setJustSaved] = useState(false);
+  useEffect(() => setJustSaved(false), [session.id, session.clubs.length]);
 
   function toggleCompare(id: string) {
     setCompareIds((prev) => {
@@ -111,12 +116,15 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => save(session)}
+              onClick={() => {
+                save(session);
+                setJustSaved(true);
+              }}
               disabled={session.clubs.length === 0}
               className="rounded px-3 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
               style={{ background: "var(--cat-driver)" }}
             >
-              Save "{session.name}"
+              {justSaved ? "Saved ✓" : `Save "${session.name}"`}
             </button>
             <button
               type="button"
