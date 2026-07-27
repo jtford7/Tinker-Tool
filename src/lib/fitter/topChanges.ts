@@ -19,11 +19,13 @@ function attachValueJudgment(
   metric: ImpactMetric,
   costUSD: number,
   costCategory: CostCategory,
+  costIncludesInstall = false,
 ): TopChange {
   const judgment = judgeValue(impactMagnitude, metric, costUSD, costCategory);
   return {
     ...change,
     costUSD,
+    costIncludesInstall,
     valueTier: judgment.verdict,
     valueVerdict: judgment.verdictLabel,
     valueRationale: judgment.rationale,
@@ -59,9 +61,13 @@ export interface TopChange {
   /** A specific real catalog product this change points toward, e.g. "Fujikura Ventus Red 5R" —
    *  shown as a small label under the title, distinct from the generic spec-change column. */
   product?: string;
-  /** Estimated USD cost of making this change (catalog price estimate, or a flat shop-adjustment
+  /** Estimated USD cost of making this change (catalog MSRP estimate, or a flat shop-adjustment
    *  fee) — the other half of "is this worth it," alongside the improvement above. */
   costUSD?: number;
+  /** Whether costUSD bundles a shop install-labor charge on top of the part's MSRP (a shaft/head
+   *  swap always does; a ball purchase or a loft/lie bend never does) — drives the "(+install)"
+   *  suffix in TopChangesList so the labor component is visible instead of silently baked in. */
+  costIncludesInstall?: boolean;
   /** Which of the four value bands this fell into — for styling the verdict without string-
    *  matching valueVerdict. See lib/fitter/valueJudgment.ts. */
   valueTier?: "strong" | "worth-it" | "marginal" | "questionable";
@@ -86,10 +92,24 @@ function bestShaftMatch(category: "wood" | "iron", flexTarget: ShaftFlex, weight
 
 /** Picks a real lower-spin ball for the ball-switch card — any catalog ball whose driver spin
  *  tendency reads "low", preferring the lowest compression as a (rough) tiebreak. */
+/** Tour-caliber lines only — Titleist Pro V1/Pro V1x/Left Dash/AVX, TaylorMade TP5/TP5x, Srixon
+ *  Z-Star family, Callaway Chrome Tour/Chrome Soft family. A plain "lowest compression among
+ *  low-spin balls" pick keeps surfacing bargain-bin distance balls (Wilson Duo Soft+, Callaway
+ *  Supersoft) as the default recommendation just because they're soft — soft isn't the same as
+ *  tour-caliber, and this app shouldn't default-recommend a ball nobody actually wants fit into. */
+const TOUR_BALL_PATTERNS: RegExp[] = [/^Pro V1/, /^AVX$/, /^TP5/, /^Z-Star/, /^Chrome Tour/, /^Chrome Soft/];
+
 function bestLowSpinBall(): BallSpec | undefined {
-  const candidates = BALLS.filter((b) => b.driverSpinTendency === "low");
-  if (candidates.length === 0) return undefined;
-  return candidates.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
+  const lowSpin = BALLS.filter((b) => b.driverSpinTendency === "low");
+  const tourCaliber = lowSpin.filter((b) => TOUR_BALL_PATTERNS.some((re) => re.test(b.model)));
+  const pool = tourCaliber.length > 0 ? tourCaliber : lowSpin;
+  if (pool.length === 0) return undefined;
+  // Within the tour-caliber pool, prefer the low-driver-spin/high-greenside-spin combination that
+  // real tour balls are built for (low off the tee, still checks up around the green) before
+  // falling back to compression as the tiebreak.
+  const withGreenSpin = pool.filter((b) => b.shortGameSpinTendency === "high");
+  const finalPool = withGreenSpin.length > 0 ? withGreenSpin : pool;
+  return finalPool.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
 }
 
 /** Picks the catalog head in this category that best matches the desired spin/launch tendency
@@ -174,7 +194,7 @@ export function deriveTopChanges(
     if (matchedShaft && carryLo !== undefined && carryHi !== undefined) {
       const partsCost = estimateShaftPriceUSD(matchedShaft) - (currentShaft ? estimateShaftPriceUSD(currentShaft) : 0);
       const cost = (partsCost + INSTALL_LABOR_USD) * clubCount;
-      changes.push(attachValueJudgment(shaftChange, (carryLo + carryHi) / 2, "carryYds", cost, "shaft"));
+      changes.push(attachValueJudgment(shaftChange, (carryLo + carryHi) / 2, "carryYds", cost, "shaft", true));
     } else {
       changes.push(shaftChange);
     }
@@ -234,7 +254,7 @@ export function deriveTopChanges(
           product: `${matchedHead.brand} ${matchedHead.model}`,
         };
         const headCost = estimateHeadPriceUSD(matchedHead) - (currentHead ? estimateHeadPriceUSD(currentHead) : 0) + INSTALL_LABOR_USD;
-        changes.push(attachValueJudgment(headChange, (carryLo + carryHi) / 2, "carryYds", headCost, "head"));
+        changes.push(attachValueJudgment(headChange, (carryLo + carryHi) / 2, "carryYds", headCost, "head", true));
       }
     }
   }

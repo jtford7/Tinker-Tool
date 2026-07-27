@@ -67,7 +67,10 @@ export function TopChangesList({ changes }: TopChangesListProps) {
                 <div className="font-numeric text-[15px] font-semibold text-[#1e4d36]">{c.improvement ?? "—"}</div>
                 {c.costUSD !== undefined && (
                   <div className="mt-1 font-numeric text-[12px] text-[rgba(28,27,24,0.5)]">
-                    Est. cost {c.costUSD <= 0 ? "—" : `~$${Math.round(c.costUSD)}`}
+                    Est. cost{" "}
+                    {c.costUSD <= 0
+                      ? "—"
+                      : `~$${Math.round(c.costUSD)}${c.costIncludesInstall ? " (+install)" : ""}`}
                   </div>
                 )}
               </div>
