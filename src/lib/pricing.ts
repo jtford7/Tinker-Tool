@@ -102,12 +102,15 @@ const DEFAULT_SHAFT_PRICE: Record<ShaftSpec["category"], number> = { wood: 280, 
 export const INSTALL_LABOR_USD = 35;
 
 export function estimateHeadPriceUSD(head: HeadSpec): number {
-  const base = HEAD_MSRP[head.brand]?.[head.category] ?? DEFAULT_HEAD_PRICE[head.category];
+  // A researched real launch-year MSRP on the item itself beats a brand+category blend — a 2017
+  // M1 driver and a 2026 Qi4D were never the same "TaylorMade driver" price, and depreciating a
+  // current anchor backward across a decade badly distorts older catalog entries.
+  const base = head.msrpUSD ?? HEAD_MSRP[head.brand]?.[head.category] ?? DEFAULT_HEAD_PRICE[head.category];
   return Math.round(base * depreciationFactor(head.year));
 }
 
 export function estimateShaftPriceUSD(shaft: ShaftSpec): number {
-  const base = SHAFT_MSRP[shaft.brand]?.[shaft.category] ?? DEFAULT_SHAFT_PRICE[shaft.category];
+  const base = shaft.msrpUSD ?? SHAFT_MSRP[shaft.brand]?.[shaft.category] ?? DEFAULT_SHAFT_PRICE[shaft.category];
   return Math.round(base * depreciationFactor(shaft.year));
 }
 
