@@ -1,133 +1,2708 @@
 [
-  { "id": "projectx-hzrdus-black-4g", "brand": "Project X", "model": "HZRDUS Black 4G", "category": "wood", "year": 2024, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [2.8, 3.8], "launchProfile": "low", "spinProfile": "low", "description": "Latest-generation HZRDUS Black — same low-launch, low-spin mission with an updated carbon layup for a smoother, more stable load." },
-  { "id": "autoflex-dream8", "brand": "Autoflex", "model": "Dream 8", "category": "wood", "year": 2024, "flexOptions": ["R", "S"], "weightRangeGrams": [45, 60], "torqueRangeDeg": [4.0, 5.0], "launchProfile": "high", "spinProfile": "mid", "description": "Updated kinetic-transfer shaft built to add clubhead speed through a whip-like release — a distance-first, feel-heavy option, refined from the Dream 7." },
-  { "id": "fuji-ventus-black", "brand": "Fujikura", "model": "Ventus Black", "category": "wood", "year": 2019, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 76], "torqueRangeDeg": [2.9, 4.0], "launchProfile": "low", "spinProfile": "low", "description": "Firm-tip, low-torque driver shaft built to keep spin down and flight boring straight — favors faster, more aggressive transitions." },
-  { "id": "fuji-ventus-blue", "brand": "Fujikura", "model": "Ventus Blue", "category": "wood", "year": 2019, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 75], "torqueRangeDeg": [3.2, 4.3], "launchProfile": "mid", "spinProfile": "mid", "description": "The all-around Ventus — mid launch and mid spin with a smooth, stable feel that suits a wide range of tempos." },
-  { "id": "fuji-ventus-red", "brand": "Fujikura", "model": "Ventus Red", "category": "wood", "year": 2019, "flexOptions": ["A", "R", "S", "X"], "weightRangeGrams": [50, 68], "torqueRangeDeg": [3.6, 4.8], "launchProfile": "high", "spinProfile": "mid", "description": "Softer-flexing, higher-launch Ventus variant for players who need help getting the ball in the air without excess spin." },
-  { "id": "fuji-ventus-black-tr", "brand": "Fujikura", "model": "Ventus TR Black", "category": "wood", "year": 2022, "flexOptions": ["S", "X"], "weightRangeGrams": [60, 76], "torqueRangeDeg": [2.7, 3.6], "launchProfile": "low", "spinProfile": "low", "description": "Tour-update Black with an even firmer tip section — the lowest-spin Ventus option, for high-speed players who already flight it low." },
-  { "id": "fuji-ventus-blue-tr", "brand": "Fujikura", "model": "Ventus TR Blue", "category": "wood", "year": 2022, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 75], "torqueRangeDeg": [3.0, 4.0], "launchProfile": "mid", "spinProfile": "mid", "description": "Refined Ventus Blue with a slightly firmer mid-section for tighter dispersion at the same mid launch/spin window." },
-  { "id": "fuji-speeder-661-evo", "brand": "Fujikura", "model": "Speeder Evolution 661", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [60, 68], "torqueRangeDeg": [3.3, 4.0], "launchProfile": "mid", "spinProfile": "mid", "description": "Classic mid-launch, mid-spin tour shaft with a smooth kick — a longtime tour staple that behaves predictably across swing types." },
-  { "id": "fuji-speeder-761-evo", "brand": "Fujikura", "model": "Speeder Evolution 761", "category": "wood", "year": 2018, "flexOptions": ["S", "X"], "weightRangeGrams": [70, 78], "torqueRangeDeg": [2.9, 3.5], "launchProfile": "low", "spinProfile": "low", "description": "Heavier, lower-launch Speeder built for high-speed players wanting a low, penetrating flight and tight spin control." },
-  { "id": "fuji-speeder-nx", "brand": "Fujikura", "model": "Speeder NX", "category": "wood", "year": 2021, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [50, 70], "torqueRangeDeg": [3.4, 4.5], "launchProfile": "mid", "spinProfile": "mid", "description": "Lighter, more forgiving Speeder generation — mid launch/spin with an easier load for moderate swing speeds." },
-  { "id": "fuji-motore-x-f3", "brand": "Fujikura", "model": "Motore X F3", "category": "wood", "year": 2018, "flexOptions": ["R", "S"], "weightRangeGrams": [45, 60], "torqueRangeDeg": [4.0, 5.0], "launchProfile": "high", "spinProfile": "high", "description": "Lightweight, high-launch shaft aimed at players who need more carry and easier ball flight, at some cost to spin control." },
-  { "id": "fuji-air-speeder", "brand": "Fujikura", "model": "Air Speeder", "category": "wood", "year": 2020, "flexOptions": ["R", "S"], "weightRangeGrams": [40, 55], "torqueRangeDeg": [4.5, 5.5], "launchProfile": "high", "spinProfile": "mid", "description": "Ultra-lightweight shaft built purely for clubhead speed — high launch and an easy load for players who need more distance, not more control." },
-
-  { "id": "mit-diamana-dplus", "brand": "Mitsubishi", "model": "Diamana D+ Limited", "category": "wood", "year": 2018, "flexOptions": ["S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [3.0, 3.9], "launchProfile": "low", "spinProfile": "low", "description": "Firm, low-spin tour shaft that resists twisting through impact — built for faster players who want a flatter, more controlled flight." },
-  { "id": "mit-diamana-splus", "brand": "Mitsubishi", "model": "Diamana S+ Limited", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [58, 72], "torqueRangeDeg": [3.3, 4.2], "launchProfile": "mid", "spinProfile": "mid", "description": "The balanced Diamana — mid launch and spin with a smooth, buttery feel favored across a wide range of swing speeds." },
-  { "id": "mit-diamana-bplus", "brand": "Mitsubishi", "model": "Diamana B+ Limited", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 70], "torqueRangeDeg": [3.6, 4.6], "launchProfile": "high", "spinProfile": "mid", "description": "Softer-tip Diamana for higher launch — helps players who struggle to get the ball up without ballooning spin too much." },
-  { "id": "mit-tensei-av-blue", "brand": "Mitsubishi", "model": "Tensei AV Blue", "category": "wood", "year": 2018, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 75], "torqueRangeDeg": [3.3, 4.5], "launchProfile": "mid", "spinProfile": "mid", "description": "Stable, mid-launch/mid-spin shaft with a firm tip — a versatile everyday option that doesn't overcorrect in either direction." },
-  { "id": "mit-tensei-av-white", "brand": "Mitsubishi", "model": "Tensei AV White", "category": "wood", "year": 2018, "flexOptions": ["A", "R", "S"], "weightRangeGrams": [45, 65], "torqueRangeDeg": [4.0, 5.2], "launchProfile": "high", "spinProfile": "mid", "description": "Lighter, higher-launching Tensei built for moderate swing speeds that need easier height without feeling whippy." },
-  { "id": "mit-tensei-ck-pro-orange", "brand": "Mitsubishi", "model": "Tensei CK Pro Orange", "category": "wood", "year": 2017, "flexOptions": ["S", "X"], "weightRangeGrams": [60, 70], "torqueRangeDeg": [3.4, 4.0], "launchProfile": "mid", "spinProfile": "low", "description": "Low-spin, mid-launch tour shaft with a stiff tip section — built for players who want flight control without going too low." },
-  { "id": "mit-tensei-ck-pro-white", "brand": "Mitsubishi", "model": "Tensei CK Pro White", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 68], "torqueRangeDeg": [3.6, 4.4], "launchProfile": "mid", "spinProfile": "mid", "description": "Middle-of-the-road CK Pro build — smooth transition, mid launch/spin, a safe default for players without a strong bias either way." },
-  { "id": "mit-diamana-zf", "brand": "Mitsubishi", "model": "Diamana ZF", "category": "wood", "year": 2021, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 75], "torqueRangeDeg": [3.0, 4.0], "launchProfile": "low", "spinProfile": "mid", "description": "Firm-feeling, low-spin update to the Diamana platform aimed at faster players wanting flatter flight with tour-level stability." },
-  { "id": "mit-diamana-pd", "brand": "Mitsubishi", "model": "Diamana PD", "category": "wood", "year": 2022, "flexOptions": ["S", "X"], "weightRangeGrams": [60, 72], "torqueRangeDeg": [3.0, 3.8], "launchProfile": "low", "spinProfile": "low", "description": "Modern low-spin Diamana with a firmer, more stable tip than the older D+ — built for tour-level flight control." },
-  { "id": "mit-tensei-1k-black", "brand": "Mitsubishi", "model": "Tensei 1K Black", "category": "wood", "year": 2023, "flexOptions": ["S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [2.9, 3.8], "launchProfile": "low", "spinProfile": "low", "description": "Carbon-layer update to Tensei aimed at faster players wanting a stable, low-spin flight with tour-grade consistency." },
-
-  { "id": "projectx-hzrdus-black", "brand": "Project X", "model": "HZRDUS Black", "category": "wood", "year": 2019, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [3.0, 4.0], "launchProfile": "low", "spinProfile": "low", "description": "Very low-launch, low-spin shaft with a stout tip — built for strong, fast players who already flight it low and need control, not help." },
-  { "id": "projectx-hzrdus-smoke-black", "brand": "Project X", "model": "HZRDUS Smoke Black", "category": "wood", "year": 2021, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 75], "torqueRangeDeg": [3.1, 4.1], "launchProfile": "low", "spinProfile": "low", "description": "Updated HZRDUS Black — the same low-launch, low-spin mission with a smoother-loading profile than the original." },
-  { "id": "projectx-hzrdus-smoke-yellow", "brand": "Project X", "model": "HZRDUS Smoke Yellow", "category": "wood", "year": 2019, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 70], "torqueRangeDeg": [3.4, 4.4], "launchProfile": "mid", "spinProfile": "mid", "description": "Mid-launch, mid-spin HZRDUS build — more forgiving than Black, still with a stable, low-spin-leaning tip." },
-  { "id": "projectx-hzrdus-smoke-green", "brand": "Project X", "model": "HZRDUS Smoke Green RDX", "category": "wood", "year": 2022, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 70], "torqueRangeDeg": [3.5, 4.5], "launchProfile": "high", "spinProfile": "mid", "description": "Higher-launching HZRDUS Smoke variant, aimed at players who need more carry without the shaft feeling soft or unstable." },
-  { "id": "projectx-hzrdus-smoke-red-rdx", "brand": "Project X", "model": "HZRDUS Smoke Red RDX", "category": "wood", "year": 2022, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 70], "torqueRangeDeg": [3.6, 4.6], "launchProfile": "high", "spinProfile": "mid", "description": "The highest-launching HZRDUS Smoke build — for players who want HZRDUS stability but need more height to carry it." },
-  { "id": "projectx-evenflow-blue", "brand": "Project X", "model": "Even Flow Blue", "category": "wood", "year": 2018, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 70], "torqueRangeDeg": [3.6, 4.6], "launchProfile": "mid", "spinProfile": "mid", "description": "The original Even Flow — smooth-loading and mid launch/spin, the predecessor to the Riptide with a slightly softer feel." },
-  { "id": "projectx-evenflow-riptide", "brand": "Project X", "model": "Even Flow Riptide", "category": "wood", "year": 2020, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [50, 70], "torqueRangeDeg": [3.5, 4.6], "launchProfile": "mid", "spinProfile": "mid", "description": "Smooth-loading, mid launch/spin shaft designed to feel forgiving through transition without sacrificing tour-level stability at impact." },
-  { "id": "projectx-catalyst", "brand": "Project X", "model": "Catalyst", "category": "wood", "year": 2023, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [45, 65], "torqueRangeDeg": [3.8, 4.8], "launchProfile": "high", "spinProfile": "high", "description": "Lightweight, high-launch/high-spin shaft built for swing-speed generation — trades some control for easier height and distance." },
-  { "id": "projectx-denali-black", "brand": "Project X", "model": "Denali Black", "category": "wood", "year": 2022, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [50, 65], "torqueRangeDeg": [3.6, 4.5], "launchProfile": "mid", "spinProfile": "low", "description": "Lightweight, low-spin shaft built to add clubhead speed without ballooning flight — a modern speed-focused option." },
-
-  { "id": "aldila-rogue-white", "brand": "Aldila", "model": "Rogue White", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [60, 75], "torqueRangeDeg": [3.2, 4.2], "launchProfile": "mid", "spinProfile": "low", "description": "Mid-launch, low-spin tour shaft with a firm tip — a stable, predictable choice that doesn't add spin back at impact." },
-  { "id": "aldila-rogue-silver", "brand": "Aldila", "model": "Rogue Silver", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 68], "torqueRangeDeg": [3.5, 4.5], "launchProfile": "mid", "spinProfile": "mid", "description": "Balanced Rogue build — mid launch and mid spin, smooth-loading, a safe everyday driver shaft for most swing types." },
-  { "id": "aldila-nv", "brand": "Aldila", "model": "NV", "category": "wood", "year": 2017, "flexOptions": ["R", "S"], "weightRangeGrams": [55, 65], "torqueRangeDeg": [3.8, 4.8], "launchProfile": "high", "spinProfile": "mid", "description": "Classic higher-launch, mid-spin shaft with a soft, smooth feel — an old-school choice that's still easy to load." },
-  { "id": "aldila-tour-green", "brand": "Aldila", "model": "Tour Green", "category": "wood", "year": 2019, "flexOptions": ["S", "X"], "weightRangeGrams": [65, 75], "torqueRangeDeg": [3.0, 3.8], "launchProfile": "low", "spinProfile": "low", "description": "Firm, low-launch/low-spin tour shaft built for strong players who want a flat, penetrating ball flight." },
-  { "id": "aldila-atx-green", "brand": "Aldila", "model": "ATX Green", "category": "wood", "year": 2021, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [58, 72], "torqueRangeDeg": [3.2, 4.0], "launchProfile": "mid", "spinProfile": "low", "description": "Stable, low-spin driver shaft with a smooth mid-launch profile — a modern update to Aldila's tour lineage." },
-
-  { "id": "gd-tour-ad-di", "brand": "Graphite Design", "model": "Tour AD DI", "category": "wood", "year": 2017, "flexOptions": ["S", "X"], "weightRangeGrams": [55, 68], "torqueRangeDeg": [3.4, 4.3], "launchProfile": "mid", "spinProfile": "mid", "description": "Mid-launch, mid-spin tour shaft known for a smooth, controlled feel that suits a wide range of tempos without surprises." },
-  { "id": "gd-tour-ad-ub", "brand": "Graphite Design", "model": "Tour AD UB", "category": "wood", "year": 2018, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 73], "torqueRangeDeg": [3.5, 4.6], "launchProfile": "high", "spinProfile": "mid", "description": "Higher-launching Tour AD variant — helps players who need more carry while keeping spin from climbing too far." },
-  { "id": "gd-tour-ad-mt", "brand": "Graphite Design", "model": "Tour AD MT", "category": "wood", "year": 2019, "flexOptions": ["S", "X"], "weightRangeGrams": [58, 70], "torqueRangeDeg": [3.2, 4.0], "launchProfile": "mid", "spinProfile": "low", "description": "Mid-launch, low-spin build with a firmer tip — favored by players who want flight control without an overly stiff feel." },
-  { "id": "gd-tour-ad-iz", "brand": "Graphite Design", "model": "Tour AD IZ", "category": "wood", "year": 2020, "flexOptions": ["S", "X"], "weightRangeGrams": [60, 72], "torqueRangeDeg": [3.0, 3.8], "launchProfile": "low", "spinProfile": "low", "description": "Low-launch, low-spin tour shaft with a stout tip section — built for fast players who want a boring, flat flight." },
-  { "id": "gd-tour-ad-gp", "brand": "Graphite Design", "model": "Tour AD GP", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [50, 65], "torqueRangeDeg": [3.8, 4.8], "launchProfile": "high", "spinProfile": "high", "description": "Higher-launch, higher-spin Tour AD build aimed at players who need more height and carry, not less spin." },
-  { "id": "gd-tour-ad-vr", "brand": "Graphite Design", "model": "Tour AD VR", "category": "wood", "year": 2021, "flexOptions": ["S", "X"], "weightRangeGrams": [62, 75], "torqueRangeDeg": [2.8, 3.6], "launchProfile": "low", "spinProfile": "low", "description": "Very low-launch, low-spin tour shaft favored by fast players who want the flattest possible flight off the tee." },
-
-  { "id": "oban-kiyoshi-white", "brand": "Oban", "model": "Kiyoshi White", "category": "wood", "year": 2020, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 72], "torqueRangeDeg": [3.1, 4.0], "launchProfile": "low", "spinProfile": "low", "description": "Low-launch, low-spin tour shaft with a smooth, stable feel — built for control-oriented players who don't need extra help getting airborne." },
-  { "id": "oban-kiyoshi-black", "brand": "Oban", "model": "Kiyoshi Black", "category": "wood", "year": 2020, "flexOptions": ["S", "X"], "weightRangeGrams": [62, 75], "torqueRangeDeg": [2.8, 3.6], "launchProfile": "low", "spinProfile": "low", "description": "Firmer, lower-launching Kiyoshi variant for faster players wanting a flatter flight and tighter dispersion." },
-  { "id": "oban-attas", "brand": "Oban", "model": "ATTAS", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 70], "torqueRangeDeg": [3.4, 4.3], "launchProfile": "mid", "spinProfile": "mid", "description": "Classic smooth-bending tour shaft with a buttery feel — mid launch and spin that suits tempo players over speed players." },
-
-  { "id": "ust-mamiya-lin-q", "brand": "UST Mamiya", "model": "LIN-Q", "category": "wood", "year": 2022, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [50, 70], "torqueRangeDeg": [3.3, 4.4], "launchProfile": "mid", "spinProfile": "low", "description": "Mid-launch, low-spin shaft that resists twisting through impact — aimed at players who want stability without a harsh feel." },
-  { "id": "ust-mamiya-helium", "brand": "UST Mamiya", "model": "Helium Black", "category": "wood", "year": 2018, "flexOptions": ["R", "S"], "weightRangeGrams": [45, 58], "torqueRangeDeg": [4.0, 5.0], "launchProfile": "high", "spinProfile": "mid", "description": "Ultra-lightweight, high-launch shaft built for players who need more clubhead speed and easier height, at some cost to control." },
-  { "id": "ust-elements-black", "brand": "UST Mamiya", "model": "Elements Black", "category": "wood", "year": 2021, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 70], "torqueRangeDeg": [3.2, 4.0], "launchProfile": "mid", "spinProfile": "low", "description": "Stable, low-spin driver shaft with a firm tip built to keep flight consistent under fast swing speeds." },
-
-  { "id": "accra-tzt6", "brand": "Accra", "model": "TZT6", "category": "wood", "year": 2019, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [58, 74], "torqueRangeDeg": [2.8, 3.8], "launchProfile": "low", "spinProfile": "low", "description": "Low-launch, low-spin tour shaft built for precise, control-oriented players who already generate enough height on their own." },
-  { "id": "accra-fx", "brand": "Accra", "model": "FX", "category": "wood", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 70], "torqueRangeDeg": [3.4, 4.3], "launchProfile": "mid", "spinProfile": "mid", "description": "Balanced, mid launch/spin shaft with a smooth load — a versatile option without a strong bias in either direction." },
-  { "id": "accra-tz5", "brand": "Accra", "model": "TZ5", "category": "wood", "year": 2020, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [48, 62], "torqueRangeDeg": [3.6, 4.6], "launchProfile": "mid", "spinProfile": "mid", "description": "Lighter version of the TZT platform — same control-oriented DNA in an easier-to-load weight for moderate swing speeds." },
-
-  { "id": "lagolf-white-series", "brand": "LA Golf", "model": "White Series", "category": "wood", "year": 2022, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [45, 65], "torqueRangeDeg": [3.4, 4.5], "launchProfile": "mid", "spinProfile": "low", "description": "Modern speed-focused shaft popular in long-drive and tour speed-training circles — light enough to swing fast without feeling unstable." },
-  { "id": "autoflex-dream7", "brand": "Autoflex", "model": "Dream 7", "category": "wood", "year": 2023, "flexOptions": ["R", "S"], "weightRangeGrams": [45, 60], "torqueRangeDeg": [4.0, 5.0], "launchProfile": "high", "spinProfile": "mid", "description": "Kinetic-transfer design built specifically to add clubhead speed through a whip-like release — a distance-first, feel-heavy option." },
-  { "id": "grafalloy-prolaunch-blue", "brand": "Grafalloy", "model": "ProLaunch Blue", "category": "wood", "year": 2017, "flexOptions": ["R", "S"], "weightRangeGrams": [55, 68], "torqueRangeDeg": [3.6, 4.5], "launchProfile": "high", "spinProfile": "mid", "description": "Older-generation, easy-loading shaft built for higher launch — a budget-friendly classic still common in older builds." },
-  { "id": "matrix-ozik-vlct", "brand": "Matrix", "model": "Ozik VLCT", "category": "wood", "year": 2018, "flexOptions": ["R", "S"], "weightRangeGrams": [55, 68], "torqueRangeDeg": [3.4, 4.3], "launchProfile": "mid", "spinProfile": "mid", "description": "Balanced mid-launch, mid-spin shaft with a smooth, forgiving load — a safe middle-of-the-road choice." },
-  { "id": "mit-diamana-tb", "brand": "Mitsubishi", "model": "Diamana TB", "category": "wood", "year": 2017, "flexOptions": ["S", "X"], "weightRangeGrams": [62, 74], "torqueRangeDeg": [3.0, 3.8], "launchProfile": "low", "spinProfile": "low", "description": "Tour-level, low-spin Diamana with a firm, stable tip — built for control-first players who already carry it far enough." },
-
-  { "id": "kbs-tour", "brand": "KBS", "model": "Tour", "category": "iron", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [115, 130], "torqueRangeDeg": [2.0, 2.6], "launchProfile": "mid", "spinProfile": "mid", "description": "The standard-bearer stepped steel iron shaft — mid launch/spin with a smooth, predictable feel across a wide range of players." },
-  { "id": "kbs-tour-105", "brand": "KBS", "model": "Tour 105", "category": "iron", "year": 2018, "flexOptions": ["R", "S"], "weightRangeGrams": [100, 110], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "mid", "spinProfile": "mid", "description": "Lighter version of KBS Tour for players who want the same feel with less overall shaft weight." },
-  { "id": "kbs-tour-v", "brand": "KBS", "model": "Tour-V", "category": "iron", "year": 2019, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [115, 130], "torqueRangeDeg": [1.9, 2.4], "launchProfile": "low", "spinProfile": "mid", "description": "Firmer, lower-launching Tour build with tighter dispersion — built for players who want more control than the standard Tour." },
-  { "id": "kbs-c-taper", "brand": "KBS", "model": "C-Taper", "category": "iron", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [115, 130], "torqueRangeDeg": [2.0, 2.5], "launchProfile": "low", "spinProfile": "mid", "description": "Low-launch, mid-spin shaft with a stout tip — built for players who want a flatter, more piercing iron trajectory." },
-  { "id": "kbs-c-taper-lite", "brand": "KBS", "model": "C-Taper Lite", "category": "iron", "year": 2020, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [95, 115], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "mid", "spinProfile": "mid", "description": "Lighter C-Taper for players who want the same low-launch control without the added mass." },
-  { "id": "kbs-dollar-taper", "brand": "KBS", "model": "$-Taper", "category": "iron", "year": 2018, "flexOptions": ["S", "X"], "weightRangeGrams": [120, 132], "torqueRangeDeg": [1.7, 2.2], "launchProfile": "low", "spinProfile": "low", "description": "Tour-level, low-launch/low-spin shaft with the stiffest tip in the KBS iron lineup — built for the fastest, most aggressive players." },
-  { "id": "kbs-max", "brand": "KBS", "model": "MAX", "category": "iron", "year": 2021, "flexOptions": ["R", "S"], "weightRangeGrams": [95, 105], "torqueRangeDeg": [2.4, 2.9], "launchProfile": "high", "spinProfile": "mid", "description": "Lighter, higher-launching iron shaft built for players who need more height and easier ball flight." },
-  { "id": "kbs-tgi-80", "brand": "KBS", "model": "TGI 80", "category": "iron", "year": 2021, "flexOptions": ["R", "S"], "weightRangeGrams": [78, 88], "torqueRangeDeg": [2.7, 3.2], "launchProfile": "high", "spinProfile": "high", "description": "Ultra-light tour-grade-feel shaft built for players who need more launch and easier carry from a steel-like build." },
-  { "id": "kbs-tour-lite", "brand": "KBS", "model": "Tour Lite", "category": "iron", "year": 2019, "flexOptions": ["R", "S"], "weightRangeGrams": [95, 105], "torqueRangeDeg": [2.4, 2.9], "launchProfile": "mid", "spinProfile": "mid", "description": "Lighter version of the standard KBS Tour — same smooth feel with less weight for moderate swing speeds." },
-
-  { "id": "tt-dg-tour-issue", "brand": "True Temper", "model": "Dynamic Gold Tour Issue", "category": "iron", "year": 2017, "flexOptions": ["S", "X"], "weightRangeGrams": [120, 132], "torqueRangeDeg": [1.8, 2.2], "launchProfile": "low", "spinProfile": "mid", "description": "The tour-standard heavy steel shaft — low launch, mid spin, built for players who want maximum control and a traditional feel." },
-  { "id": "tt-dg-105", "brand": "True Temper", "model": "Dynamic Gold 105", "category": "iron", "year": 2017, "flexOptions": ["R", "S"], "weightRangeGrams": [100, 110], "torqueRangeDeg": [2.2, 2.6], "launchProfile": "low", "spinProfile": "mid", "description": "Lighter Dynamic Gold for players who want the classic DG feel without the full tour weight." },
-  { "id": "tt-dg-amt", "brand": "True Temper", "model": "Dynamic Gold AMT", "category": "iron", "year": 2018, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [98, 120], "torqueRangeDeg": [2.0, 2.6], "launchProfile": "low", "spinProfile": "mid", "description": "Ascending-mass Dynamic Gold — progressively weighted through the set for a blend of control in long irons and feel in short irons." },
-  { "id": "tt-elevate-95", "brand": "True Temper", "model": "Elevate 95", "category": "iron", "year": 2019, "flexOptions": ["R", "S"], "weightRangeGrams": [90, 100], "torqueRangeDeg": [2.4, 2.9], "launchProfile": "high", "spinProfile": "high", "description": "Lightweight, high-launch/high-spin shaft built for players who need more height and easier carry from their irons." },
-  { "id": "tt-rifle", "brand": "True Temper", "model": "Rifle", "category": "iron", "year": 2017, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [110, 130], "torqueRangeDeg": [1.9, 2.4], "launchProfile": "low", "spinProfile": "low", "description": "Classic low-launch, low-spin shaft known for a firm, direct feel — a longtime tour favorite for control-first players." },
-  { "id": "tt-elevate-tour", "brand": "True Temper", "model": "Elevate Tour", "category": "iron", "year": 2020, "flexOptions": ["R", "S"], "weightRangeGrams": [95, 110], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "mid", "spinProfile": "mid", "description": "Tour-weighted Elevate build with more stability than the standard Elevate 95 — a step up in control for faster players." },
-  { "id": "tt-amt-black", "brand": "True Temper", "model": "AMT Black", "category": "iron", "year": 2019, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [90, 115], "torqueRangeDeg": [2.1, 2.7], "launchProfile": "mid", "spinProfile": "mid", "description": "Ascending-mass steel shaft that gets progressively heavier through the set — control in the long irons, easier feel in the short irons." },
-
-  { "id": "projectx-lz", "brand": "Project X", "model": "LZ", "category": "iron", "year": 2018, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [105, 125], "torqueRangeDeg": [2.1, 2.7], "launchProfile": "mid", "spinProfile": "mid", "description": "Mid launch/spin shaft that splits the difference between Project X's stiffer tour shafts and a more forgiving everyday build." },
-  { "id": "projectx-iron", "brand": "Project X", "model": "Project X", "category": "iron", "year": 2017, "flexOptions": ["S", "X"], "weightRangeGrams": [110, 130], "torqueRangeDeg": [1.8, 2.3], "launchProfile": "low", "spinProfile": "low", "description": "The original Project X — low launch, low spin, and a firm, tour-preferred feel for faster, more aggressive players." },
-  { "id": "projectx-pxi", "brand": "Project X", "model": "PXi", "category": "iron", "year": 2020, "flexOptions": ["R", "S"], "weightRangeGrams": [95, 110], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "mid", "spinProfile": "mid", "description": "Lighter, more forgiving Project X build with a higher launch — aimed at moderate swing speeds needing easier height." },
-  { "id": "projectx-ls", "brand": "Project X", "model": "LS", "category": "iron", "year": 2021, "flexOptions": ["S", "X"], "weightRangeGrams": [115, 130], "torqueRangeDeg": [1.8, 2.3], "launchProfile": "low", "spinProfile": "low", "description": "Low-spin steel shaft with a stout tip built for fast, aggressive players who pattern high with the standard Project X — a tour favorite for flattening flight without losing control." },
-  { "id": "projectx-io", "brand": "Project X", "model": "IO", "category": "iron", "year": 2023, "flexOptions": ["R", "S"], "weightRangeGrams": [100, 115], "torqueRangeDeg": [2.4, 2.9], "launchProfile": "high", "spinProfile": "mid", "description": "Graphite-feel steel shaft built for easier launch than the LS/classic Project X lines — aimed at players who want forgiveness without going full graphite." },
-
-  { "id": "mit-mmt-105", "brand": "Mitsubishi", "model": "MMT 105", "category": "iron", "year": 2019, "flexOptions": ["R", "S"], "weightRangeGrams": [95, 110], "torqueRangeDeg": [2.4, 3.0], "launchProfile": "high", "spinProfile": "mid", "description": "Graphite iron shaft with a higher launch and mid spin — built for players who want a smoother feel than steel with more height." },
-  { "id": "mit-mmt-90", "brand": "Mitsubishi", "model": "MMT 90", "category": "iron", "year": 2020, "flexOptions": ["R"], "weightRangeGrams": [82, 92], "torqueRangeDeg": [2.6, 3.1], "launchProfile": "high", "spinProfile": "high", "description": "Lighter MMT graphite build for players who need the most help launching irons — trades control for easy height." },
-
-  { "id": "nspro-modus3-tour105", "brand": "NS Pro", "model": "Modus3 Tour 105", "category": "iron", "year": 2018, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [100, 112], "torqueRangeDeg": [2.2, 2.7], "launchProfile": "mid", "spinProfile": "mid", "description": "Smooth, mid-weight tour shaft with a mid launch/spin window — one of the most widely fit iron shafts on tour." },
-  { "id": "nspro-modus3-tour120", "brand": "NS Pro", "model": "Modus3 Tour 120", "category": "iron", "year": 2018, "flexOptions": ["S", "X"], "weightRangeGrams": [115, 125], "torqueRangeDeg": [2.0, 2.4], "launchProfile": "low", "spinProfile": "mid", "description": "Heavier Modus3 build for faster players who want a lower flight and tighter dispersion." },
-  { "id": "nspro-modus3-tour130", "brand": "NS Pro", "model": "Modus3 Tour 130", "category": "iron", "year": 2019, "flexOptions": ["X"], "weightRangeGrams": [122, 132], "torqueRangeDeg": [1.8, 2.2], "launchProfile": "low", "spinProfile": "low", "description": "Heaviest Modus3 build in the lineup — for the fastest players who want the lowest possible flight and tightest dispersion." },
-  { "id": "nspro-zelos-7", "brand": "NS Pro", "model": "Zelos 7", "category": "iron", "year": 2019, "flexOptions": ["R", "S"], "weightRangeGrams": [93, 100], "torqueRangeDeg": [2.5, 3.0], "launchProfile": "high", "spinProfile": "mid", "description": "Lighter, higher-launching shaft built for players who need easier height without going to a full graphite build." },
-  { "id": "nspro-zelos-6", "brand": "NS Pro", "model": "Zelos 6", "category": "iron", "year": 2020, "flexOptions": ["R"], "weightRangeGrams": [88, 95], "torqueRangeDeg": [2.6, 3.1], "launchProfile": "high", "spinProfile": "high", "description": "Lighter Zelos build than the 7, for slower swing speeds that need the most help getting the ball airborne." },
-  { "id": "nspro-950gh", "brand": "NS Pro", "model": "950GH", "category": "iron", "year": 2017, "flexOptions": ["R", "S"], "weightRangeGrams": [88, 98], "torqueRangeDeg": [2.6, 3.1], "launchProfile": "mid", "spinProfile": "mid", "description": "Classic lightweight steel shaft with a mid launch and smooth feel — a longtime staple for moderate swing speeds." },
-  { "id": "nspro-1150gh", "brand": "NS Pro", "model": "1150GH", "category": "iron", "year": 2017, "flexOptions": ["R", "S"], "weightRangeGrams": [108, 118], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "low", "spinProfile": "mid", "description": "Heavier 950GH sibling with a lower launch — for players who want more control at a similar smooth feel." },
-
-  { "id": "aerotech-steelfiber-i95", "brand": "Aerotech", "model": "SteelFiber i95", "category": "iron", "year": 2018, "flexOptions": ["R", "S"], "weightRangeGrams": [90, 100], "torqueRangeDeg": [2.6, 3.1], "launchProfile": "mid", "spinProfile": "mid", "description": "Steel-fiber composite shaft that feels like steel but weighs like graphite — mid launch/spin with vibration-dampening feel." },
-  { "id": "aerotech-steelfiber-i110", "brand": "Aerotech", "model": "SteelFiber i110", "category": "iron", "year": 2018, "flexOptions": ["S", "X"], "weightRangeGrams": [105, 115], "torqueRangeDeg": [2.3, 2.8], "launchProfile": "low", "spinProfile": "mid", "description": "Heavier SteelFiber build with a lower launch — for faster players who still want the composite's smoother feel." },
-  { "id": "aerotech-steelfiber-i80", "brand": "Aerotech", "model": "SteelFiber i80", "category": "iron", "year": 2019, "flexOptions": ["R"], "weightRangeGrams": [75, 85], "torqueRangeDeg": [2.8, 3.3], "launchProfile": "high", "spinProfile": "high", "description": "Lightest SteelFiber build, aimed at players who want a steel-like feel with graphite-level ease of launch." },
-  { "id": "aerotech-steelfiber-i125", "brand": "Aerotech", "model": "SteelFiber i125", "category": "iron", "year": 2019, "flexOptions": ["X"], "weightRangeGrams": [118, 128], "torqueRangeDeg": [2.1, 2.6], "launchProfile": "low", "spinProfile": "mid", "description": "Heaviest, lowest-launching SteelFiber build for fast players who still want the composite's smoother feel under a stouter tip." },
-
-  { "id": "ust-recoil-95", "brand": "UST Mamiya", "model": "Recoil 95", "category": "iron", "year": 2019, "flexOptions": ["R", "S"], "weightRangeGrams": [88, 98], "torqueRangeDeg": [2.7, 3.2], "launchProfile": "high", "spinProfile": "mid", "description": "Graphite-composite iron shaft built for a high launch and smoother feel — popular with players moving away from steel." },
-  { "id": "ust-recoil-110", "brand": "UST Mamiya", "model": "Recoil 110", "category": "iron", "year": 2019, "flexOptions": ["R", "S"], "weightRangeGrams": [105, 115], "torqueRangeDeg": [2.4, 2.9], "launchProfile": "mid", "spinProfile": "mid", "description": "Heavier Recoil build with a mid launch — a steel-to-graphite bridge for players who want less vibration without losing all the weight." },
-  { "id": "ust-recoil-125", "brand": "UST Mamiya", "model": "Recoil 125", "category": "iron", "year": 2020, "flexOptions": ["S"], "weightRangeGrams": [118, 128], "torqueRangeDeg": [2.2, 2.7], "launchProfile": "low", "spinProfile": "mid", "description": "Heaviest Recoil build, for faster players who want a lower flight while keeping the composite's reduced vibration." },
-  { "id": "ust-recoil-dart", "brand": "UST Mamiya", "model": "Recoil Dart", "category": "iron", "year": 2021, "flexOptions": ["R"], "weightRangeGrams": [68, 78], "torqueRangeDeg": [3.0, 3.6], "launchProfile": "high", "spinProfile": "high", "description": "Ultra-lightweight Recoil variant built for the slowest swing speeds needing maximum ease of launch." },
-  { "id": "aldila-rip-shaft", "brand": "Aldila", "model": "RIP", "category": "wood", "year": 2010, "flexOptions": ["S", "X"], "weightRangeGrams": [65, 75], "torqueRangeDeg": [2.8, 3.4], "launchProfile": "low", "spinProfile": "low", "description": "The original RIP — a defining low-launch, low-spin tour shaft of its era, built for fast, aggressive players wanting a boring, penetrating flight." },
-  { "id": "aldila-rip-alpha-shaft", "brand": "Aldila", "model": "RIP Alpha", "category": "wood", "year": 2013, "flexOptions": ["S", "X"], "weightRangeGrams": [60, 70], "torqueRangeDeg": [3, 3.6], "launchProfile": "low", "spinProfile": "low", "description": "Lighter take on the original RIP profile — same low-launch, low-spin character at a more swingable weight." },
-  { "id": "aldila-tour-blue-shaft", "brand": "Aldila", "model": "Tour Blue", "category": "wood", "year": 2012, "flexOptions": ["R", "S"], "weightRangeGrams": [55, 65], "torqueRangeDeg": [3.6, 4.2], "launchProfile": "mid", "spinProfile": "mid", "description": "Balanced mid-launch, mid-spin shaft from Aldila's Tour line, aimed at a broad range of moderate swing speeds." },
-  { "id": "fujikura-speeder-757-shaft", "brand": "Fujikura", "model": "Speeder 757", "category": "wood", "year": 2011, "flexOptions": ["S", "X"], "weightRangeGrams": [68, 76], "torqueRangeDeg": [3, 3.6], "launchProfile": "mid", "spinProfile": "mid", "description": "The pre-Evolution Speeder 757 — a longtime tour favorite for its smooth, predictable mid-launch feel." },
-  { "id": "fujikura-speeder-vc-7-2-shaft", "brand": "Fujikura", "model": "Speeder VC 7.2", "category": "wood", "year": 2010, "flexOptions": ["R", "S"], "weightRangeGrams": [58, 66], "torqueRangeDeg": [3.4, 4], "launchProfile": "mid", "spinProfile": "mid", "description": "Classic Speeder VC generation — smooth mid-launch flex favored across a wide range of swing types." },
-  { "id": "fujikura-motore-speeder-7-3-shaft", "brand": "Fujikura", "model": "Motore Speeder 7.3", "category": "wood", "year": 2012, "flexOptions": ["R", "S"], "weightRangeGrams": [58, 68], "torqueRangeDeg": [3.5, 4.2], "launchProfile": "high", "spinProfile": "mid", "description": "Higher-launching Motore Speeder build, aimed at players wanting more carry without a big spin penalty." },
-  { "id": "mitsubishi-diamana-kai-li-shaft", "brand": "Mitsubishi", "model": "Diamana Kai'li", "category": "wood", "year": 2010, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [55, 68], "torqueRangeDeg": [3.5, 4.3], "launchProfile": "mid", "spinProfile": "mid", "description": "One of the most-played Diamana profiles of its generation — smooth, balanced mid-launch/mid-spin feel." },
-  { "id": "mitsubishi-diamana-whiteboard-shaft", "brand": "Mitsubishi", "model": "Diamana Whiteboard", "category": "wood", "year": 2011, "flexOptions": ["S", "X"], "weightRangeGrams": [65, 75], "torqueRangeDeg": [3, 3.6], "launchProfile": "low", "spinProfile": "low", "description": "Firmer, lower-launching Diamana build for faster players wanting extra stability through impact." },
-  { "id": "mitsubishi-fubuki-alpha-shaft", "brand": "Mitsubishi", "model": "Fubuki Alpha", "category": "wood", "year": 2011, "flexOptions": ["R", "S"], "weightRangeGrams": [50, 60], "torqueRangeDeg": [4, 4.8], "launchProfile": "high", "spinProfile": "mid", "description": "Lightweight Fubuki build built for easier launch and effortless swing speed, at some cost to workability." },
-  { "id": "graphite-design-tour-ad-mj-shaft", "brand": "Graphite Design", "model": "Tour AD MJ", "category": "wood", "year": 2011, "flexOptions": ["S", "X"], "weightRangeGrams": [60, 70], "torqueRangeDeg": [3.2, 3.8], "launchProfile": "mid", "spinProfile": "low", "description": "Mid-launch, low-spin Tour AD build with the line's signature crisp, tip-stable feel." },
-  { "id": "graphite-design-tour-ad-bb-shaft", "brand": "Graphite Design", "model": "Tour AD BB", "category": "wood", "year": 2010, "flexOptions": ["S", "X"], "weightRangeGrams": [65, 75], "torqueRangeDeg": [3, 3.6], "launchProfile": "low", "spinProfile": "low", "description": "Boring, penetrating flight and a firm tip — an early-2010s tour staple for faster, aggressive swings." },
-  { "id": "ust-mamiya-proforce-v2-shaft", "brand": "UST Mamiya", "model": "ProForce V2", "category": "wood", "year": 2010, "flexOptions": ["R", "S", "X"], "weightRangeGrams": [58, 72], "torqueRangeDeg": [3.4, 4.2], "launchProfile": "mid", "spinProfile": "mid", "description": "Widely-played early-2010s tour shaft — balanced mid-launch/mid-spin profile across a broad flex range." },
-  { "id": "grafalloy-prolaunch-red-shaft", "brand": "Grafalloy", "model": "ProLaunch Red", "category": "wood", "year": 2011, "flexOptions": ["R", "A"], "weightRangeGrams": [50, 58], "torqueRangeDeg": [4.2, 5], "launchProfile": "high", "spinProfile": "high", "description": "Lightweight, high-launch shaft built for slower swing speeds needing more carry and an easier flight." },
-  { "id": "matrix-ozik-xcon-6-shaft", "brand": "Matrix", "model": "Ozik XCON 6", "category": "wood", "year": 2011, "flexOptions": ["R", "S"], "weightRangeGrams": [62, 70], "torqueRangeDeg": [3.3, 3.9], "launchProfile": "mid", "spinProfile": "mid", "description": "Balanced Ozik build from Matrix's early-2010s XCON line, playable across a range of moderate swing speeds." },
-  { "id": "project-x-hzrdus-yellow-shaft", "brand": "Project X", "model": "HZRDUS Yellow", "category": "wood", "year": 2015, "flexOptions": ["S", "X"], "weightRangeGrams": [65, 75], "torqueRangeDeg": [3, 3.6], "launchProfile": "low", "spinProfile": "low", "description": "The original HZRDUS Yellow — low-launch, low-spin, and stiff-feeling; the shaft that established the HZRDUS name before the Black/Smoke lines followed." },
-  { "id": "true-temper-dynamic-gold-s300-shaft", "brand": "True Temper", "model": "Dynamic Gold S300", "category": "iron", "year": 2010, "flexOptions": ["S"], "weightRangeGrams": [126, 132], "torqueRangeDeg": [1.8, 2.2], "launchProfile": "low", "spinProfile": "mid", "description": "The definitive tour steel iron shaft, essentially unchanged for decades — heavy, low-launching, and consistent." },
-  { "id": "true-temper-dynamic-gold-x100-shaft", "brand": "True Temper", "model": "Dynamic Gold X100", "category": "iron", "year": 2010, "flexOptions": ["X"], "weightRangeGrams": [130, 134], "torqueRangeDeg": [1.6, 2], "launchProfile": "low", "spinProfile": "mid", "description": "The extra-stiff sibling of Dynamic Gold — for the fastest iron swing speeds wanting maximum control." },
-  { "id": "true-temper-project-x-6-0-shaft", "brand": "True Temper", "model": "Project X 6.0", "category": "iron", "year": 2012, "flexOptions": ["S", "X"], "weightRangeGrams": [120, 128], "torqueRangeDeg": [1.9, 2.4], "launchProfile": "low", "spinProfile": "low", "description": "Stepped-profile steel shaft built for a boring, low-spin trajectory — a longtime tour alternative to Dynamic Gold." },
-  { "id": "true-temper-project-x-5-5-shaft", "brand": "True Temper", "model": "Project X 5.5", "category": "iron", "year": 2012, "flexOptions": ["R", "S"], "weightRangeGrams": [110, 120], "torqueRangeDeg": [2.1, 2.6], "launchProfile": "low", "spinProfile": "low", "description": "Lighter Project X flex for moderate swing speeds still wanting the line's low-spin, boring flight." },
-  { "id": "nippon-ns-pro-1050gh-shaft", "brand": "Nippon", "model": "NS Pro 1050GH", "category": "iron", "year": 2012, "flexOptions": ["R", "S"], "weightRangeGrams": [98, 108], "torqueRangeDeg": [2.6, 3.2], "launchProfile": "mid", "spinProfile": "mid", "description": "Lightweight steel sibling to NS Pro's 950GH — smooth, low-vibration feel for moderate swing speeds." },
-  { "id": "aerotech-steelfiber-i70-shaft", "brand": "Aerotech", "model": "SteelFiber i70", "category": "iron", "year": 2013, "flexOptions": ["R", "A"], "weightRangeGrams": [65, 75], "torqueRangeDeg": [3, 3.6], "launchProfile": "high", "spinProfile": "mid", "description": "The lightest SteelFiber build — graphite feel and reduced vibration for slower swing speeds needing more launch." },
-  { "id": "kbs-tour-90-shaft", "brand": "KBS", "model": "Tour 90", "category": "iron", "year": 2013, "flexOptions": ["R", "S"], "weightRangeGrams": [88, 96], "torqueRangeDeg": [2.4, 2.9], "launchProfile": "mid", "spinProfile": "mid", "description": "Lighter KBS Tour build for players wanting the line's smooth mid-launch feel without full steel-shaft weight." }
+  {
+    "id": "projectx-hzrdus-black-4g",
+    "brand": "Project X",
+    "model": "HZRDUS Black 4G",
+    "category": "wood",
+    "year": 2024,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      75
+    ],
+    "torqueRangeDeg": [
+      2.8,
+      3.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Latest-generation HZRDUS Black — same low-launch, low-spin mission with an updated carbon layup for a smoother, more stable load.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "autoflex-dream8",
+    "brand": "Autoflex",
+    "model": "Dream 8",
+    "category": "wood",
+    "year": 2024,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      45,
+      60
+    ],
+    "torqueRangeDeg": [
+      4,
+      5
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Updated kinetic-transfer shaft built to add clubhead speed through a whip-like release — a distance-first, feel-heavy option, refined from the Dream 7.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "fuji-ventus-black",
+    "brand": "Fujikura",
+    "model": "Ventus Black",
+    "category": "wood",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      76
+    ],
+    "torqueRangeDeg": [
+      2.9,
+      4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Firm-tip, low-torque driver shaft built to keep spin down and flight boring straight — favors faster, more aggressive transitions.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "fuji-ventus-blue",
+    "brand": "Fujikura",
+    "model": "Ventus Blue",
+    "category": "wood",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      75
+    ],
+    "torqueRangeDeg": [
+      3.2,
+      4.3
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "The all-around Ventus — mid launch and mid spin with a smooth, stable feel that suits a wide range of tempos.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "fuji-ventus-red",
+    "brand": "Fujikura",
+    "model": "Ventus Red",
+    "category": "wood",
+    "year": 2019,
+    "flexOptions": [
+      "A",
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      50,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.8
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Softer-flexing, higher-launch Ventus variant for players who need help getting the ball in the air without excess spin.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "fuji-ventus-black-tr",
+    "brand": "Fujikura",
+    "model": "Ventus TR Black",
+    "category": "wood",
+    "year": 2022,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      76
+    ],
+    "torqueRangeDeg": [
+      2.7,
+      3.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Tour-update Black with an even firmer tip section — the lowest-spin Ventus option, for high-speed players who already flight it low.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "fuji-ventus-blue-tr",
+    "brand": "Fujikura",
+    "model": "Ventus TR Blue",
+    "category": "wood",
+    "year": 2022,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Refined Ventus Blue with a slightly firmer mid-section for tighter dispersion at the same mid launch/spin window.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "fuji-speeder-661-evo",
+    "brand": "Fujikura",
+    "model": "Speeder Evolution 661",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.3,
+      4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Classic mid-launch, mid-spin tour shaft with a smooth kick — a longtime tour staple that behaves predictably across swing types.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "fuji-speeder-761-evo",
+    "brand": "Fujikura",
+    "model": "Speeder Evolution 761",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      70,
+      78
+    ],
+    "torqueRangeDeg": [
+      2.9,
+      3.5
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Heavier, lower-launch Speeder built for high-speed players wanting a low, penetrating flight and tight spin control.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "fuji-speeder-nx",
+    "brand": "Fujikura",
+    "model": "Speeder NX",
+    "category": "wood",
+    "year": 2021,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      50,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4.5
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Lighter, more forgiving Speeder generation — mid launch/spin with an easier load for moderate swing speeds.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "fuji-motore-x-f3",
+    "brand": "Fujikura",
+    "model": "Motore X F3",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      45,
+      60
+    ],
+    "torqueRangeDeg": [
+      4,
+      5
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Lightweight, high-launch shaft aimed at players who need more carry and easier ball flight, at some cost to spin control.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "fuji-air-speeder",
+    "brand": "Fujikura",
+    "model": "Air Speeder",
+    "category": "wood",
+    "year": 2020,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      40,
+      55
+    ],
+    "torqueRangeDeg": [
+      4.5,
+      5.5
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Ultra-lightweight shaft built purely for clubhead speed — high launch and an easy load for players who need more distance, not more control.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "mit-diamana-dplus",
+    "brand": "Mitsubishi",
+    "model": "Diamana D+ Limited",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.9
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Firm, low-spin tour shaft that resists twisting through impact — built for faster players who want a flatter, more controlled flight.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "mit-diamana-splus",
+    "brand": "Mitsubishi",
+    "model": "Diamana S+ Limited",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      58,
+      72
+    ],
+    "torqueRangeDeg": [
+      3.3,
+      4.2
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "The balanced Diamana — mid launch and spin with a smooth, buttery feel favored across a wide range of swing speeds.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "mit-diamana-bplus",
+    "brand": "Mitsubishi",
+    "model": "Diamana B+ Limited",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.6
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Softer-tip Diamana for higher launch — helps players who struggle to get the ball up without ballooning spin too much.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "mit-tensei-av-blue",
+    "brand": "Mitsubishi",
+    "model": "Tensei AV Blue",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      75
+    ],
+    "torqueRangeDeg": [
+      3.3,
+      4.5
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Stable, mid-launch/mid-spin shaft with a firm tip — a versatile everyday option that doesn't overcorrect in either direction.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "mit-tensei-av-white",
+    "brand": "Mitsubishi",
+    "model": "Tensei AV White",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "A",
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      45,
+      65
+    ],
+    "torqueRangeDeg": [
+      4,
+      5.2
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Lighter, higher-launching Tensei built for moderate swing speeds that need easier height without feeling whippy.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "mit-tensei-ck-pro-orange",
+    "brand": "Mitsubishi",
+    "model": "Tensei CK Pro Orange",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Low-spin, mid-launch tour shaft with a stiff tip section — built for players who want flight control without going too low.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "mit-tensei-ck-pro-white",
+    "brand": "Mitsubishi",
+    "model": "Tensei CK Pro White",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Middle-of-the-road CK Pro build — smooth transition, mid launch/spin, a safe default for players without a strong bias either way.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "mit-diamana-zf",
+    "brand": "Mitsubishi",
+    "model": "Diamana ZF",
+    "category": "wood",
+    "year": 2021,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Firm-feeling, low-spin update to the Diamana platform aimed at faster players wanting flatter flight with tour-level stability.",
+    "msrpUSD": 360
+  },
+  {
+    "id": "mit-diamana-pd",
+    "brand": "Mitsubishi",
+    "model": "Diamana PD",
+    "category": "wood",
+    "year": 2022,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      72
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Modern low-spin Diamana with a firmer, more stable tip than the older D+ — built for tour-level flight control.",
+    "msrpUSD": 100
+  },
+  {
+    "id": "mit-tensei-1k-black",
+    "brand": "Mitsubishi",
+    "model": "Tensei 1K Black",
+    "category": "wood",
+    "year": 2023,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      75
+    ],
+    "torqueRangeDeg": [
+      2.9,
+      3.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Carbon-layer update to Tensei aimed at faster players wanting a stable, low-spin flight with tour-grade consistency.",
+    "msrpUSD": 360
+  },
+  {
+    "id": "projectx-hzrdus-black",
+    "brand": "Project X",
+    "model": "HZRDUS Black",
+    "category": "wood",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Very low-launch, low-spin shaft with a stout tip — built for strong, fast players who already flight it low and need control, not help.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "projectx-hzrdus-smoke-black",
+    "brand": "Project X",
+    "model": "HZRDUS Smoke Black",
+    "category": "wood",
+    "year": 2021,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      75
+    ],
+    "torqueRangeDeg": [
+      3.1,
+      4.1
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Updated HZRDUS Black — the same low-launch, low-spin mission with a smoother-loading profile than the original.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "projectx-hzrdus-smoke-yellow",
+    "brand": "Project X",
+    "model": "HZRDUS Smoke Yellow",
+    "category": "wood",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4.4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Mid-launch, mid-spin HZRDUS build — more forgiving than Black, still with a stable, low-spin-leaning tip.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "projectx-hzrdus-smoke-green",
+    "brand": "Project X",
+    "model": "HZRDUS Smoke Green RDX",
+    "category": "wood",
+    "year": 2022,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.5,
+      4.5
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Higher-launching HZRDUS Smoke variant, aimed at players who need more carry without the shaft feeling soft or unstable.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "projectx-hzrdus-smoke-red-rdx",
+    "brand": "Project X",
+    "model": "HZRDUS Smoke Red RDX",
+    "category": "wood",
+    "year": 2022,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.6
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "The highest-launching HZRDUS Smoke build — for players who want HZRDUS stability but need more height to carry it.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "projectx-evenflow-blue",
+    "brand": "Project X",
+    "model": "Even Flow Blue",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.6
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "The original Even Flow — smooth-loading and mid launch/spin, the predecessor to the Riptide with a slightly softer feel.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "projectx-evenflow-riptide",
+    "brand": "Project X",
+    "model": "Even Flow Riptide",
+    "category": "wood",
+    "year": 2020,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      50,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.5,
+      4.6
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Smooth-loading, mid launch/spin shaft designed to feel forgiving through transition without sacrificing tour-level stability at impact.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "projectx-catalyst",
+    "brand": "Project X",
+    "model": "Catalyst",
+    "category": "wood",
+    "year": 2023,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      45,
+      65
+    ],
+    "torqueRangeDeg": [
+      3.8,
+      4.8
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Lightweight, high-launch/high-spin shaft built for swing-speed generation — trades some control for easier height and distance.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "projectx-denali-black",
+    "brand": "Project X",
+    "model": "Denali Black",
+    "category": "wood",
+    "year": 2022,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      50,
+      65
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.5
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Lightweight, low-spin shaft built to add clubhead speed without ballooning flight — a modern speed-focused option.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "aldila-rogue-white",
+    "brand": "Aldila",
+    "model": "Rogue White",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      75
+    ],
+    "torqueRangeDeg": [
+      3.2,
+      4.2
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Mid-launch, low-spin tour shaft with a firm tip — a stable, predictable choice that doesn't add spin back at impact.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "aldila-rogue-silver",
+    "brand": "Aldila",
+    "model": "Rogue Silver",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.5,
+      4.5
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Balanced Rogue build — mid launch and mid spin, smooth-loading, a safe everyday driver shaft for most swing types.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "aldila-nv",
+    "brand": "Aldila",
+    "model": "NV",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      55,
+      65
+    ],
+    "torqueRangeDeg": [
+      3.8,
+      4.8
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Classic higher-launch, mid-spin shaft with a soft, smooth feel — an old-school choice that's still easy to load.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "aldila-tour-green",
+    "brand": "Aldila",
+    "model": "Tour Green",
+    "category": "wood",
+    "year": 2019,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      65,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Firm, low-launch/low-spin tour shaft built for strong players who want a flat, penetrating ball flight.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "aldila-atx-green",
+    "brand": "Aldila",
+    "model": "ATX Green",
+    "category": "wood",
+    "year": 2021,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      58,
+      72
+    ],
+    "torqueRangeDeg": [
+      3.2,
+      4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Stable, low-spin driver shaft with a smooth mid-launch profile — a modern update to Aldila's tour lineage.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "gd-tour-ad-di",
+    "brand": "Graphite Design",
+    "model": "Tour AD DI",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4.3
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Mid-launch, mid-spin tour shaft known for a smooth, controlled feel that suits a wide range of tempos without surprises.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "gd-tour-ad-ub",
+    "brand": "Graphite Design",
+    "model": "Tour AD UB",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      73
+    ],
+    "torqueRangeDeg": [
+      3.5,
+      4.6
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Higher-launching Tour AD variant — helps players who need more carry while keeping spin from climbing too far.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "gd-tour-ad-mt",
+    "brand": "Graphite Design",
+    "model": "Tour AD MT",
+    "category": "wood",
+    "year": 2019,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      58,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.2,
+      4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Mid-launch, low-spin build with a firmer tip — favored by players who want flight control without an overly stiff feel.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "gd-tour-ad-iz",
+    "brand": "Graphite Design",
+    "model": "Tour AD IZ",
+    "category": "wood",
+    "year": 2020,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      72
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Low-launch, low-spin tour shaft with a stout tip section — built for fast players who want a boring, flat flight.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "gd-tour-ad-gp",
+    "brand": "Graphite Design",
+    "model": "Tour AD GP",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      50,
+      65
+    ],
+    "torqueRangeDeg": [
+      3.8,
+      4.8
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Higher-launch, higher-spin Tour AD build aimed at players who need more height and carry, not less spin.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "gd-tour-ad-vr",
+    "brand": "Graphite Design",
+    "model": "Tour AD VR",
+    "category": "wood",
+    "year": 2021,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      62,
+      75
+    ],
+    "torqueRangeDeg": [
+      2.8,
+      3.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Very low-launch, low-spin tour shaft favored by fast players who want the flattest possible flight off the tee.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "oban-kiyoshi-white",
+    "brand": "Oban",
+    "model": "Kiyoshi White",
+    "category": "wood",
+    "year": 2020,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      72
+    ],
+    "torqueRangeDeg": [
+      3.1,
+      4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Low-launch, low-spin tour shaft with a smooth, stable feel — built for control-oriented players who don't need extra help getting airborne.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "oban-kiyoshi-black",
+    "brand": "Oban",
+    "model": "Kiyoshi Black",
+    "category": "wood",
+    "year": 2020,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      62,
+      75
+    ],
+    "torqueRangeDeg": [
+      2.8,
+      3.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Firmer, lower-launching Kiyoshi variant for faster players wanting a flatter flight and tighter dispersion.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "oban-attas",
+    "brand": "Oban",
+    "model": "ATTAS",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4.3
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Classic smooth-bending tour shaft with a buttery feel — mid launch and spin that suits tempo players over speed players.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "ust-mamiya-lin-q",
+    "brand": "UST Mamiya",
+    "model": "LIN-Q",
+    "category": "wood",
+    "year": 2022,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      50,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.3,
+      4.4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Mid-launch, low-spin shaft that resists twisting through impact — aimed at players who want stability without a harsh feel.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "ust-mamiya-helium",
+    "brand": "UST Mamiya",
+    "model": "Helium Black",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      45,
+      58
+    ],
+    "torqueRangeDeg": [
+      4,
+      5
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Ultra-lightweight, high-launch shaft built for players who need more clubhead speed and easier height, at some cost to control.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "ust-elements-black",
+    "brand": "UST Mamiya",
+    "model": "Elements Black",
+    "category": "wood",
+    "year": 2021,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.2,
+      4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Stable, low-spin driver shaft with a firm tip built to keep flight consistent under fast swing speeds.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "accra-tzt6",
+    "brand": "Accra",
+    "model": "TZT6",
+    "category": "wood",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      58,
+      74
+    ],
+    "torqueRangeDeg": [
+      2.8,
+      3.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Low-launch, low-spin tour shaft built for precise, control-oriented players who already generate enough height on their own.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "accra-fx",
+    "brand": "Accra",
+    "model": "FX",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4.3
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Balanced, mid launch/spin shaft with a smooth load — a versatile option without a strong bias in either direction.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "accra-tz5",
+    "brand": "Accra",
+    "model": "TZ5",
+    "category": "wood",
+    "year": 2020,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      48,
+      62
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.6
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Lighter version of the TZT platform — same control-oriented DNA in an easier-to-load weight for moderate swing speeds.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "lagolf-white-series",
+    "brand": "LA Golf",
+    "model": "White Series",
+    "category": "wood",
+    "year": 2022,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      45,
+      65
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4.5
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Modern speed-focused shaft popular in long-drive and tour speed-training circles — light enough to swing fast without feeling unstable.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "autoflex-dream7",
+    "brand": "Autoflex",
+    "model": "Dream 7",
+    "category": "wood",
+    "year": 2023,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      45,
+      60
+    ],
+    "torqueRangeDeg": [
+      4,
+      5
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Kinetic-transfer design built specifically to add clubhead speed through a whip-like release — a distance-first, feel-heavy option.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "grafalloy-prolaunch-blue",
+    "brand": "Grafalloy",
+    "model": "ProLaunch Blue",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      55,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.5
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Older-generation, easy-loading shaft built for higher launch — a budget-friendly classic still common in older builds.",
+    "msrpUSD": 180
+  },
+  {
+    "id": "matrix-ozik-vlct",
+    "brand": "Matrix",
+    "model": "Ozik VLCT",
+    "category": "wood",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      55,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4.3
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Balanced mid-launch, mid-spin shaft with a smooth, forgiving load — a safe middle-of-the-road choice.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "mit-diamana-tb",
+    "brand": "Mitsubishi",
+    "model": "Diamana TB",
+    "category": "wood",
+    "year": 2017,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      62,
+      74
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Tour-level, low-spin Diamana with a firm, stable tip — built for control-first players who already carry it far enough.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "kbs-tour",
+    "brand": "KBS",
+    "model": "Tour",
+    "category": "iron",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      115,
+      130
+    ],
+    "torqueRangeDeg": [
+      2,
+      2.6
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "The standard-bearer stepped steel iron shaft — mid launch/spin with a smooth, predictable feel across a wide range of players.",
+    "msrpUSD": 70
+  },
+  {
+    "id": "kbs-tour-105",
+    "brand": "KBS",
+    "model": "Tour 105",
+    "category": "iron",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      100,
+      110
+    ],
+    "torqueRangeDeg": [
+      2.3,
+      2.8
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Lighter version of KBS Tour for players who want the same feel with less overall shaft weight.",
+    "msrpUSD": 70
+  },
+  {
+    "id": "kbs-tour-v",
+    "brand": "KBS",
+    "model": "Tour-V",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      115,
+      130
+    ],
+    "torqueRangeDeg": [
+      1.9,
+      2.4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Firmer, lower-launching Tour build with tighter dispersion — built for players who want more control than the standard Tour.",
+    "msrpUSD": 90
+  },
+  {
+    "id": "kbs-c-taper",
+    "brand": "KBS",
+    "model": "C-Taper",
+    "category": "iron",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      115,
+      130
+    ],
+    "torqueRangeDeg": [
+      2,
+      2.5
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Low-launch, mid-spin shaft with a stout tip — built for players who want a flatter, more piercing iron trajectory.",
+    "msrpUSD": 90
+  },
+  {
+    "id": "kbs-c-taper-lite",
+    "brand": "KBS",
+    "model": "C-Taper Lite",
+    "category": "iron",
+    "year": 2020,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      95,
+      115
+    ],
+    "torqueRangeDeg": [
+      2.3,
+      2.8
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Lighter C-Taper for players who want the same low-launch control without the added mass.",
+    "msrpUSD": 90
+  },
+  {
+    "id": "kbs-dollar-taper",
+    "brand": "KBS",
+    "model": "$-Taper",
+    "category": "iron",
+    "year": 2018,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      120,
+      132
+    ],
+    "torqueRangeDeg": [
+      1.7,
+      2.2
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Tour-level, low-launch/low-spin shaft with the stiffest tip in the KBS iron lineup — built for the fastest, most aggressive players.",
+    "msrpUSD": 100
+  },
+  {
+    "id": "kbs-max",
+    "brand": "KBS",
+    "model": "MAX",
+    "category": "iron",
+    "year": 2021,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      95,
+      105
+    ],
+    "torqueRangeDeg": [
+      2.4,
+      2.9
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Lighter, higher-launching iron shaft built for players who need more height and easier ball flight.",
+    "msrpUSD": 70
+  },
+  {
+    "id": "kbs-tgi-80",
+    "brand": "KBS",
+    "model": "TGI 80",
+    "category": "iron",
+    "year": 2021,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      78,
+      88
+    ],
+    "torqueRangeDeg": [
+      2.7,
+      3.2
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Ultra-light tour-grade-feel shaft built for players who need more launch and easier carry from a steel-like build.",
+    "msrpUSD": 70
+  },
+  {
+    "id": "kbs-tour-lite",
+    "brand": "KBS",
+    "model": "Tour Lite",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      95,
+      105
+    ],
+    "torqueRangeDeg": [
+      2.4,
+      2.9
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Lighter version of the standard KBS Tour — same smooth feel with less weight for moderate swing speeds.",
+    "msrpUSD": 70
+  },
+  {
+    "id": "tt-dg-tour-issue",
+    "brand": "True Temper",
+    "model": "Dynamic Gold Tour Issue",
+    "category": "iron",
+    "year": 2017,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      120,
+      132
+    ],
+    "torqueRangeDeg": [
+      1.8,
+      2.2
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "The tour-standard heavy steel shaft — low launch, mid spin, built for players who want maximum control and a traditional feel.",
+    "msrpUSD": 50
+  },
+  {
+    "id": "tt-dg-105",
+    "brand": "True Temper",
+    "model": "Dynamic Gold 105",
+    "category": "iron",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      100,
+      110
+    ],
+    "torqueRangeDeg": [
+      2.2,
+      2.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Lighter Dynamic Gold for players who want the classic DG feel without the full tour weight.",
+    "msrpUSD": 40
+  },
+  {
+    "id": "tt-dg-amt",
+    "brand": "True Temper",
+    "model": "Dynamic Gold AMT",
+    "category": "iron",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      98,
+      120
+    ],
+    "torqueRangeDeg": [
+      2,
+      2.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Ascending-mass Dynamic Gold — progressively weighted through the set for a blend of control in long irons and feel in short irons.",
+    "msrpUSD": 50
+  },
+  {
+    "id": "tt-elevate-95",
+    "brand": "True Temper",
+    "model": "Elevate 95",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      90,
+      100
+    ],
+    "torqueRangeDeg": [
+      2.4,
+      2.9
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Lightweight, high-launch/high-spin shaft built for players who need more height and easier carry from their irons.",
+    "msrpUSD": 60
+  },
+  {
+    "id": "tt-rifle",
+    "brand": "True Temper",
+    "model": "Rifle",
+    "category": "iron",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      110,
+      130
+    ],
+    "torqueRangeDeg": [
+      1.9,
+      2.4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Classic low-launch, low-spin shaft known for a firm, direct feel — a longtime tour favorite for control-first players.",
+    "msrpUSD": 60
+  },
+  {
+    "id": "tt-elevate-tour",
+    "brand": "True Temper",
+    "model": "Elevate Tour",
+    "category": "iron",
+    "year": 2020,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      95,
+      110
+    ],
+    "torqueRangeDeg": [
+      2.3,
+      2.8
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Tour-weighted Elevate build with more stability than the standard Elevate 95 — a step up in control for faster players.",
+    "msrpUSD": 70
+  },
+  {
+    "id": "tt-amt-black",
+    "brand": "True Temper",
+    "model": "AMT Black",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      90,
+      115
+    ],
+    "torqueRangeDeg": [
+      2.1,
+      2.7
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Ascending-mass steel shaft that gets progressively heavier through the set — control in the long irons, easier feel in the short irons.",
+    "msrpUSD": 60
+  },
+  {
+    "id": "projectx-lz",
+    "brand": "Project X",
+    "model": "LZ",
+    "category": "iron",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      105,
+      125
+    ],
+    "torqueRangeDeg": [
+      2.1,
+      2.7
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Mid launch/spin shaft that splits the difference between Project X's stiffer tour shafts and a more forgiving everyday build.",
+    "msrpUSD": 60
+  },
+  {
+    "id": "projectx-iron",
+    "brand": "Project X",
+    "model": "Project X",
+    "category": "iron",
+    "year": 2017,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      110,
+      130
+    ],
+    "torqueRangeDeg": [
+      1.8,
+      2.3
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "The original Project X — low launch, low spin, and a firm, tour-preferred feel for faster, more aggressive players.",
+    "msrpUSD": 50
+  },
+  {
+    "id": "projectx-pxi",
+    "brand": "Project X",
+    "model": "PXi",
+    "category": "iron",
+    "year": 2020,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      95,
+      110
+    ],
+    "torqueRangeDeg": [
+      2.3,
+      2.8
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Lighter, more forgiving Project X build with a higher launch — aimed at moderate swing speeds needing easier height.",
+    "msrpUSD": 60
+  },
+  {
+    "id": "projectx-ls",
+    "brand": "Project X",
+    "model": "LS",
+    "category": "iron",
+    "year": 2021,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      115,
+      130
+    ],
+    "torqueRangeDeg": [
+      1.8,
+      2.3
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Low-spin steel shaft with a stout tip built for fast, aggressive players who pattern high with the standard Project X — a tour favorite for flattening flight without losing control.",
+    "msrpUSD": 90
+  },
+  {
+    "id": "projectx-io",
+    "brand": "Project X",
+    "model": "IO",
+    "category": "iron",
+    "year": 2023,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      100,
+      115
+    ],
+    "torqueRangeDeg": [
+      2.4,
+      2.9
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Graphite-feel steel shaft built for easier launch than the LS/classic Project X lines — aimed at players who want forgiveness without going full graphite.",
+    "msrpUSD": 110
+  },
+  {
+    "id": "mit-mmt-105",
+    "brand": "Mitsubishi",
+    "model": "MMT 105",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      95,
+      110
+    ],
+    "torqueRangeDeg": [
+      2.4,
+      3
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Graphite iron shaft with a higher launch and mid spin — built for players who want a smoother feel than steel with more height.",
+    "msrpUSD": 170
+  },
+  {
+    "id": "mit-mmt-90",
+    "brand": "Mitsubishi",
+    "model": "MMT 90",
+    "category": "iron",
+    "year": 2020,
+    "flexOptions": [
+      "R"
+    ],
+    "weightRangeGrams": [
+      82,
+      92
+    ],
+    "torqueRangeDeg": [
+      2.6,
+      3.1
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Lighter MMT graphite build for players who need the most help launching irons — trades control for easy height.",
+    "msrpUSD": 170
+  },
+  {
+    "id": "nspro-modus3-tour105",
+    "brand": "NS Pro",
+    "model": "Modus3 Tour 105",
+    "category": "iron",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      100,
+      112
+    ],
+    "torqueRangeDeg": [
+      2.2,
+      2.7
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Smooth, mid-weight tour shaft with a mid launch/spin window — one of the most widely fit iron shafts on tour.",
+    "msrpUSD": 70
+  },
+  {
+    "id": "nspro-modus3-tour120",
+    "brand": "NS Pro",
+    "model": "Modus3 Tour 120",
+    "category": "iron",
+    "year": 2018,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      115,
+      125
+    ],
+    "torqueRangeDeg": [
+      2,
+      2.4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Heavier Modus3 build for faster players who want a lower flight and tighter dispersion.",
+    "msrpUSD": 70
+  },
+  {
+    "id": "nspro-modus3-tour130",
+    "brand": "NS Pro",
+    "model": "Modus3 Tour 130",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "X"
+    ],
+    "weightRangeGrams": [
+      122,
+      132
+    ],
+    "torqueRangeDeg": [
+      1.8,
+      2.2
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Heaviest Modus3 build in the lineup — for the fastest players who want the lowest possible flight and tightest dispersion.",
+    "msrpUSD": 80
+  },
+  {
+    "id": "nspro-zelos-7",
+    "brand": "NS Pro",
+    "model": "Zelos 7",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      93,
+      100
+    ],
+    "torqueRangeDeg": [
+      2.5,
+      3
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Lighter, higher-launching shaft built for players who need easier height without going to a full graphite build.",
+    "msrpUSD": 50
+  },
+  {
+    "id": "nspro-zelos-6",
+    "brand": "NS Pro",
+    "model": "Zelos 6",
+    "category": "iron",
+    "year": 2020,
+    "flexOptions": [
+      "R"
+    ],
+    "weightRangeGrams": [
+      88,
+      95
+    ],
+    "torqueRangeDeg": [
+      2.6,
+      3.1
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Lighter Zelos build than the 7, for slower swing speeds that need the most help getting the ball airborne.",
+    "msrpUSD": 50
+  },
+  {
+    "id": "nspro-950gh",
+    "brand": "NS Pro",
+    "model": "950GH",
+    "category": "iron",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      88,
+      98
+    ],
+    "torqueRangeDeg": [
+      2.6,
+      3.1
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Classic lightweight steel shaft with a mid launch and smooth feel — a longtime staple for moderate swing speeds.",
+    "msrpUSD": 40
+  },
+  {
+    "id": "nspro-1150gh",
+    "brand": "NS Pro",
+    "model": "1150GH",
+    "category": "iron",
+    "year": 2017,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      108,
+      118
+    ],
+    "torqueRangeDeg": [
+      2.3,
+      2.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Heavier 950GH sibling with a lower launch — for players who want more control at a similar smooth feel.",
+    "msrpUSD": 40
+  },
+  {
+    "id": "aerotech-steelfiber-i95",
+    "brand": "Aerotech",
+    "model": "SteelFiber i95",
+    "category": "iron",
+    "year": 2018,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      90,
+      100
+    ],
+    "torqueRangeDeg": [
+      2.6,
+      3.1
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Steel-fiber composite shaft that feels like steel but weighs like graphite — mid launch/spin with vibration-dampening feel.",
+    "msrpUSD": 110
+  },
+  {
+    "id": "aerotech-steelfiber-i110",
+    "brand": "Aerotech",
+    "model": "SteelFiber i110",
+    "category": "iron",
+    "year": 2018,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      105,
+      115
+    ],
+    "torqueRangeDeg": [
+      2.3,
+      2.8
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Heavier SteelFiber build with a lower launch — for faster players who still want the composite's smoother feel.",
+    "msrpUSD": 110
+  },
+  {
+    "id": "aerotech-steelfiber-i80",
+    "brand": "Aerotech",
+    "model": "SteelFiber i80",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R"
+    ],
+    "weightRangeGrams": [
+      75,
+      85
+    ],
+    "torqueRangeDeg": [
+      2.8,
+      3.3
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Lightest SteelFiber build, aimed at players who want a steel-like feel with graphite-level ease of launch.",
+    "msrpUSD": 110
+  },
+  {
+    "id": "aerotech-steelfiber-i125",
+    "brand": "Aerotech",
+    "model": "SteelFiber i125",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "X"
+    ],
+    "weightRangeGrams": [
+      118,
+      128
+    ],
+    "torqueRangeDeg": [
+      2.1,
+      2.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Heaviest, lowest-launching SteelFiber build for fast players who still want the composite's smoother feel under a stouter tip.",
+    "msrpUSD": 110
+  },
+  {
+    "id": "ust-recoil-95",
+    "brand": "UST Mamiya",
+    "model": "Recoil 95",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      88,
+      98
+    ],
+    "torqueRangeDeg": [
+      2.7,
+      3.2
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Graphite-composite iron shaft built for a high launch and smoother feel — popular with players moving away from steel.",
+    "msrpUSD": 90
+  },
+  {
+    "id": "ust-recoil-110",
+    "brand": "UST Mamiya",
+    "model": "Recoil 110",
+    "category": "iron",
+    "year": 2019,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      105,
+      115
+    ],
+    "torqueRangeDeg": [
+      2.4,
+      2.9
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Heavier Recoil build with a mid launch — a steel-to-graphite bridge for players who want less vibration without losing all the weight.",
+    "msrpUSD": 90
+  },
+  {
+    "id": "ust-recoil-125",
+    "brand": "UST Mamiya",
+    "model": "Recoil 125",
+    "category": "iron",
+    "year": 2020,
+    "flexOptions": [
+      "S"
+    ],
+    "weightRangeGrams": [
+      118,
+      128
+    ],
+    "torqueRangeDeg": [
+      2.2,
+      2.7
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "Heaviest Recoil build, for faster players who want a lower flight while keeping the composite's reduced vibration.",
+    "msrpUSD": 90
+  },
+  {
+    "id": "ust-recoil-dart",
+    "brand": "UST Mamiya",
+    "model": "Recoil Dart",
+    "category": "iron",
+    "year": 2021,
+    "flexOptions": [
+      "R"
+    ],
+    "weightRangeGrams": [
+      68,
+      78
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.6
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Ultra-lightweight Recoil variant built for the slowest swing speeds needing maximum ease of launch.",
+    "msrpUSD": 100
+  },
+  {
+    "id": "aldila-rip-shaft",
+    "brand": "Aldila",
+    "model": "RIP",
+    "category": "wood",
+    "year": 2010,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      65,
+      75
+    ],
+    "torqueRangeDeg": [
+      2.8,
+      3.4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "The original RIP — a defining low-launch, low-spin tour shaft of its era, built for fast, aggressive players wanting a boring, penetrating flight.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "aldila-rip-alpha-shaft",
+    "brand": "Aldila",
+    "model": "RIP Alpha",
+    "category": "wood",
+    "year": 2013,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      70
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Lighter take on the original RIP profile — same low-launch, low-spin character at a more swingable weight.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "aldila-tour-blue-shaft",
+    "brand": "Aldila",
+    "model": "Tour Blue",
+    "category": "wood",
+    "year": 2012,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      55,
+      65
+    ],
+    "torqueRangeDeg": [
+      3.6,
+      4.2
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Balanced mid-launch, mid-spin shaft from Aldila's Tour line, aimed at a broad range of moderate swing speeds.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "fujikura-speeder-757-shaft",
+    "brand": "Fujikura",
+    "model": "Speeder 757",
+    "category": "wood",
+    "year": 2011,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      68,
+      76
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.6
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "The pre-Evolution Speeder 757 — a longtime tour favorite for its smooth, predictable mid-launch feel.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "fujikura-speeder-vc-7-2-shaft",
+    "brand": "Fujikura",
+    "model": "Speeder VC 7.2",
+    "category": "wood",
+    "year": 2010,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      58,
+      66
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Classic Speeder VC generation — smooth mid-launch flex favored across a wide range of swing types.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "fujikura-motore-speeder-7-3-shaft",
+    "brand": "Fujikura",
+    "model": "Motore Speeder 7.3",
+    "category": "wood",
+    "year": 2012,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      58,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.5,
+      4.2
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Higher-launching Motore Speeder build, aimed at players wanting more carry without a big spin penalty.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "mitsubishi-diamana-kai-li-shaft",
+    "brand": "Mitsubishi",
+    "model": "Diamana Kai'li",
+    "category": "wood",
+    "year": 2010,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      55,
+      68
+    ],
+    "torqueRangeDeg": [
+      3.5,
+      4.3
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "One of the most-played Diamana profiles of its generation — smooth, balanced mid-launch/mid-spin feel.",
+    "msrpUSD": 300
+  },
+  {
+    "id": "mitsubishi-diamana-whiteboard-shaft",
+    "brand": "Mitsubishi",
+    "model": "Diamana Whiteboard",
+    "category": "wood",
+    "year": 2011,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      65,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Firmer, lower-launching Diamana build for faster players wanting extra stability through impact.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "mitsubishi-fubuki-alpha-shaft",
+    "brand": "Mitsubishi",
+    "model": "Fubuki Alpha",
+    "category": "wood",
+    "year": 2011,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      50,
+      60
+    ],
+    "torqueRangeDeg": [
+      4,
+      4.8
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "Lightweight Fubuki build built for easier launch and effortless swing speed, at some cost to workability.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "graphite-design-tour-ad-mj-shaft",
+    "brand": "Graphite Design",
+    "model": "Tour AD MJ",
+    "category": "wood",
+    "year": 2011,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      60,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.2,
+      3.8
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "low",
+    "description": "Mid-launch, low-spin Tour AD build with the line's signature crisp, tip-stable feel.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "graphite-design-tour-ad-bb-shaft",
+    "brand": "Graphite Design",
+    "model": "Tour AD BB",
+    "category": "wood",
+    "year": 2010,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      65,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Boring, penetrating flight and a firm tip — an early-2010s tour staple for faster, aggressive swings.",
+    "msrpUSD": 350
+  },
+  {
+    "id": "ust-mamiya-proforce-v2-shaft",
+    "brand": "UST Mamiya",
+    "model": "ProForce V2",
+    "category": "wood",
+    "year": 2010,
+    "flexOptions": [
+      "R",
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      58,
+      72
+    ],
+    "torqueRangeDeg": [
+      3.4,
+      4.2
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Widely-played early-2010s tour shaft — balanced mid-launch/mid-spin profile across a broad flex range.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "grafalloy-prolaunch-red-shaft",
+    "brand": "Grafalloy",
+    "model": "ProLaunch Red",
+    "category": "wood",
+    "year": 2011,
+    "flexOptions": [
+      "R",
+      "A"
+    ],
+    "weightRangeGrams": [
+      50,
+      58
+    ],
+    "torqueRangeDeg": [
+      4.2,
+      5
+    ],
+    "launchProfile": "high",
+    "spinProfile": "high",
+    "description": "Lightweight, high-launch shaft built for slower swing speeds needing more carry and an easier flight.",
+    "msrpUSD": 180
+  },
+  {
+    "id": "matrix-ozik-xcon-6-shaft",
+    "brand": "Matrix",
+    "model": "Ozik XCON 6",
+    "category": "wood",
+    "year": 2011,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      62,
+      70
+    ],
+    "torqueRangeDeg": [
+      3.3,
+      3.9
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Balanced Ozik build from Matrix's early-2010s XCON line, playable across a range of moderate swing speeds.",
+    "msrpUSD": 250
+  },
+  {
+    "id": "project-x-hzrdus-yellow-shaft",
+    "brand": "Project X",
+    "model": "HZRDUS Yellow",
+    "category": "wood",
+    "year": 2015,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      65,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "The original HZRDUS Yellow — low-launch, low-spin, and stiff-feeling; the shaft that established the HZRDUS name before the Black/Smoke lines followed.",
+    "msrpUSD": 280
+  },
+  {
+    "id": "true-temper-dynamic-gold-s300-shaft",
+    "brand": "True Temper",
+    "model": "Dynamic Gold S300",
+    "category": "iron",
+    "year": 2010,
+    "flexOptions": [
+      "S"
+    ],
+    "weightRangeGrams": [
+      126,
+      132
+    ],
+    "torqueRangeDeg": [
+      1.8,
+      2.2
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "The definitive tour steel iron shaft, essentially unchanged for decades — heavy, low-launching, and consistent.",
+    "msrpUSD": 40
+  },
+  {
+    "id": "true-temper-dynamic-gold-x100-shaft",
+    "brand": "True Temper",
+    "model": "Dynamic Gold X100",
+    "category": "iron",
+    "year": 2010,
+    "flexOptions": [
+      "X"
+    ],
+    "weightRangeGrams": [
+      130,
+      134
+    ],
+    "torqueRangeDeg": [
+      1.6,
+      2
+    ],
+    "launchProfile": "low",
+    "spinProfile": "mid",
+    "description": "The extra-stiff sibling of Dynamic Gold — for the fastest iron swing speeds wanting maximum control.",
+    "msrpUSD": 40
+  },
+  {
+    "id": "true-temper-project-x-6-0-shaft",
+    "brand": "True Temper",
+    "model": "Project X 6.0",
+    "category": "iron",
+    "year": 2012,
+    "flexOptions": [
+      "S",
+      "X"
+    ],
+    "weightRangeGrams": [
+      120,
+      128
+    ],
+    "torqueRangeDeg": [
+      1.9,
+      2.4
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Stepped-profile steel shaft built for a boring, low-spin trajectory — a longtime tour alternative to Dynamic Gold.",
+    "msrpUSD": 50
+  },
+  {
+    "id": "true-temper-project-x-5-5-shaft",
+    "brand": "True Temper",
+    "model": "Project X 5.5",
+    "category": "iron",
+    "year": 2012,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      110,
+      120
+    ],
+    "torqueRangeDeg": [
+      2.1,
+      2.6
+    ],
+    "launchProfile": "low",
+    "spinProfile": "low",
+    "description": "Lighter Project X flex for moderate swing speeds still wanting the line's low-spin, boring flight.",
+    "msrpUSD": 50
+  },
+  {
+    "id": "nippon-ns-pro-1050gh-shaft",
+    "brand": "Nippon",
+    "model": "NS Pro 1050GH",
+    "category": "iron",
+    "year": 2012,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      98,
+      108
+    ],
+    "torqueRangeDeg": [
+      2.6,
+      3.2
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Lightweight steel sibling to NS Pro's 950GH — smooth, low-vibration feel for moderate swing speeds.",
+    "msrpUSD": 40
+  },
+  {
+    "id": "aerotech-steelfiber-i70-shaft",
+    "brand": "Aerotech",
+    "model": "SteelFiber i70",
+    "category": "iron",
+    "year": 2013,
+    "flexOptions": [
+      "R",
+      "A"
+    ],
+    "weightRangeGrams": [
+      65,
+      75
+    ],
+    "torqueRangeDeg": [
+      3,
+      3.6
+    ],
+    "launchProfile": "high",
+    "spinProfile": "mid",
+    "description": "The lightest SteelFiber build — graphite feel and reduced vibration for slower swing speeds needing more launch.",
+    "msrpUSD": 110
+  },
+  {
+    "id": "kbs-tour-90-shaft",
+    "brand": "KBS",
+    "model": "Tour 90",
+    "category": "iron",
+    "year": 2013,
+    "flexOptions": [
+      "R",
+      "S"
+    ],
+    "weightRangeGrams": [
+      88,
+      96
+    ],
+    "torqueRangeDeg": [
+      2.4,
+      2.9
+    ],
+    "launchProfile": "mid",
+    "spinProfile": "mid",
+    "description": "Lighter KBS Tour build for players wanting the line's smooth mid-launch feel without full steel-shaft weight.",
+    "msrpUSD": 70
+  }
 ]

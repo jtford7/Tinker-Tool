@@ -364,7 +364,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Titleist GT2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2024 Titleist GT2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 649
   },
   {
     "id": "titleist-gt3-driver",
@@ -382,7 +383,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2024 Titleist GT3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2024 Titleist GT3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 649
   },
   {
     "id": "titleist-gt4-driver",
@@ -400,7 +402,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2024 Titleist GT4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2024 Titleist GT4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 649
   },
   {
     "id": "titleist-tsr2-driver",
@@ -419,7 +422,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2023 Titleist TSR2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2023 Titleist TSR2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 599
   },
   {
     "id": "titleist-tsr3-driver",
@@ -437,7 +441,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2023 Titleist TSR3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2023 Titleist TSR3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 599
   },
   {
     "id": "titleist-tsr4-driver",
@@ -455,7 +460,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2023 Titleist TSR4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2023 Titleist TSR4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 599
   },
   {
     "id": "titleist-tsi2-driver",
@@ -474,7 +480,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2020 Titleist TSi2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2020 Titleist TSi2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 499
   },
   {
     "id": "titleist-tsi3-driver",
@@ -492,7 +499,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2020 Titleist TSi3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2020 Titleist TSi3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499
   },
   {
     "id": "titleist-tsi4-driver",
@@ -510,7 +518,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2020 Titleist TSi4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2020 Titleist TSi4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499
   },
   {
     "id": "titleist-ts2-driver",
@@ -529,7 +538,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2019 Titleist TS2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2019 Titleist TS2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 499
   },
   {
     "id": "titleist-ts3-driver",
@@ -547,7 +557,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2019 Titleist TS3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2019 Titleist TS3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499
   },
   {
     "id": "titleist-ts4-driver",
@@ -565,7 +576,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2019 Titleist TS4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2019 Titleist TS4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499
   },
   {
     "id": "titleist-917d2-driver",
@@ -583,7 +595,8 @@
     "launchTendency": "mid",
     "forgiveness": "mid",
     "workability": "mid",
-    "description": "2017 Titleist 917D2 — a moderately forgiving driver with a mid flight and mid spin, moderately shapeable for players who want some control."
+    "description": "2017 Titleist 917D2 — a moderately forgiving driver with a mid flight and mid spin, moderately shapeable for players who want some control.",
+    "msrpUSD": 499
   },
   {
     "id": "titleist-917d3-driver",
@@ -601,7 +614,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2017 Titleist 917D3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2017 Titleist 917D3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499
   },
   {
     "id": "callaway-elyte-driver",
@@ -619,7 +633,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Callaway Elyte — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2024 Callaway Elyte — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 599.99
   },
   {
     "id": "callaway-elyte-triple-diamond-driver",
@@ -637,7 +652,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2024 Callaway Elyte Triple Diamond — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2024 Callaway Elyte Triple Diamond — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 629.99
   },
   {
     "id": "callaway-paradym-ai-smoke-max-driver",
@@ -655,7 +671,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Callaway Paradym Ai Smoke Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2024 Callaway Paradym Ai Smoke Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 599.99
   },
   {
     "id": "callaway-paradym-driver",
@@ -673,7 +690,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2023 Callaway Paradym — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2023 Callaway Paradym — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 599.99
   },
   {
     "id": "callaway-paradym-triple-diamond-driver",
@@ -691,7 +709,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2023 Callaway Paradym Triple Diamond — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2023 Callaway Paradym Triple Diamond — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 649.99
   },
   {
     "id": "callaway-rogue-st-max-driver",
@@ -709,7 +728,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2022 Callaway Rogue ST Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2022 Callaway Rogue ST Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 529.99
   },
   {
     "id": "callaway-rogue-st-ls-driver",
@@ -727,7 +747,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2022 Callaway Rogue ST LS — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2022 Callaway Rogue ST LS — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 529.99
   },
   {
     "id": "callaway-epic-speed-driver",
@@ -745,7 +766,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2021 Callaway Epic Speed — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2021 Callaway Epic Speed — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 529.99
   },
   {
     "id": "callaway-epic-max-driver",
@@ -763,7 +785,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2021 Callaway Epic Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2021 Callaway Epic Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 529.99
   },
   {
     "id": "callaway-mavrik-driver",
@@ -781,7 +804,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2020 Callaway Mavrik — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2020 Callaway Mavrik — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 499.99
   },
   {
     "id": "callaway-mavrik-sub-zero-driver",
@@ -799,7 +823,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2020 Callaway Mavrik Sub Zero — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2020 Callaway Mavrik Sub Zero — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499.99
   },
   {
     "id": "callaway-epic-flash-driver",
@@ -817,7 +842,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2019 Callaway Epic Flash — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2019 Callaway Epic Flash — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 529.99
   },
   {
     "id": "callaway-epic-flash-sz-driver",
@@ -835,7 +861,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2019 Callaway Epic Flash Sub Zero — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2019 Callaway Epic Flash Sub Zero — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 529.99
   },
   {
     "id": "callaway-rogue-driver",
@@ -853,7 +880,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2018 Callaway Rogue — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2018 Callaway Rogue — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 499.99
   },
   {
     "id": "callaway-rogue-sz-driver",
@@ -871,7 +899,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2018 Callaway Rogue Sub Zero — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2018 Callaway Rogue Sub Zero — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499.99
   },
   {
     "id": "callaway-gbb-epic-driver",
@@ -889,7 +918,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2017 Callaway GBB Epic — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2017 Callaway GBB Epic — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 429.99
   },
   {
     "id": "callaway-epic-sub-zero-driver",
@@ -907,7 +937,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2017 Callaway Epic Sub Zero — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2017 Callaway Epic Sub Zero — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499.99
   },
   {
     "id": "ping-g440-driver",
@@ -925,7 +956,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Ping G440 Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2024 Ping G440 Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 599.99
   },
   {
     "id": "ping-g440-lst-driver",
@@ -943,7 +975,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2024 Ping G440 LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2024 Ping G440 LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 599.99
   },
   {
     "id": "ping-g430-max-driver",
@@ -961,7 +994,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2023 Ping G430 Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2023 Ping G430 Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 549.99
   },
   {
     "id": "ping-g430-lst-driver",
@@ -979,7 +1013,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2023 Ping G430 LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2023 Ping G430 LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 549.99
   },
   {
     "id": "ping-g430-sft-driver",
@@ -997,7 +1032,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2023 Ping G430 SFT — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2023 Ping G430 SFT — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 549.99
   },
   {
     "id": "ping-g425-max-driver",
@@ -1015,7 +1051,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2021 Ping G425 Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2021 Ping G425 Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 499.99
   },
   {
     "id": "ping-g425-lst-driver",
@@ -1033,7 +1070,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2021 Ping G425 LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2021 Ping G425 LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 499.99
   },
   {
     "id": "ping-g410-plus-driver",
@@ -1051,7 +1089,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2019 Ping G410 Plus — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2019 Ping G410 Plus — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 499.99
   },
   {
     "id": "ping-g410-sft-driver",
@@ -1069,7 +1108,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2019 Ping G410 SFT — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2019 Ping G410 SFT — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 449.99
   },
   {
     "id": "ping-g400-driver",
@@ -1087,7 +1127,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2017 Ping G400 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2017 Ping G400 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399.99
   },
   {
     "id": "ping-g400-lst-driver",
@@ -1105,7 +1146,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2017 Ping G400 LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2017 Ping G400 LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 399.99
   },
   {
     "id": "ping-g400-sft-driver",
@@ -1123,7 +1165,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2017 Ping G400 SFT — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2017 Ping G400 SFT — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399.99
   },
   {
     "id": "cobra-darkspeed-x-driver",
@@ -1140,7 +1183,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Cobra Darkspeed X — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2024 Cobra Darkspeed X — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 549.99
   },
   {
     "id": "cobra-darkspeed-lst-driver",
@@ -1158,7 +1202,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2024 Cobra Darkspeed LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2024 Cobra Darkspeed LST — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 549.99
   },
   {
     "id": "cobra-aerojet-driver",
@@ -1176,7 +1221,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2023 Cobra Aerojet — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2023 Cobra Aerojet — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 499
   },
   {
     "id": "cobra-ltdx-driver",
@@ -1194,7 +1240,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2022 Cobra LTDx — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2022 Cobra LTDx — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 449.99
   },
   {
     "id": "cobra-radspeed-driver",
@@ -1212,7 +1259,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2021 Cobra Radspeed — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2021 Cobra Radspeed — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 449
   },
   {
     "id": "cobra-speedzone-driver",
@@ -1230,7 +1278,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2019 Cobra Speedzone — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2019 Cobra Speedzone — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399.99
   },
   {
     "id": "cobra-f8-driver",
@@ -1248,7 +1297,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2018 Cobra King F8 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2018 Cobra King F8 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 349.99
   },
   {
     "id": "cobra-f7-driver",
@@ -1266,7 +1316,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2017 Cobra King F7 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2017 Cobra King F7 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 349.99
   },
   {
     "id": "mizuno-st-max-330-driver",
@@ -1284,7 +1335,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Mizuno ST-Max 330 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2024 Mizuno ST-Max 330 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 449.99
   },
   {
     "id": "mizuno-st-max-230-driver",
@@ -1302,7 +1354,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2023 Mizuno ST-Max 230 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2023 Mizuno ST-Max 230 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 449.99
   },
   {
     "id": "mizuno-st-z-230-driver",
@@ -1319,7 +1372,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2022 Mizuno ST-Z 230 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2022 Mizuno ST-Z 230 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 449.99
   },
   {
     "id": "mizuno-st-x-220-driver",
@@ -1337,7 +1391,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2020 Mizuno ST-X 220 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2020 Mizuno ST-X 220 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 429.99
   },
   {
     "id": "mizuno-st200-driver",
@@ -1354,7 +1409,8 @@
     "launchTendency": "mid",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2020 Mizuno ST200 — a moderately forgiving driver with a mid flight and low spin, shapeable for players who like to work the ball."
+    "description": "2020 Mizuno ST200 — a moderately forgiving driver with a mid flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 399.99
   },
   {
     "id": "mizuno-st190-driver",
@@ -1372,7 +1428,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2018 Mizuno ST190 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2018 Mizuno ST190 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399.99
   },
   {
     "id": "mizuno-st180-driver",
@@ -1389,7 +1446,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2018 Mizuno ST180 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2018 Mizuno ST180 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 399.99
   },
   {
     "id": "srixon-zx5-mk3-driver",
@@ -1407,7 +1465,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "mid",
-    "description": "2024 Srixon ZX5 Mk III — a max-forgiveness, game-improvement driver with a mid flight and mid spin, moderately shapeable for players who want some control."
+    "description": "2024 Srixon ZX5 Mk III — a max-forgiveness, game-improvement driver with a mid flight and mid spin, moderately shapeable for players who want some control.",
+    "msrpUSD": 449.99
   },
   {
     "id": "srixon-zx7-mk2-driver",
@@ -1425,7 +1484,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2022 Srixon ZX7 Mk II — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2022 Srixon ZX7 Mk II — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 449.99
   },
   {
     "id": "srixon-zx5-mk2-driver",
@@ -1443,7 +1503,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "mid",
-    "description": "2022 Srixon ZX5 Mk II — a max-forgiveness, game-improvement driver with a mid flight and mid spin, moderately shapeable for players who want some control."
+    "description": "2022 Srixon ZX5 Mk II — a max-forgiveness, game-improvement driver with a mid flight and mid spin, moderately shapeable for players who want some control.",
+    "msrpUSD": 429.99
   },
   {
     "id": "srixon-zx5-driver",
@@ -1461,7 +1522,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "mid",
-    "description": "2020 Srixon ZX5 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, moderately shapeable for players who want some control."
+    "description": "2020 Srixon ZX5 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, moderately shapeable for players who want some control.",
+    "msrpUSD": 399.99
   },
   {
     "id": "srixon-zx7-driver",
@@ -1479,7 +1541,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2020 Srixon ZX7 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2020 Srixon ZX7 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 399.99
   },
   {
     "id": "srixon-z785-driver",
@@ -1496,7 +1559,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2019 Srixon Z785 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2019 Srixon Z785 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 399.99
   },
   {
     "id": "srixon-z585-driver",
@@ -1514,7 +1578,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2019 Srixon Z585 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2019 Srixon Z585 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 349.99
   },
   {
     "id": "srixon-z765-driver",
@@ -1531,7 +1596,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2017 Srixon Z765 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2017 Srixon Z765 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 349.99
   },
   {
     "id": "srixon-z565-driver",
@@ -1549,7 +1615,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2017 Srixon Z565 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2017 Srixon Z565 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 329.99
   },
   {
     "id": "pxg-0311-gen6-driver",
@@ -1566,7 +1633,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 PXG 0311 Gen6 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2024 PXG 0311 Gen6 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 499.99
   },
   {
     "id": "pxg-0811-gen5-driver",
@@ -1583,7 +1651,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2022 PXG 0811 Gen5 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2022 PXG 0811 Gen5 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 499
   },
   {
     "id": "pxg-0811-gen4-driver",
@@ -1600,7 +1669,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2021 PXG 0811 Gen4 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2021 PXG 0811 Gen4 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399
   },
   {
     "id": "pxg-0811x-gen3-driver",
@@ -1617,7 +1687,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2020 PXG 0811X Gen3 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2020 PXG 0811X Gen3 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399
   },
   {
     "id": "pxg-0811x-gen2-driver",
@@ -1634,7 +1705,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2019 PXG 0811X Gen2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2019 PXG 0811X Gen2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399
   },
   {
     "id": "pxg-0811x-driver",
@@ -1651,7 +1723,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2017 PXG 0811X — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2017 PXG 0811X — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 349
   },
   {
     "id": "honma-tr23-390-driver",
@@ -1668,7 +1741,8 @@
     "launchTendency": "mid",
     "forgiveness": "mid",
     "workability": "mid",
-    "description": "2023 Honma TR23 390 — a moderately forgiving driver with a mid flight and mid spin, moderately shapeable for players who want some control."
+    "description": "2023 Honma TR23 390 — a moderately forgiving driver with a mid flight and mid spin, moderately shapeable for players who want some control.",
+    "msrpUSD": 699
   },
   {
     "id": "honma-tr20-driver",
@@ -1685,7 +1759,8 @@
     "launchTendency": "mid",
     "forgiveness": "mid",
     "workability": "mid",
-    "description": "2020 Honma TR20 — a moderately forgiving driver with a mid flight and mid spin, moderately shapeable for players who want some control."
+    "description": "2020 Honma TR20 — a moderately forgiving driver with a mid flight and mid spin, moderately shapeable for players who want some control.",
+    "msrpUSD": 599
   },
   {
     "id": "wilson-dynapower-driver",
@@ -1703,7 +1778,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2023 Wilson Dynapower — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2023 Wilson Dynapower — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399.99
   },
   {
     "id": "wilson-d9-driver",
@@ -1721,7 +1797,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2020 Wilson D9 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2020 Wilson D9 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 349.99
   },
   {
     "id": "wilson-d7-driver",
@@ -1739,7 +1816,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2017 Wilson D7 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2017 Wilson D7 — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 299.99
   },
   {
     "id": "tour-edge-exotics-e12-driver",
@@ -1757,7 +1835,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Tour Edge Exotics E12 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2024 Tour Edge Exotics E12 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 449.99
   },
   {
     "id": "tour-edge-exotics-e10-driver",
@@ -1775,7 +1854,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2022 Tour Edge Exotics E10 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2022 Tour Edge Exotics E10 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 399.99
   },
   {
     "id": "tour-edge-exotics-c721-driver",
@@ -1792,7 +1872,8 @@
     "launchTendency": "mid",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2021 Tour Edge Exotics C721 — a moderately forgiving driver with a mid flight and low spin, shapeable for players who like to work the ball."
+    "description": "2021 Tour Edge Exotics C721 — a moderately forgiving driver with a mid flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 349.99
   },
   {
     "id": "tour-edge-exotics-exs-driver",
@@ -1810,7 +1891,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2019 Tour Edge Exotics EXS — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2019 Tour Edge Exotics EXS — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 329.99
   },
   {
     "id": "tm-qi35-3w",
@@ -2008,7 +2090,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Titleist GT2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Titleist GT2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 399
   },
   {
     "id": "titleist-gt3-3w",
@@ -2024,7 +2107,8 @@
     "spinTendency": "low",
     "launchTendency": "low",
     "forgiveness": "mid",
-    "description": "2024 Titleist GT3 — a moderately forgiving fairway wood with a lower, more penetrating flight and low spin, moderately shapeable."
+    "description": "2024 Titleist GT3 — a moderately forgiving fairway wood with a lower, more penetrating flight and low spin, moderately shapeable.",
+    "msrpUSD": 399
   },
   {
     "id": "titleist-tsr2-3w",
@@ -2042,7 +2126,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2023 Titleist TSR2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2023 Titleist TSR2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 349
   },
   {
     "id": "titleist-tsr3-3w",
@@ -2058,7 +2143,8 @@
     "spinTendency": "low",
     "launchTendency": "low",
     "forgiveness": "mid",
-    "description": "2023 Titleist TSR3 — a moderately forgiving fairway wood with a lower, more penetrating flight and low spin, moderately shapeable."
+    "description": "2023 Titleist TSR3 — a moderately forgiving fairway wood with a lower, more penetrating flight and low spin, moderately shapeable.",
+    "msrpUSD": 349
   },
   {
     "id": "titleist-tsi2-3w",
@@ -2076,7 +2162,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2020 Titleist TSi2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2020 Titleist TSi2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299
   },
   {
     "id": "titleist-ts2-3w",
@@ -2094,7 +2181,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2019 Titleist TS2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2019 Titleist TS2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299
   },
   {
     "id": "titleist-917f2-3w",
@@ -2112,7 +2200,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2017 Titleist 917F2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2017 Titleist 917F2 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249
   },
   {
     "id": "callaway-elyte-3w",
@@ -2129,7 +2218,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Callaway Elyte — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Callaway Elyte — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299.99
   },
   {
     "id": "callaway-paradym-3w",
@@ -2146,7 +2236,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2023 Callaway Paradym — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2023 Callaway Paradym — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299.99
   },
   {
     "id": "callaway-rogue-st-3w",
@@ -2163,7 +2254,8 @@
     "spinTendency": "high",
     "launchTendency": "high",
     "forgiveness": "high",
-    "description": "2022 Callaway Rogue ST Max — a max-forgiveness, game-improvement fairway wood with a higher, easier-to-launch flight and higher spin for more carry/height, moderately shapeable."
+    "description": "2022 Callaway Rogue ST Max — a max-forgiveness, game-improvement fairway wood with a higher, easier-to-launch flight and higher spin for more carry/height, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "callaway-epic-speed-3w",
@@ -2180,7 +2272,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2021 Callaway Epic Speed — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2021 Callaway Epic Speed — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "callaway-mavrik-3w",
@@ -2197,7 +2290,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2020 Callaway Mavrik — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2020 Callaway Mavrik — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "callaway-epic-flash-3w",
@@ -2214,7 +2308,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2019 Callaway Epic Flash — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2019 Callaway Epic Flash — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249.99
   },
   {
     "id": "callaway-rogue-3w",
@@ -2231,7 +2326,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2018 Callaway Rogue — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2018 Callaway Rogue — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 229.99
   },
   {
     "id": "callaway-epic-3w",
@@ -2248,7 +2344,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2017 Callaway GBB Epic — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2017 Callaway GBB Epic — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 229.99
   },
   {
     "id": "ping-g440-3w",
@@ -2265,7 +2362,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Ping G440 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Ping G440 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 549.99
   },
   {
     "id": "ping-g430-3w",
@@ -2282,7 +2380,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2022 Ping G430 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2022 Ping G430 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 347
   },
   {
     "id": "ping-g425-3w",
@@ -2299,7 +2398,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2021 Ping G425 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2021 Ping G425 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 349.99
   },
   {
     "id": "ping-g410-3w",
@@ -2316,7 +2416,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2019 Ping G410 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2019 Ping G410 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299.99
   },
   {
     "id": "ping-g400-3w",
@@ -2333,7 +2434,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2017 Ping G400 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2017 Ping G400 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "cobra-darkspeed-x-3w",
@@ -2349,7 +2451,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Cobra Darkspeed X — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Cobra Darkspeed X — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299.99
   },
   {
     "id": "cobra-aerojet-3w",
@@ -2366,7 +2469,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2023 Cobra Aerojet — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2023 Cobra Aerojet — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "cobra-ltdx-3w",
@@ -2383,7 +2487,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2022 Cobra LTDx — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2022 Cobra LTDx — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "cobra-radspeed-3w",
@@ -2400,7 +2505,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2021 Cobra Radspeed — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2021 Cobra Radspeed — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249.99
   },
   {
     "id": "cobra-speedzone-3w",
@@ -2417,7 +2523,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2019 Cobra Speedzone — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2019 Cobra Speedzone — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249.99
   },
   {
     "id": "cobra-f8-3w",
@@ -2434,7 +2541,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2018 Cobra King F8 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2018 Cobra King F8 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 219.99
   },
   {
     "id": "cobra-f7-3w",
@@ -2451,7 +2559,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2017 Cobra King F7 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2017 Cobra King F7 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 219.99
   },
   {
     "id": "mizuno-st-max-330-3w",
@@ -2468,7 +2577,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Mizuno ST-Max 330 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Mizuno ST-Max 330 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "mizuno-st-max-230-3w",
@@ -2485,7 +2595,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2023 Mizuno ST-Max 230 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2023 Mizuno ST-Max 230 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "mizuno-st200-3w",
@@ -2502,7 +2613,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2020 Mizuno ST200 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2020 Mizuno ST200 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249.99
   },
   {
     "id": "mizuno-st190-3w",
@@ -2519,7 +2631,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2018 Mizuno ST190 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2018 Mizuno ST190 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249.99
   },
   {
     "id": "srixon-zx5-mk3-3w",
@@ -2536,7 +2649,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Srixon ZX5 Mk III — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Srixon ZX5 Mk III — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "srixon-zx5-mk2-3w",
@@ -2553,7 +2667,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2022 Srixon ZX5 Mk II — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2022 Srixon ZX5 Mk II — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 259.99
   },
   {
     "id": "srixon-zx5-3w",
@@ -2570,7 +2685,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2020 Srixon ZX5 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2020 Srixon ZX5 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249.99
   },
   {
     "id": "srixon-z785-3w",
@@ -2586,7 +2702,8 @@
     "spinTendency": "low",
     "launchTendency": "low",
     "forgiveness": "mid",
-    "description": "2019 Srixon Z785 — a moderately forgiving fairway wood with a lower, more penetrating flight and low spin, moderately shapeable."
+    "description": "2019 Srixon Z785 — a moderately forgiving fairway wood with a lower, more penetrating flight and low spin, moderately shapeable.",
+    "msrpUSD": 229.99
   },
   {
     "id": "srixon-z765-3w",
@@ -2602,7 +2719,8 @@
     "spinTendency": "low",
     "launchTendency": "low",
     "forgiveness": "mid",
-    "description": "2017 Srixon Z765 — a moderately forgiving fairway wood with a lower, more penetrating flight and low spin, moderately shapeable."
+    "description": "2017 Srixon Z765 — a moderately forgiving fairway wood with a lower, more penetrating flight and low spin, moderately shapeable.",
+    "msrpUSD": 219.99
   },
   {
     "id": "pxg-0341-3w",
@@ -2618,7 +2736,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 PXG 0341 X Gen6 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 PXG 0341 X Gen6 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 399
   },
   {
     "id": "tour-edge-exotics-e12-3w",
@@ -2635,7 +2754,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Tour Edge Exotics E12 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Tour Edge Exotics E12 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299.99
   },
   {
     "id": "tour-edge-exotics-e10-3w",
@@ -2652,7 +2772,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2022 Tour Edge Exotics E10 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable."
+    "description": "2022 Tour Edge Exotics E10 — a max-forgiveness, game-improvement fairway wood with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "tm-qi35-hybrid",
@@ -2822,7 +2943,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Titleist GT2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Titleist GT2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299
   },
   {
     "id": "titleist-tsr2-hybrid",
@@ -2840,7 +2962,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2023 Titleist TSR2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2023 Titleist TSR2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279
   },
   {
     "id": "titleist-tsi2-hybrid",
@@ -2858,7 +2981,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2020 Titleist TSi2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2020 Titleist TSi2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249
   },
   {
     "id": "titleist-ts2-hybrid",
@@ -2876,7 +3000,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2019 Titleist TS2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2019 Titleist TS2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249
   },
   {
     "id": "titleist-816h2-hybrid",
@@ -2893,7 +3018,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2017 Titleist 816H2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2017 Titleist 816H2 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 219
   },
   {
     "id": "callaway-elyte-hybrid",
@@ -2910,7 +3036,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Callaway Elyte — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Callaway Elyte — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "callaway-paradym-hybrid",
@@ -2927,7 +3054,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2023 Callaway Paradym — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2023 Callaway Paradym — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "callaway-rogue-st-hybrid",
@@ -2944,7 +3072,8 @@
     "spinTendency": "high",
     "launchTendency": "high",
     "forgiveness": "high",
-    "description": "2022 Callaway Rogue ST Max — a max-forgiveness, game-improvement hybrid with a higher, easier-to-launch flight and higher spin for more carry/height, moderately shapeable."
+    "description": "2022 Callaway Rogue ST Max — a max-forgiveness, game-improvement hybrid with a higher, easier-to-launch flight and higher spin for more carry/height, moderately shapeable.",
+    "msrpUSD": 259.99
   },
   {
     "id": "callaway-mavrik-hybrid",
@@ -2961,7 +3090,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2020 Callaway Mavrik — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2020 Callaway Mavrik — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249.99
   },
   {
     "id": "callaway-rogue-hybrid",
@@ -2978,7 +3108,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2018 Callaway Rogue — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2018 Callaway Rogue — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 229.99
   },
   {
     "id": "callaway-epic-hybrid",
@@ -2995,7 +3126,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2017 Callaway GBB Epic — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2017 Callaway GBB Epic — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 229.99
   },
   {
     "id": "ping-g440-hybrid",
@@ -3014,7 +3146,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Ping G440 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Ping G440 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 324.99
   },
   {
     "id": "ping-g430-hybrid",
@@ -3033,7 +3166,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2022 Ping G430 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2022 Ping G430 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 335
   },
   {
     "id": "ping-g425-hybrid",
@@ -3052,7 +3186,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2021 Ping G425 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2021 Ping G425 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 299.99
   },
   {
     "id": "ping-g410-hybrid",
@@ -3070,7 +3205,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2019 Ping G410 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2019 Ping G410 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 259.99
   },
   {
     "id": "ping-g400-hybrid",
@@ -3088,7 +3224,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2017 Ping G400 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2017 Ping G400 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 239.99
   },
   {
     "id": "cobra-darkspeed-x-hybrid",
@@ -3105,7 +3242,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Cobra Darkspeed X — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Cobra Darkspeed X — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 279.99
   },
   {
     "id": "cobra-aerojet-hybrid",
@@ -3122,7 +3260,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2023 Cobra Aerojet — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2023 Cobra Aerojet — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 259.99
   },
   {
     "id": "cobra-ltdx-hybrid",
@@ -3139,7 +3278,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2022 Cobra LTDx — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2022 Cobra LTDx — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 249.99
   },
   {
     "id": "cobra-radspeed-hybrid",
@@ -3156,7 +3296,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2021 Cobra Radspeed — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2021 Cobra Radspeed — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 229.99
   },
   {
     "id": "mizuno-st-max-hybrid",
@@ -3174,7 +3315,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Mizuno ST-Max — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Mizuno ST-Max — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 259.99
   },
   {
     "id": "mizuno-cljz-hybrid",
@@ -3191,7 +3333,8 @@
     "spinTendency": "mid",
     "launchTendency": "high",
     "forgiveness": "high",
-    "description": "2021 Mizuno CLK — a max-forgiveness, game-improvement hybrid with a higher, easier-to-launch flight and mid spin, moderately shapeable."
+    "description": "2021 Mizuno CLK — a max-forgiveness, game-improvement hybrid with a higher, easier-to-launch flight and mid spin, moderately shapeable.",
+    "msrpUSD": 239.99
   },
   {
     "id": "srixon-zx-hybrid",
@@ -3208,7 +3351,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2024 Srixon ZX — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2024 Srixon ZX — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 259.99
   },
   {
     "id": "srixon-zh85-hybrid",
@@ -3225,7 +3369,8 @@
     "spinTendency": "mid",
     "launchTendency": "mid",
     "forgiveness": "high",
-    "description": "2020 Srixon ZH85 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable."
+    "description": "2020 Srixon ZH85 — a max-forgiveness, game-improvement hybrid with a mid flight and mid spin, moderately shapeable.",
+    "msrpUSD": 229.99
   },
   {
     "id": "tm-p770-2025",
@@ -3420,7 +3565,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2025 Titleist T100 (2025) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2025 Titleist T100 (2025) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 215
   },
   {
     "id": "titleist-t200-2025",
@@ -3433,7 +3579,8 @@
     "forgiveness": "high",
     "spinTendency": "mid",
     "launchTendency": "high",
-    "description": "2025 Titleist T200 (2025) — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2025 Titleist T200 (2025) — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 215
   },
   {
     "id": "titleist-t350-2025",
@@ -3446,7 +3593,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2025 Titleist T350 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2025 Titleist T350 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 215
   },
   {
     "id": "titleist-t100-2023",
@@ -3459,7 +3607,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2023 Titleist T100 (2023) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2023 Titleist T100 (2023) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 200
   },
   {
     "id": "titleist-t200-2023",
@@ -3472,7 +3621,8 @@
     "forgiveness": "high",
     "spinTendency": "mid",
     "launchTendency": "high",
-    "description": "2023 Titleist T200 (2023) — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2023 Titleist T200 (2023) — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 200
   },
   {
     "id": "titleist-t100-2021",
@@ -3485,7 +3635,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2021 Titleist T100 (2021) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2021 Titleist T100 (2021) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 190
   },
   {
     "id": "titleist-t200-2021",
@@ -3498,7 +3649,8 @@
     "forgiveness": "high",
     "spinTendency": "mid",
     "launchTendency": "high",
-    "description": "2021 Titleist T200 (2021) — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2021 Titleist T200 (2021) — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 190
   },
   {
     "id": "titleist-t100-2019",
@@ -3511,7 +3663,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2019 Titleist T100 (2019) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Titleist T100 (2019) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 175
   },
   {
     "id": "titleist-t200-2019",
@@ -3524,7 +3677,8 @@
     "forgiveness": "high",
     "spinTendency": "mid",
     "launchTendency": "high",
-    "description": "2019 Titleist T200 (2019) — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2019 Titleist T200 (2019) — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 175
   },
   {
     "id": "titleist-t300-2019",
@@ -3537,7 +3691,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2019 Titleist T300 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2019 Titleist T300 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 175
   },
   {
     "id": "titleist-t400-2019",
@@ -3550,7 +3705,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2019 Titleist T400 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2019 Titleist T400 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 175
   },
   {
     "id": "titleist-620cb",
@@ -3563,7 +3719,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "low",
-    "description": "2019 Titleist 620 CB — an iron running mid spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Titleist 620 CB — an iron running mid spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 190
   },
   {
     "id": "titleist-620mb",
@@ -3576,7 +3733,8 @@
     "forgiveness": "low",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "2019 Titleist 620 MB — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Titleist 620 MB — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 190
   },
   {
     "id": "titleist-718ap2",
@@ -3589,7 +3747,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2017 Titleist 718 AP2 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2017 Titleist 718 AP2 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 175
   },
   {
     "id": "titleist-718ap1",
@@ -3602,7 +3761,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2017 Titleist 718 AP1 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2017 Titleist 718 AP1 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 160
   },
   {
     "id": "titleist-718ap3",
@@ -3615,7 +3775,8 @@
     "forgiveness": "high",
     "spinTendency": "mid",
     "launchTendency": "high",
-    "description": "2017 Titleist 718 AP3 — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2017 Titleist 718 AP3 — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 160
   },
   {
     "id": "titleist-718cb",
@@ -3628,7 +3789,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "low",
-    "description": "2017 Titleist 718 CB — an iron running mid spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2017 Titleist 718 CB — an iron running mid spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 175
   },
   {
     "id": "titleist-718mb",
@@ -3641,7 +3803,8 @@
     "forgiveness": "low",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "2017 Titleist 718 MB — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2017 Titleist 718 MB — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 175
   },
   {
     "id": "callaway-apex-cb-2024",
@@ -3654,7 +3817,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2024 Callaway Apex CB — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2024 Callaway Apex CB — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 200
   },
   {
     "id": "callaway-elyte-iron",
@@ -3667,7 +3831,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2024 Callaway Elyte — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2024 Callaway Elyte — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 167
   },
   {
     "id": "callaway-apex-2023",
@@ -3680,7 +3845,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2023 Callaway Apex (2023) — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2023 Callaway Apex (2023) — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 185
   },
   {
     "id": "callaway-paradym-ai-smoke-iron",
@@ -3693,7 +3859,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2024 Callaway Paradym Ai Smoke — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2024 Callaway Paradym Ai Smoke — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 175
   },
   {
     "id": "callaway-apex-2021",
@@ -3706,7 +3873,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2021 Callaway Apex (2021) — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2021 Callaway Apex (2021) — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 175
   },
   {
     "id": "callaway-apex-pro-2021",
@@ -3719,7 +3887,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2021 Callaway Apex Pro (2021) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2021 Callaway Apex Pro (2021) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 175
   },
   {
     "id": "callaway-mavrik-iron",
@@ -3732,7 +3901,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2020 Callaway Mavrik — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2020 Callaway Mavrik — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 114
   },
   {
     "id": "callaway-mavrik-pro-iron",
@@ -3745,7 +3915,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2020 Callaway Mavrik Pro — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2020 Callaway Mavrik Pro — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 160
   },
   {
     "id": "callaway-apex-2019",
@@ -3758,7 +3929,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2019 Callaway Apex (2019) — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2019 Callaway Apex (2019) — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 150
   },
   {
     "id": "callaway-apex-pro-2019",
@@ -3771,7 +3943,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2019 Callaway Apex Pro (2019) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Callaway Apex Pro (2019) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 160
   },
   {
     "id": "callaway-rogue-iron",
@@ -3784,7 +3957,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2018 Callaway Rogue — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2018 Callaway Rogue — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 112
   },
   {
     "id": "callaway-rogue-pro-iron",
@@ -3797,7 +3971,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2018 Callaway Rogue Pro — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2018 Callaway Rogue Pro — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 125
   },
   {
     "id": "callaway-apex-cf16-iron",
@@ -3810,7 +3985,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2017 Callaway Apex CF16 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2017 Callaway Apex CF16 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 150
   },
   {
     "id": "ping-i530",
@@ -3823,7 +3999,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2024 Ping i530 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2024 Ping i530 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 180
   },
   {
     "id": "ping-g440-iron",
@@ -3836,7 +4013,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2024 Ping G440 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2024 Ping G440 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 143
   },
   {
     "id": "ping-i230",
@@ -3849,7 +4027,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2023 Ping i230 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2023 Ping i230 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 187.5
   },
   {
     "id": "ping-i525",
@@ -3862,7 +4041,8 @@
     "forgiveness": "high",
     "spinTendency": "mid",
     "launchTendency": "high",
-    "description": "2022 Ping i525 — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2022 Ping i525 — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 165
   },
   {
     "id": "ping-i210-2021",
@@ -3875,7 +4055,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2021 Ping i210 (2021) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2021 Ping i210 (2021) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 137.5
   },
   {
     "id": "ping-i59",
@@ -3888,7 +4069,8 @@
     "forgiveness": "low",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "2021 Ping i59 — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2021 Ping i59 — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 185
   },
   {
     "id": "ping-i500",
@@ -3901,7 +4083,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2019 Ping i500 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Ping i500 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 150
   },
   {
     "id": "ping-iblade",
@@ -3914,7 +4097,8 @@
     "forgiveness": "low",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "2019 Ping iBlade — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Ping iBlade — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 175
   },
   {
     "id": "ping-i210-2018",
@@ -3927,7 +4111,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2018 Ping i210 (2018) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2018 Ping i210 (2018) — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 137.5
   },
   {
     "id": "ping-i200",
@@ -3940,7 +4125,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2017 Ping i200 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2017 Ping i200 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 135
   },
   {
     "id": "ping-g400-iron",
@@ -3953,7 +4139,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2017 Ping G400 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2017 Ping G400 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 115
   },
   {
     "id": "mizuno-pro-241",
@@ -3966,7 +4153,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2024 Mizuno Pro 241 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2024 Mizuno Pro 241 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 200
   },
   {
     "id": "mizuno-pro-341",
@@ -3979,7 +4167,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2024 Mizuno Pro 341 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2024 Mizuno Pro 341 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 210
   },
   {
     "id": "mizuno-jpx925-hot-metal",
@@ -3992,7 +4181,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2024 Mizuno JPX925 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2024 Mizuno JPX925 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 143
   },
   {
     "id": "mizuno-pro-223",
@@ -4005,7 +4195,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2023 Mizuno Pro 223 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2023 Mizuno Pro 223 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 190
   },
   {
     "id": "mizuno-jpx923-forged",
@@ -4018,7 +4209,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2022 Mizuno JPX923 Forged — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2022 Mizuno JPX923 Forged — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 160
   },
   {
     "id": "mizuno-jpx923-hot-metal",
@@ -4031,7 +4223,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2022 Mizuno JPX923 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2022 Mizuno JPX923 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 130
   },
   {
     "id": "mizuno-pro-221",
@@ -4044,7 +4237,8 @@
     "forgiveness": "low",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "2021 Mizuno Pro 221 — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2021 Mizuno Pro 221 — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 175
   },
   {
     "id": "mizuno-jpx921-forged",
@@ -4057,7 +4251,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2020 Mizuno JPX921 Forged — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2020 Mizuno JPX921 Forged — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 150
   },
   {
     "id": "mizuno-jpx921-hot-metal",
@@ -4070,7 +4265,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2020 Mizuno JPX921 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2020 Mizuno JPX921 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 120
   },
   {
     "id": "mizuno-jpx921-sel",
@@ -4083,7 +4279,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2020 Mizuno JPX921 SEL — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2020 Mizuno JPX921 SEL — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 140
   },
   {
     "id": "mizuno-jpx919-forged",
@@ -4096,7 +4293,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2019 Mizuno JPX919 Forged — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2019 Mizuno JPX919 Forged — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 140
   },
   {
     "id": "mizuno-jpx919-hot-metal",
@@ -4109,7 +4307,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2019 Mizuno JPX919 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2019 Mizuno JPX919 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 115
   },
   {
     "id": "mizuno-mp18",
@@ -4122,7 +4321,8 @@
     "forgiveness": "low",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "2018 Mizuno MP-18 — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2018 Mizuno MP-18 — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 160
   },
   {
     "id": "mizuno-jpx900-forged",
@@ -4135,7 +4335,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2017 Mizuno JPX900 Forged — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2017 Mizuno JPX900 Forged — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 125
   },
   {
     "id": "mizuno-jpx900-hot-metal",
@@ -4148,7 +4349,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2017 Mizuno JPX900 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2017 Mizuno JPX900 Hot Metal — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 105
   },
   {
     "id": "srixon-zx7-mk2",
@@ -4161,7 +4363,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2024 Srixon ZX7 Mk II — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2024 Srixon ZX7 Mk II — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 160
   },
   {
     "id": "srixon-zx5-mk2-iron",
@@ -4174,7 +4377,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2022 Srixon ZX5 Mk II — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2022 Srixon ZX5 Mk II — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 130
   },
   {
     "id": "srixon-zx7-iron",
@@ -4187,7 +4391,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2020 Srixon ZX7 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2020 Srixon ZX7 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 140
   },
   {
     "id": "srixon-zx5-iron",
@@ -4200,7 +4405,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2020 Srixon ZX5 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2020 Srixon ZX5 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 115
   },
   {
     "id": "srixon-z765-iron",
@@ -4213,7 +4419,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2017 Srixon Z 765 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2017 Srixon Z 765 — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 120
   },
   {
     "id": "srixon-z565-iron",
@@ -4226,7 +4433,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2017 Srixon Z 565 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2017 Srixon Z 565 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 105
   },
   {
     "id": "cobra-king-tec-x-iron",
@@ -4239,7 +4447,8 @@
     "forgiveness": "high",
     "spinTendency": "mid",
     "launchTendency": "high",
-    "description": "2024 Cobra King Tec X — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2024 Cobra King Tec X — an iron running mid spin, a higher, easier-to-launch flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 150
   },
   {
     "id": "cobra-king-tour-iron",
@@ -4252,7 +4461,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2023 Cobra King Tour — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2023 Cobra King Tour — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 160
   },
   {
     "id": "cobra-king-ltdx-iron",
@@ -4265,7 +4475,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2022 Cobra King LTDx — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2022 Cobra King LTDx — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 130
   },
   {
     "id": "cobra-king-radspeed-iron",
@@ -4278,7 +4489,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2021 Cobra King Radspeed — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2021 Cobra King Radspeed — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 115
   },
   {
     "id": "cobra-king-speedzone-iron",
@@ -4291,7 +4503,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2019 Cobra King Speedzone — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2019 Cobra King Speedzone — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 110
   },
   {
     "id": "cobra-king-forged-tec-iron",
@@ -4304,7 +4517,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2018 Cobra King Forged Tec — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2018 Cobra King Forged Tec — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 125
   },
   {
     "id": "pxg-0311-p-gen6-iron",
@@ -4317,7 +4531,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2024 PXG 0311 P Gen6 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2024 PXG 0311 P Gen6 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 275
   },
   {
     "id": "pxg-0311-gen5-iron",
@@ -4330,7 +4545,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2022 PXG 0311 Gen5 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2022 PXG 0311 Gen5 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 349
   },
   {
     "id": "pxg-0311-gen4-iron",
@@ -4343,7 +4559,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2021 PXG 0311 Gen4 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2021 PXG 0311 Gen4 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 225
   },
   {
     "id": "pxg-0311-gen3-iron",
@@ -4356,7 +4573,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2020 PXG 0311 Gen3 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2020 PXG 0311 Gen3 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 200
   },
   {
     "id": "pxg-0311-gen2-iron",
@@ -4369,7 +4587,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2019 PXG 0311 Gen2 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2019 PXG 0311 Gen2 — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 400
   },
   {
     "id": "pxg-0311p-iron",
@@ -4382,7 +4601,8 @@
     "forgiveness": "low",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "2018 PXG 0311P — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2018 PXG 0311P — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 350
   },
   {
     "id": "pxg-0311t-iron",
@@ -4395,7 +4615,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2017 PXG 0311T — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2017 PXG 0311T — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 350
   },
   {
     "id": "miura-cb-2007",
@@ -4408,7 +4629,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "low",
-    "description": "2023 Miura CB-2007 — an iron running mid spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2023 Miura CB-2007 — an iron running mid spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 300
   },
   {
     "id": "honma-tr23-p-iron",
@@ -4421,7 +4643,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2023 Honma TR23 P — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2023 Honma TR23 P — an iron running mid spin, a mid flight — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 300
   },
   {
     "id": "wilson-staff-model-cb-iron",
@@ -4434,7 +4657,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "2023 Wilson Staff Model CB — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control."
+    "description": "2023 Wilson Staff Model CB — an iron running mid spin, a mid flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 150
   },
   {
     "id": "wilson-staff-model-iron",
@@ -4447,7 +4671,8 @@
     "forgiveness": "low",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "2020 Wilson Staff Model — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control."
+    "description": "2020 Wilson Staff Model — an iron running low spin, a lower, more penetrating flight — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 130
   },
   {
     "id": "wilson-d9-iron",
@@ -4460,7 +4685,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2021 Wilson D9 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2021 Wilson D9 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 100
   },
   {
     "id": "wilson-d7-iron",
@@ -4473,7 +4699,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "2019 Wilson D7 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2019 Wilson D7 — an iron running higher spin for more carry/height, a higher, easier-to-launch flight — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 90
   },
   {
     "id": "titleist-vokey-sm10",
@@ -4494,7 +4721,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2024 Titleist Vokey SM10 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2024 Titleist Vokey SM10 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 169.99
   },
   {
     "id": "titleist-vokey-sm9",
@@ -4515,7 +4743,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2021 Titleist Vokey SM9 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2021 Titleist Vokey SM9 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 179
   },
   {
     "id": "titleist-vokey-sm8",
@@ -4536,7 +4765,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2019 Titleist Vokey SM8 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Titleist Vokey SM8 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 169
   },
   {
     "id": "titleist-vokey-sm7",
@@ -4557,7 +4787,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2018 Titleist Vokey SM7 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2018 Titleist Vokey SM7 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 159
   },
   {
     "id": "titleist-vokey-sm6",
@@ -4578,7 +4809,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2017 Titleist Vokey SM6 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2017 Titleist Vokey SM6 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 169
   },
   {
     "id": "cleveland-rtx-6-zipcore",
@@ -4599,7 +4831,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2024 Cleveland RTX 6 ZipCore — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2024 Cleveland RTX 6 ZipCore — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 169.99
   },
   {
     "id": "cleveland-cbx-zipcore",
@@ -4618,7 +4851,8 @@
     ],
     "spinTendency": "mid",
     "workability": "low",
-    "description": "2021 Cleveland CBX ZipCore — a wedge running mid spin — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2021 Cleveland CBX ZipCore — a wedge running mid spin — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 139.99
   },
   {
     "id": "cleveland-rtx-zipcore",
@@ -4639,7 +4873,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2020 Cleveland RTX ZipCore — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2020 Cleveland RTX ZipCore — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 149.99
   },
   {
     "id": "cleveland-cbx2",
@@ -4658,7 +4893,8 @@
     ],
     "spinTendency": "mid",
     "workability": "low",
-    "description": "2019 Cleveland CBX 2 — a wedge running mid spin — forgiving on off-center strikes but limited shot-shaping."
+    "description": "2019 Cleveland CBX 2 — a wedge running mid spin — forgiving on off-center strikes but limited shot-shaping.",
+    "msrpUSD": 129.99
   },
   {
     "id": "cleveland-rtx4",
@@ -4679,7 +4915,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2018 Cleveland RTX-4 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2018 Cleveland RTX-4 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 139.99
   },
   {
     "id": "callaway-jaws-raw",
@@ -4700,7 +4937,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2024 Callaway Jaws Raw — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2024 Callaway Jaws Raw — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 179.99
   },
   {
     "id": "callaway-opus",
@@ -4721,7 +4959,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2023 Callaway Opus — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2023 Callaway Opus — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 179.99
   },
   {
     "id": "callaway-jaws-full-toe",
@@ -4741,7 +4980,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2021 Callaway Jaws Full Toe — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2021 Callaway Jaws Full Toe — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 169.99
   },
   {
     "id": "callaway-md5-jaws-raw",
@@ -4762,7 +5002,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2019 Callaway MD5 Jaws Raw — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Callaway MD5 Jaws Raw — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 149.99
   },
   {
     "id": "callaway-mack-daddy-4",
@@ -4783,7 +5024,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2017 Callaway Mack Daddy 4 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2017 Callaway Mack Daddy 4 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 139.99
   },
   {
     "id": "ping-s159",
@@ -4804,7 +5046,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2024 Ping s159 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2024 Ping s159 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 179.99
   },
   {
     "id": "ping-glide-4",
@@ -4825,7 +5068,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2020 Ping Glide 4.0 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2020 Ping Glide 4.0 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 149.99
   },
   {
     "id": "ping-glide-forged",
@@ -4844,7 +5088,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2019 Ping Glide Forged — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2019 Ping Glide Forged — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 169.99
   },
   {
     "id": "ping-glide-3",
@@ -4865,7 +5110,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2018 Ping Glide 3.0 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2018 Ping Glide 3.0 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 139.99
   },
   {
     "id": "ping-glide-2",
@@ -4886,7 +5132,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2017 Ping Glide 2.0 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2017 Ping Glide 2.0 — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 129.99
   },
   {
     "id": "tm-mg4",
@@ -4995,7 +5242,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2024 Mizuno T24 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2024 Mizuno T24 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 179.99
   },
   {
     "id": "mizuno-t22",
@@ -5016,7 +5264,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2022 Mizuno T22 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2022 Mizuno T22 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 169.99
   },
   {
     "id": "mizuno-t20",
@@ -5037,7 +5286,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2020 Mizuno T20 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2020 Mizuno T20 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 159.99
   },
   {
     "id": "mizuno-t7",
@@ -5058,7 +5308,8 @@
     ],
     "spinTendency": "high",
     "workability": "high",
-    "description": "2017 Mizuno T7 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control."
+    "description": "2017 Mizuno T7 — a wedge running higher spin for more carry/height — highly shapeable, players'-preferred feel and control.",
+    "msrpUSD": 139.99
   },
   {
     "id": "mizuno-s23",
@@ -5077,7 +5328,8 @@
     ],
     "spinTendency": "mid",
     "workability": "mid",
-    "description": "2023 Mizuno S23 — a wedge running mid spin — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2023 Mizuno S23 — a wedge running mid spin — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 169.99
   },
   {
     "id": "mizuno-s20",
@@ -5096,7 +5348,8 @@
     ],
     "spinTendency": "mid",
     "workability": "mid",
-    "description": "2020 Mizuno S20 — a wedge running mid spin — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2020 Mizuno S20 — a wedge running mid spin — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 159.99
   },
   {
     "id": "mizuno-s18",
@@ -5115,7 +5368,8 @@
     ],
     "spinTendency": "mid",
     "workability": "mid",
-    "description": "2018 Mizuno S18 — a wedge running mid spin — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2018 Mizuno S18 — a wedge running mid spin — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 149.99
   },
   {
     "id": "cobra-king-snakebite-x",
@@ -5136,7 +5390,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2023 Cobra King Snakebite X — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2023 Cobra King Snakebite X — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 149.99
   },
   {
     "id": "cobra-king-snakebite",
@@ -5157,7 +5412,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2020 Cobra King Snakebite — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2020 Cobra King Snakebite — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 129.99
   },
   {
     "id": "srixon-zx-wedge",
@@ -5177,7 +5433,8 @@
     ],
     "spinTendency": "high",
     "workability": "mid",
-    "description": "2023 Srixon ZX — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control."
+    "description": "2023 Srixon ZX — a wedge running higher spin for more carry/height — a reasonable blend of forgiveness and shot-shaping control.",
+    "msrpUSD": 149.99
   },
   {
     "id": "miura-mb5",
@@ -5190,7 +5447,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "low",
-    "description": "Classic muscleback blade — small, soft-forged head with almost no forgiveness on off-center hits, but unmatched shot-shaping feedback for players who strike it consistently."
+    "description": "Classic muscleback blade — small, soft-forged head with almost no forgiveness on off-center hits, but unmatched shot-shaping feedback for players who strike it consistently.",
+    "msrpUSD": 300
   },
   {
     "id": "miura-tc201",
@@ -5203,7 +5461,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "Tour cavity-back — a step more forgiving than a full blade while keeping Miura's soft, forged players feel and shot-shaping control."
+    "description": "Tour cavity-back — a step more forgiving than a full blade while keeping Miura's soft, forged players feel and shot-shaping control.",
+    "msrpUSD": 300
   },
   {
     "id": "titleist-u510",
@@ -5216,7 +5475,8 @@
     "forgiveness": "mid",
     "spinTendency": "low",
     "launchTendency": "low",
-    "description": "Driving/utility iron built to replace long irons or a low hybrid — low, penetrating flight that holds up in wind better than a long iron alone."
+    "description": "Driving/utility iron built to replace long irons or a low hybrid — low, penetrating flight that holds up in wind better than a long iron alone.",
+    "msrpUSD": 249.99
   },
   {
     "id": "ping-blueprint-t",
@@ -5229,7 +5489,8 @@
     "forgiveness": "low",
     "spinTendency": "mid",
     "launchTendency": "low",
-    "description": "Ping's tour blade — compact, minimal offset, low forgiveness on mis-hits, built for better players who want maximum feedback and shot-shaping."
+    "description": "Ping's tour blade — compact, minimal offset, low forgiveness on mis-hits, built for better players who want maximum feedback and shot-shaping.",
+    "msrpUSD": 225
   },
   {
     "id": "honma-tr21-iron",
@@ -5242,7 +5503,8 @@
     "forgiveness": "mid",
     "spinTendency": "mid",
     "launchTendency": "mid",
-    "description": "Premium forged players-distance iron — a middle-ground build between a full blade and a game-improvement iron, with Honma's typically soft feel."
+    "description": "Premium forged players-distance iron — a middle-ground build between a full blade and a game-improvement iron, with Honma's typically soft feel.",
+    "msrpUSD": 280
   },
   {
     "id": "touredge-exotics-c723-iron",
@@ -5255,7 +5517,8 @@
     "forgiveness": "high",
     "spinTendency": "high",
     "launchTendency": "high",
-    "description": "Game-improvement iron with a hollow, cup-face construction — high launch and ball speed built for players who need forgiveness over shot-shaping."
+    "description": "Game-improvement iron with a hollow, cup-face construction — high launch and ball speed built for players who need forgiveness over shot-shaping.",
+    "msrpUSD": 150
   },
   {
     "id": "cleveland-launcher-xl2-driver",
@@ -5273,7 +5536,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "Max-forgiveness game-improvement driver with a lightweight, high-MOI head — easy, high launch aimed at moderate swing speeds needing help getting airborne."
+    "description": "Max-forgiveness game-improvement driver with a lightweight, high-MOI head — easy, high launch aimed at moderate swing speeds needing help getting airborne.",
+    "msrpUSD": 449.99
   },
   {
     "id": "taylormade-qi4d-driver",
@@ -5367,7 +5631,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2026 Callaway Quantum Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2026 Callaway Quantum Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 649.99
   },
   {
     "id": "callaway-quantum-max-d-driver",
@@ -5385,7 +5650,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2026 Callaway Quantum Max D — a draw-biased, max-forgiveness driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2026 Callaway Quantum Max D — a draw-biased, max-forgiveness driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 649.99
   },
   {
     "id": "callaway-quantum-max-fast-driver",
@@ -5403,7 +5669,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2026 Callaway Quantum Max Fast — a speed-focused, max-forgiveness driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2026 Callaway Quantum Max Fast — a speed-focused, max-forgiveness driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 649.99
   },
   {
     "id": "callaway-quantum-triple-diamond-driver",
@@ -5421,7 +5688,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2026 Callaway Quantum Triple Diamond — a low-spin, tour/players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2026 Callaway Quantum Triple Diamond — a low-spin, tour/players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 649.99
   },
   {
     "id": "callaway-quantum-triple-diamond-max-driver",
@@ -5438,7 +5706,8 @@
     "launchTendency": "mid",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2026 Callaway Quantum Triple Diamond Max — a slightly more forgiving take on the Triple Diamond, still built for low spin with a mid flight and low spin, shapeable for players who like to work the ball."
+    "description": "2026 Callaway Quantum Triple Diamond Max — a slightly more forgiving take on the Triple Diamond, still built for low spin with a mid flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 649.99
   },
   {
     "id": "callaway-paradym-ai-smoke-triple-diamond-driver",
@@ -5456,7 +5725,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2024 Callaway Paradym Ai Smoke Triple Diamond — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2024 Callaway Paradym Ai Smoke Triple Diamond — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 649.99
   },
   {
     "id": "callaway-paradym-ai-smoke-max-d-driver",
@@ -5474,7 +5744,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Callaway Paradym Ai Smoke Max D — a draw-biased, max-forgiveness driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2024 Callaway Paradym Ai Smoke Max D — a draw-biased, max-forgiveness driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 599.99
   },
   {
     "id": "ping-g440-k-driver",
@@ -5492,7 +5763,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "mid",
-    "description": "2024 Ping G440 K — a max-forgiveness, game-improvement driver with a mid flight and mid spin, moderately shapeable for players who want some control."
+    "description": "2024 Ping G440 K — a max-forgiveness, game-improvement driver with a mid flight and mid spin, moderately shapeable for players who want some control.",
+    "msrpUSD": 599.99
   },
   {
     "id": "ping-g440-sft-driver",
@@ -5510,7 +5782,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Ping G440 SFT — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2024 Ping G440 SFT — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 599.99
   },
   {
     "id": "cobra-optm-x-driver",
@@ -5527,7 +5800,8 @@
     "launchTendency": "mid",
     "forgiveness": "mid",
     "workability": "mid",
-    "description": "2026 Cobra OPTM X — a moderately forgiving driver with a mid flight and mid spin, moderately shapeable for players who want some control."
+    "description": "2026 Cobra OPTM X — a moderately forgiving driver with a mid flight and mid spin, moderately shapeable for players who want some control.",
+    "msrpUSD": 599.99
   },
   {
     "id": "cobra-optm-ls-driver",
@@ -5545,7 +5819,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2026 Cobra OPTM LS — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2026 Cobra OPTM LS — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 599.99
   },
   {
     "id": "cobra-optm-max-k-driver",
@@ -5563,7 +5838,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2026 Cobra OPTM Max-K — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2026 Cobra OPTM Max-K — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 599.99
   },
   {
     "id": "cobra-optm-max-d-driver",
@@ -5581,7 +5857,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2026 Cobra OPTM Max-D — a draw-biased, max-forgiveness driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2026 Cobra OPTM Max-D — a draw-biased, max-forgiveness driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 599.99
   },
   {
     "id": "cobra-darkspeed-max-driver",
@@ -5599,7 +5876,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 Cobra Darkspeed Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2024 Cobra Darkspeed Max — a max-forgiveness, game-improvement driver with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 549.99
   },
   {
     "id": "titleist-gt1-driver",
@@ -5618,7 +5896,8 @@
     "launchTendency": "high",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2026 Titleist GT1 — the most forgiving, easiest-to-launch model in the GT lineup with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping."
+    "description": "2026 Titleist GT1 — the most forgiving, easiest-to-launch model in the GT lineup with a higher, easier-to-launch flight and higher spin for more carry/height, built more for consistency than shot-shaping.",
+    "msrpUSD": 649
   },
   {
     "id": "titleist-gts2-driver",
@@ -5637,7 +5916,8 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2026 Titleist GTS2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2026 Titleist GTS2 — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 699
   },
   {
     "id": "titleist-gts3-driver",
@@ -5655,7 +5935,8 @@
     "launchTendency": "low",
     "forgiveness": "mid",
     "workability": "high",
-    "description": "2026 Titleist GTS3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2026 Titleist GTS3 — a moderately forgiving driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 699
   },
   {
     "id": "titleist-gts4-driver",
@@ -5673,7 +5954,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2026 Titleist GTS4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2026 Titleist GTS4 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 699
   },
   {
     "id": "mizuno-st-g-230-driver",
@@ -5690,7 +5972,8 @@
     "launchTendency": "low",
     "forgiveness": "low",
     "workability": "high",
-    "description": "2023 Mizuno ST-G 230 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball."
+    "description": "2023 Mizuno ST-G 230 — a compact, players'-profile driver with a lower, more penetrating flight and low spin, shapeable for players who like to work the ball.",
+    "msrpUSD": 449.99
   },
   {
     "id": "pxg-0311-black-ops-driver",
@@ -5707,6 +5990,7 @@
     "launchTendency": "mid",
     "forgiveness": "high",
     "workability": "low",
-    "description": "2024 PXG 0311 Black Ops — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping."
+    "description": "2024 PXG 0311 Black Ops — a max-forgiveness, game-improvement driver with a mid flight and mid spin, built more for consistency than shot-shaping.",
+    "msrpUSD": 599
   }
 ]
