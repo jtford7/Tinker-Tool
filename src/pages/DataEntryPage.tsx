@@ -12,7 +12,9 @@ import {
   byClubOrder,
   categoryOf,
   clubDisplayLabel,
+  DEFAULT_CLUB_FOR_FOCUS,
   type ClubType,
+  type FittingFocus,
 } from "../types/club";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import type { Session } from "../types/shot";
@@ -24,6 +26,7 @@ interface DataEntryPageProps {
   sessionApi: ReturnType<typeof useSession>;
   equipmentApi: ReturnType<typeof useEquipmentSet>;
   units: UnitSystem;
+  fittingFocus: FittingFocus;
   onRunAnalysis: () => void;
 }
 
@@ -32,6 +35,7 @@ export function DataEntryPage({
   sessionApi,
   equipmentApi,
   units,
+  fittingFocus,
   onRunAnalysis,
 }: DataEntryPageProps) {
   const {
@@ -54,7 +58,7 @@ export function DataEntryPage({
   // Land on a single club card by default — "Driver" — rather than an empty picker, matching the
   // home page's single-club focus. Only auto-adds once, on first visit to an empty session.
   useEffect(() => {
-    if (session.clubs.length === 0) addClub("Driver" as ClubType);
+    if (session.clubs.length === 0) addClub(DEFAULT_CLUB_FOR_FOCUS[fittingFocus]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -153,6 +157,7 @@ export function DataEntryPage({
       {addingClub && (
         <ClubPicker
           existing={session.clubs.map((c) => c.club)}
+          fittingFocus={fittingFocus}
           onAdd={(club) => {
             const newId = addClub(club);
             setSelectedClubId(newId);

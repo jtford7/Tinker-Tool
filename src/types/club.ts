@@ -58,6 +58,51 @@ export function categoryOf(club: ClubType): ClubCategory {
   return "iron";
 }
 
+/** What part of the bag the golfer wants this session focused on — chosen up front on the landing
+ *  page so the rest of the app can show only relevant clubs instead of always assuming a full-bag
+ *  fitting (a single-category fitting — irons, wedges, a driver — is the more common real-world
+ *  case). "combo" is irons+wedges together, the standard scope for a full iron/wedge set fitting. */
+export type FittingFocus = "driver" | "woods" | "irons" | "wedges" | "combo" | "full-bag";
+
+export const FITTING_FOCUS_OPTIONS: { value: FittingFocus; label: string; description: string }[] = [
+  { value: "driver", label: "Driver", description: "Just the driver." },
+  { value: "woods", label: "Woods & Hybrids", description: "Fairway woods, hybrids, and utility irons." },
+  { value: "irons", label: "Irons", description: "Numbered iron set." },
+  { value: "wedges", label: "Wedges", description: "Short game, PW through LW." },
+  { value: "combo", label: "Irons & Wedges", description: "Full iron/wedge set fitting — the most common single-category fitting." },
+  { value: "full-bag", label: "Full Bag", description: "Every club, driver through lob wedge." },
+];
+
+/** Whether a club belongs to the part of the bag a given fitting focus covers — "full-bag" always
+ *  matches, everything else narrows to its category (or categories, for "combo"/"woods"). */
+export function clubMatchesFocus(club: ClubType, focus: FittingFocus): boolean {
+  if (focus === "full-bag") return true;
+  const category = categoryOf(club);
+  switch (focus) {
+    case "driver":
+      return category === "driver";
+    case "woods":
+      return category === "wood" || category === "hybrid";
+    case "irons":
+      return category === "iron";
+    case "wedges":
+      return category === "wedge";
+    case "combo":
+      return category === "iron" || category === "wedge";
+  }
+}
+
+/** Default club to auto-add for a fresh session under a given focus — the first, most-representative
+ *  club in that scope, rather than always defaulting to Driver regardless of what's being fit. */
+export const DEFAULT_CLUB_FOR_FOCUS: Record<FittingFocus, ClubType> = {
+  driver: "Driver",
+  woods: "3W",
+  irons: "6i",
+  wedges: "PW",
+  combo: "6i",
+  "full-bag": "Driver",
+};
+
 const DISPLAY_LABELS: Partial<Record<ClubType, string>> = {
   MiniDriver: "Mini Driver",
   UI: "Utility Iron",

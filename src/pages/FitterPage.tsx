@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Session } from "../types/shot";
 import type { EquipmentSet } from "../types/equipment";
 import type { Handedness } from "../hooks/useHandedness";
-import { byClubOrder, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
+import { byClubOrder, categoryOf, clubDisplayLabel, clubMatchesFocus, type ClubType, type FittingFocus } from "../types/club";
 import { DEFAULT_INTAKE } from "../types/fitter";
 import { computeFittingNeeds, shaftTargetFor } from "../lib/fitter/needs";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
@@ -16,6 +16,7 @@ interface FitterPageProps {
   session: Session;
   equipment: EquipmentSet;
   handedness: Handedness;
+  fittingFocus: FittingFocus;
 }
 
 // No questionnaire UI anymore (see the stripped-down Recommendations page) — computeFittingNeeds
@@ -23,9 +24,16 @@ interface FitterPageProps {
 // default stands in rather than asking the golfer to fill out a form.
 const INTAKE = DEFAULT_INTAKE;
 
-export function FitterPage({ session, equipment, handedness }: FitterPageProps) {
+export function FitterPage({ session, equipment, handedness, fittingFocus }: FitterPageProps) {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
-  const orderedClubs = useMemo(() => session.clubs.slice().sort((a, b) => byClubOrder(a.club, b.club)), [session.clubs]);
+  // Scope the club tabs to the golfer's chosen fitting focus — falls back to the full bag if
+  // nothing logged actually falls inside the focus, so a mismatched focus doesn't leave this
+  // page empty.
+  const orderedClubs = useMemo(() => {
+    const inFocus = session.clubs.filter((c) => clubMatchesFocus(c.club, fittingFocus));
+    const scoped = inFocus.length > 0 ? inFocus : session.clubs;
+    return scoped.slice().sort((a, b) => byClubOrder(a.club, b.club));
+  }, [session.clubs, fittingFocus]);
   const activeEntry = orderedClubs.find((c) => c.id === selectedClubId) ?? orderedClubs[0];
   const selectedClub: ClubType | undefined = activeEntry?.club;
 

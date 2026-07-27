@@ -11,7 +11,7 @@ import { LaunchSpinChart } from "../components/charts/LaunchSpinChart";
 import { CarryHistogram } from "../components/charts/CarryHistogram";
 import { BagGappingChart } from "../components/BagGappingChart";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
-import { byClubOrder, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
+import { byClubOrder, categoryOf, clubDisplayLabel, clubMatchesFocus, type ClubType, type FittingFocus } from "../types/club";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { clubLaunchSpinWindow, driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
 
@@ -20,15 +20,23 @@ interface ReportPageProps {
   equipment: EquipmentSet;
   handedness: Handedness;
   units: UnitSystem;
+  fittingFocus: FittingFocus;
 }
 
-export function ReportPage({ session, equipment, handedness, units }: ReportPageProps) {
+export function ReportPage({ session, equipment, handedness, units, fittingFocus }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
-  const activeClub = selectedClub ?? session.clubs[0]?.club ?? null;
+  // Scope the dashboard to the golfer's chosen fitting focus — falls back to the full bag if
+  // nothing in the session actually falls inside the focus (e.g. they picked "Wedges" but only
+  // logged irons), so a mismatched focus never leaves the page looking empty.
+  const focusedClubs = useMemo(() => {
+    const inFocus = session.clubs.filter((c) => clubMatchesFocus(c.club, fittingFocus));
+    return inFocus.length > 0 ? inFocus : session.clubs;
+  }, [session.clubs, fittingFocus]);
+  const activeClub = selectedClub ?? focusedClubs[0]?.club ?? null;
 
   const gapRows = useMemo(() => {
-    const rows = session.clubs
+    const rows = focusedClubs
       .map((entry) => {
         const stats = computeClubStats({ ...entry, shots: flagOutliers(entry.shots) });
         if (!stats || stats.carryDistance.n === 0) return null;
@@ -43,7 +51,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
       const flagged = gap !== null && gap > 30;
       return { ...r, flagged };
     });
-  }, [session.clubs]);
+  }, [focusedClubs]);
 
   const gapTakeaway = useMemo(() => {
     const flaggedRow = gapRows.find((r) => r.flagged);
@@ -137,7 +145,7 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
             </p>
           </section>
           <div className="flex flex-wrap justify-end gap-2">
-            {session.clubs
+            {focusedClubs
               .slice()
               .sort((a, b) => byClubOrder(a.club, b.club))
               .map((c) => (

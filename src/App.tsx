@@ -8,6 +8,7 @@ import { FitterPage } from "./pages/FitterPage";
 import { useEquipmentSet } from "./hooks/useEquipmentSet";
 import { useHandedness } from "./hooks/useHandedness";
 import { useUnits } from "./hooks/useUnits";
+import { useFittingFocus } from "./hooks/useFittingFocus";
 import { SegmentedToggle } from "./components/SegmentedToggle";
 
 /** Flat tab bar, no numbered wizard steps — every tab is reachable directly at any time.
@@ -40,6 +41,7 @@ function App() {
   const equipmentApi = useEquipmentSet();
   const { handedness, setHandedness } = useHandedness();
   const { units, setUnits } = useUnits();
+  const { fittingFocus, setFittingFocus } = useFittingFocus();
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -105,6 +107,8 @@ function App() {
           <LandingPage
             session={sessionApi.session}
             handedness={handedness}
+            fittingFocus={fittingFocus}
+            onChangeFittingFocus={setFittingFocus}
             onGetStarted={() => setTab("Data")}
             onViewReport={() => setTab("Dashboard")}
           />
@@ -115,6 +119,7 @@ function App() {
             sessionApi={sessionApi}
             equipmentApi={equipmentApi}
             units={units}
+            fittingFocus={fittingFocus}
             onRunAnalysis={() => setTab("Dashboard")}
           />
         )}
@@ -123,6 +128,7 @@ function App() {
             session={sessionApi.session}
             equipment={equipmentApi.equipment}
             handedness={handedness}
+            fittingFocus={fittingFocus}
           />
         )}
         {tab === "Dashboard" && (
@@ -131,6 +137,7 @@ function App() {
             equipment={equipmentApi.equipment}
             handedness={handedness}
             units={units}
+            fittingFocus={fittingFocus}
           />
         )}
         {tab === "History" && (
