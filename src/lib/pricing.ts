@@ -81,23 +81,34 @@ const BALL_BRAND_TIER: Record<string, number> = {
   "Kirkland Signature": 0.55,
 };
 
-/** Standard-tier, current-year baseline (USD). Heads/shafts are per-club; irons/wedges are usually
- *  bought as part of a set, but this prices the marginal single-club cost, matching how the Fitter's
- *  recommendations are always framed per-club. Balls are priced per dozen, how they're actually sold. */
+/** Standard-tier, current-year baseline (USD) — component/part price only, not including labor
+ *  (see INSTALL_LABOR_USD below). Heads/shafts are per-club; irons/wedges are usually bought as
+ *  part of a set, but this prices the marginal single-club cost, matching how the Fitter's
+ *  recommendations are always framed per-club. Balls are priced per dozen, how they're actually
+ *  sold. Calibrated to real current retail (a stock driver runs $550-650, aftermarket premium wood
+ *  shafts run $350-500+, etc.) — these were previously modeled well below real market prices. */
 const HEAD_BASE_PRICE: Record<HeadSpec["category"], number> = {
-  driver: 380,
-  wood: 260,
-  hybrid: 220,
-  iron: 150,
-  wedge: 160,
+  driver: 550,
+  wood: 350,
+  hybrid: 280,
+  iron: 190,
+  wedge: 190,
 };
 
 const SHAFT_BASE_PRICE: Record<ShaftSpec["category"], number> = {
-  wood: 300,
-  iron: 120,
+  wood: 400,
+  iron: 150,
 };
 
-const BALL_BASE_PRICE = 48;
+const BALL_BASE_PRICE = 50;
+
+/**
+ * Flat shop labor for building a new head or shaft onto a club — cutting/trimming the shaft,
+ * epoxying the head, gripping, swingweighting. A part swap is never just the part's price; this
+ * applies whether the part itself is cheap or expensive, and applies once per club being built.
+ * Loft/lie adjustments use their own separate flat fee in topChanges.ts (a bend, not a rebuild).
+ */
+export const INSTALL_LABOR_USD = 35;
 
 export function estimateHeadPriceUSD(head: HeadSpec): number {
   const tier = HEAD_BRAND_TIER[head.brand] ?? 1.0;

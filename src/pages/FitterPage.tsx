@@ -4,12 +4,13 @@ import type { EquipmentSet } from "../types/equipment";
 import type { Handedness } from "../hooks/useHandedness";
 import { byClubOrder, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
 import { DEFAULT_INTAKE } from "../types/fitter";
-import { computeFittingNeeds } from "../lib/fitter/needs";
+import { computeFittingNeeds, shaftTargetFor } from "../lib/fitter/needs";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
+import { median } from "../lib/stats";
 import { findBall, findHead, findShaft } from "../data/equipment";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { TopChangesList } from "../components/fitter/TopChangesList";
-import { deriveTopChanges } from "../lib/fitter/topChanges";
+import { deriveTopChanges, type GroupShaftTarget } from "../lib/fitter/topChanges";
 
 interface FitterPageProps {
   session: Session;
@@ -43,12 +44,30 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
   const currentBall = findBall(equipment.current.ballId);
   const currentHead = findHead(currentBuild?.headId);
 
+  // Irons and wedges are built on one shaft platform across the whole set, not fit club-by-club —
+  // aggregate club speed across every iron/wedge in the bag (median of medians, one number per
+  // club) and derive a single shared target from that, rather than each club's own measured speed.
+  const groupShaftTarget: GroupShaftTarget | undefined = useMemo(() => {
+    const ironWedgeEntries = session.clubs.filter((c) => {
+      const cat = categoryOf(c.club);
+      return cat === "iron" || cat === "wedge";
+    });
+    if (ironWedgeEntries.length === 0) return undefined;
+    const clubSpeeds = ironWedgeEntries
+      .map((c) => computeClubStats({ ...c, shots: flagOutliers(c.shots) })?.clubSpeed)
+      .filter((cs): cs is NonNullable<typeof cs> => cs !== undefined && cs.n > 0)
+      .map((cs) => cs.median);
+    const aggregateClubSpeed = clubSpeeds.length > 0 ? median(clubSpeeds) : undefined;
+    const target = shaftTargetFor("iron", aggregateClubSpeed, INTAKE.skillLevel);
+    return { ...target, clubCount: ironWedgeEntries.length };
+  }, [session.clubs]);
+
   const topChanges = useMemo(
     () =>
       selectedClub && needs
-        ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead)
+        ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead, groupShaftTarget)
         : [],
-    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead],
+    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead, groupShaftTarget],
   );
 
   if (!activeEntry || !selectedClub) {

@@ -6,7 +6,7 @@ import type { Handedness } from "../../hooks/useHandedness";
 import type { FittingNeeds } from "./needs";
 import { computeShaftDeltaImpact, describeHeadChange, projectShaftChange, PROFILE_STEP } from "../analysis/impact";
 import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
-import { estimateBallPriceUSD, estimateHeadPriceUSD, estimateShaftPriceUSD } from "../pricing";
+import { estimateBallPriceUSD, estimateHeadPriceUSD, estimateShaftPriceUSD, INSTALL_LABOR_USD } from "../pricing";
 import { judgeValue, type CostCategory, type ImpactMetric } from "./valueJudgment";
 
 /** Cost of a shop adjustment (loft bend, lie bend) that doesn't involve buying new equipment —
@@ -37,6 +37,15 @@ const FLEX_LABEL: Record<ShaftFlex, string> = {
   S: "Stiff",
   X: "Extra Stiff",
 };
+
+/** Shaft flex/weight target for a whole iron/wedge set, plus how many clubs it applies to — passed
+ *  in by the caller (the Fitter page aggregates clubSpeed across every iron/wedge in the bag)
+ *  since a set is fit as one platform, not club-by-club. See lib/fitter/needs.ts's shaftTargetFor. */
+export interface GroupShaftTarget {
+  weightTargetGrams: number;
+  flexTarget: ShaftFlex;
+  clubCount: number;
+}
 
 export type Confidence = "high" | "medium" | "low";
 
@@ -112,58 +121,70 @@ export function deriveTopChanges(
   currentBall?: BallSpec,
   handedness: Handedness = "right",
   currentHead?: HeadSpec,
+  groupShaftTarget?: GroupShaftTarget,
 ): TopChange[] {
   const category = categoryOf(club);
   const changes: TopChange[] = [];
   const hasMeasuredClubSpeed = needs.clubSpeed !== undefined;
 
-  // 1. Shaft flex/weight.
+  // 1. Shaft flex/weight. Irons/wedges use the whole-set target passed in via groupShaftTarget
+  //    (a real iron/wedge set is built on one consistent shaft platform, not fit club-by-club) —
+  //    falling back to the per-club needs target only if the caller didn't supply one.
+  const isSetShaft = (category === "iron" || category === "wedge") && groupShaftTarget !== undefined;
+  const flexTarget = isSetShaft ? groupShaftTarget!.flexTarget : needs.flexTarget;
+  const weightTargetGrams = isSetShaft ? groupShaftTarget!.weightTargetGrams : needs.weightTargetGrams;
+  const clubCount = isSetShaft ? Math.max(1, groupShaftTarget!.clubCount) : 1;
   const currentFlex = currentBuild?.shaftFlex;
   const currentWeight = currentBuild?.shaftWeightGrams ?? (currentShaft ? Math.round((currentShaft.weightRangeGrams[0] + currentShaft.weightRangeGrams[1]) / 2) : undefined);
-  const flexMismatch = currentFlex !== undefined && currentFlex !== needs.flexTarget;
-  const weightMismatch = currentWeight !== undefined && Math.abs(currentWeight - needs.weightTargetGrams) >= 8;
+  const flexMismatch = currentFlex !== undefined && currentFlex !== flexTarget;
+  const weightMismatch = currentWeight !== undefined && Math.abs(currentWeight - weightTargetGrams) >= 8;
   if (flexMismatch || weightMismatch || (!currentFlex && !currentWeight)) {
-    const targetLabel = FLEX_LABEL[needs.flexTarget];
+    const targetLabel = FLEX_LABEL[flexTarget];
     const specFrom =
       currentFlex || currentWeight ? `${currentFlex ? FLEX_LABEL[currentFlex] : "?"} / ${currentWeight ?? "?"}g` : undefined;
-    const specTo = `${targetLabel} / ${needs.weightTargetGrams}g`;
+    const specTo = `${targetLabel} / ${weightTargetGrams}g`;
     const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
-    const matchedShaft = bestShaftMatch(shaftCategory, needs.flexTarget, needs.weightTargetGrams);
+    const matchedShaft = bestShaftMatch(shaftCategory, flexTarget, weightTargetGrams);
     // Quantify the change the same way the shaft-vs-shaft what-if comparison does, so this card
     // isn't left with a blank "Expected improvement" whenever a current shaft is on file. Falls
     // back to a weight-only estimate when a shaft weight is logged but not matched to a real
     // catalog shaft (no flex/launch/spin profile to project from in that case).
     const projection = matchedShaft ? projectShaftChange(currentShaft, matchedShaft) : null;
     const weightOnlyImpact =
-      !projection && currentWeight !== undefined ? computeShaftDeltaImpact(needs.weightTargetGrams - currentWeight, 0, 0) : null;
+      !projection && currentWeight !== undefined ? computeShaftDeltaImpact(weightTargetGrams - currentWeight, 0, 0) : null;
     const carryLo = projection?.carryLo ?? weightOnlyImpact?.carryLo;
     const carryHi = projection?.carryHi ?? weightOnlyImpact?.carryHi;
     const improvement = carryLo !== undefined && carryHi !== undefined ? `~${carryLo}-${carryHi}yds carry` : undefined;
+    const setNote = isSetShaft && clubCount > 1 ? ` This is a set-level call across all ${clubCount} of your irons/wedges, not a per-club pick.` : "";
     const shaftChange: TopChange = {
       confidence: hasMeasuredClubSpeed ? "high" : "low",
       title: flexMismatch || weightMismatch ? "Adjust shaft flex and weight" : "Confirm shaft flex and weight",
-      description: hasMeasuredClubSpeed
-        ? `Measured club speed points to a ${targetLabel} flex around ${needs.weightTargetGrams}g for ${club} — ${
+      description: (hasMeasuredClubSpeed
+        ? `Measured club speed points to a ${targetLabel} flex around ${weightTargetGrams}g for ${
+            isSetShaft ? "your iron/wedge set" : club
+          } — ${
             currentFlex || currentWeight ? "your current build doesn't match that." : "you haven't logged a current build to compare against."
           }`
-        : `No measured club speed yet — ${targetLabel} flex around ${needs.weightTargetGrams}g is an estimate from your skill level, not your actual swing.`,
+        : `No measured club speed yet — ${targetLabel} flex around ${weightTargetGrams}g is an estimate from your skill level, not your actual swing.`) + setNote,
       specFrom,
       specTo,
       improvement,
       product: matchedShaft ? `${matchedShaft.brand} ${matchedShaft.model}` : undefined,
     };
     if (matchedShaft && carryLo !== undefined && carryHi !== undefined) {
-      const cost = estimateShaftPriceUSD(matchedShaft) - (currentShaft ? estimateShaftPriceUSD(currentShaft) : 0);
+      const partsCost = estimateShaftPriceUSD(matchedShaft) - (currentShaft ? estimateShaftPriceUSD(currentShaft) : 0);
+      const cost = (partsCost + INSTALL_LABOR_USD) * clubCount;
       changes.push(attachValueJudgment(shaftChange, (carryLo + carryHi) / 2, "carryYds", cost, "shaft"));
     } else {
       changes.push(shaftChange);
     }
   }
 
-  // 1b. Ball switch — only when spin needs to come down and the ball currently in play is
-  //     already a higher-spin construction (or unknown), since a low-spin shaft change alone
-  //     won't fix a ball that's compounding the problem.
-  if ((category === "driver" || category === "wood") && needs.spinDelta === -1 && currentBall?.driverSpinTendency !== "low") {
+  // 1b. Ball switch — driver-only trigger, since driver spin is the standard real-world diagnostic
+  //     for "is my ball too spinny" and ball choice is a single bag-wide pick, not per-club — so
+  //     this card should only ever surface from the driver tab, not be duplicated across every
+  //     wood in the bag.
+  if (category === "driver" && needs.spinDelta === -1 && currentBall?.driverSpinTendency !== "low") {
     const lowSpinBall = bestLowSpinBall();
     if (lowSpinBall) {
       const currentBallLabel = currentBall ? `${currentBall.brand} ${currentBall.model}` : "current ball";
@@ -212,7 +233,7 @@ export function deriveTopChanges(
           improvement: carryLo > 0 || carryHi > 0 ? `~${carryLo}-${carryHi}yds carry` : undefined,
           product: `${matchedHead.brand} ${matchedHead.model}`,
         };
-        const headCost = estimateHeadPriceUSD(matchedHead) - (currentHead ? estimateHeadPriceUSD(currentHead) : 0);
+        const headCost = estimateHeadPriceUSD(matchedHead) - (currentHead ? estimateHeadPriceUSD(currentHead) : 0) + INSTALL_LABOR_USD;
         changes.push(attachValueJudgment(headChange, (carryLo + carryHi) / 2, "carryYds", headCost, "head"));
       }
     }

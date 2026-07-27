@@ -20,11 +20,13 @@ export type CostCategory = "shaft" | "head" | "ball" | "adjustment";
 
 /** Spend at or above this level counts as "as expensive as this category of change gets" — 100%
  *  of the cost score. A shop lie-angle bend and a new driver head aren't on the same scale, so each
- *  cost category gets its own ceiling rather than one number for every kind of change. */
+ *  cost category gets its own ceiling rather than one number for every kind of change. Shaft cost
+ *  can be a whole iron/wedge set (parts + labor, times however many clubs are in the set) rather
+ *  than a single club, so its ceiling is sized for that — a full 8-club reshaft, not one shaft. */
 const COST_CEILING: Record<CostCategory, number> = {
-  shaft: 400,
-  head: 600,
-  ball: 50,
+  shaft: 1600,
+  head: 800,
+  ball: 70,
   adjustment: 40,
 };
 
