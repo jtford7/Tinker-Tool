@@ -1,11 +1,11 @@
 import type { ClubStats } from "../../types/shot";
 import type { ClubType } from "../../types/club";
 import { categoryOf, NOMINAL_LOFT } from "../../types/club";
-import type { BallSpec, ClubBuild, ShaftFlex, ShaftSpec } from "../../types/equipment";
+import type { BallSpec, HeadSpec, ClubBuild, LaunchSpinProfile, ShaftFlex, ShaftSpec } from "../../types/equipment";
 import type { Handedness } from "../../hooks/useHandedness";
 import type { FittingNeeds } from "./needs";
-import { computeShaftDeltaImpact, projectShaftChange } from "../analysis/impact";
-import { SHAFTS, BALLS } from "../../data/equipment";
+import { computeShaftDeltaImpact, describeHeadChange, projectShaftChange, PROFILE_STEP } from "../analysis/impact";
+import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
 
 const FLEX_LABEL: Record<ShaftFlex, string> = {
   L: "Ladies",
@@ -49,6 +49,23 @@ function bestLowSpinBall(): BallSpec | undefined {
   return candidates.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
 }
 
+/** Picks the catalog head in this category that best matches the desired spin/launch tendency
+ *  (whichever the swing needs actually call for — an undefined desired value doesn't score), for
+ *  the head-swap card's product pick. Excludes the current head so it never "recommends" the same
+ *  head the golfer is already gaming. */
+function bestHeadMatch(
+  category: "driver" | "wood" | "hybrid",
+  desiredSpin: LaunchSpinProfile | undefined,
+  desiredLaunch: LaunchSpinProfile | undefined,
+  excludeId: string | undefined,
+): HeadSpec | undefined {
+  const candidates = HEADS.filter((h) => h.category === category && h.id !== excludeId && h.spinTendency && h.launchTendency);
+  if (candidates.length === 0) return undefined;
+  const score = (h: HeadSpec) =>
+    (desiredSpin && h.spinTendency === desiredSpin ? 1 : 0) + (desiredLaunch && h.launchTendency === desiredLaunch ? 1 : 0);
+  return candidates.reduce((best, h) => (score(h) > score(best) ? h : best));
+}
+
 /** Distills the Fitter's shaft/head math into up to three plain "change this" cards, ranked by how
  *  much of the underlying signal came from real measured data vs. the questionnaire. This sits
  *  above the specific shaft/head/ball catalog picks below it — a summary, not a replacement. */
@@ -60,6 +77,7 @@ export function deriveTopChanges(
   currentShaft: ShaftSpec | undefined,
   currentBall?: BallSpec,
   handedness: Handedness = "right",
+  currentHead?: HeadSpec,
 ): TopChange[] {
   const category = categoryOf(club);
   const changes: TopChange[] = [];
@@ -125,10 +143,45 @@ export function deriveTopChanges(
     }
   }
 
-  // 2. Loft (driver/wood only — no reliable dialed-in "current loft" is tracked, so this uses the
-  //    nominal loft for the club as a stand-in, clearly framed as directional).
+  // 1c. Head fit (driver/wood/hybrid — the categories where a head swap materially moves spin/
+  //     launch via CG and face design; irons/wedges are more about set composition than a single
+  //     "better" head). Desired tendency comes straight off the same spin/launch deltas the shaft
+  //     card uses, so both cards point the same direction when both fire.
+  if (category === "driver" || category === "wood" || category === "hybrid") {
+    const desiredSpin: LaunchSpinProfile | undefined = needs.spinDelta === -1 ? "low" : needs.spinDelta === 1 ? "high" : undefined;
+    const desiredLaunch: LaunchSpinProfile | undefined = needs.launchDelta === -1 ? "low" : needs.launchDelta === 1 ? "high" : undefined;
+    const currentMatches =
+      currentHead &&
+      (desiredSpin === undefined || currentHead.spinTendency === desiredSpin) &&
+      (desiredLaunch === undefined || currentHead.launchTendency === desiredLaunch);
+    if ((desiredSpin || desiredLaunch) && !currentMatches) {
+      const matchedHead = bestHeadMatch(category, desiredSpin, desiredLaunch, currentHead?.id);
+      if (matchedHead) {
+        const launchStepDelta = PROFILE_STEP[matchedHead.launchTendency ?? "mid"] - PROFILE_STEP[currentHead?.launchTendency ?? "mid"];
+        const spinStepDelta = PROFILE_STEP[matchedHead.spinTendency ?? "mid"] - PROFILE_STEP[currentHead?.spinTendency ?? "mid"];
+        const { carryLo, carryHi } = computeShaftDeltaImpact(0, launchStepDelta, spinStepDelta);
+        const currentHeadLabel = currentHead ? `${currentHead.brand} ${currentHead.model}` : "current head";
+        changes.push({
+          confidence: hasMeasuredClubSpeed && stats && (stats.spinRate.n > 0 || stats.launchAngle.n > 0) ? "medium" : "low",
+          title: currentHead ? "Consider a different head" : "Confirm head fits your numbers",
+          description:
+            describeHeadChange(currentHead, matchedHead) ??
+            `No current head is logged for ${club} — based on your numbers, a ${matchedHead.spinTendency}-spin/${matchedHead.launchTendency}-launch head like this fits better than a generic pick.`,
+          specFrom: currentHeadLabel,
+          specTo: `${matchedHead.brand} ${matchedHead.model}`,
+          improvement: carryLo > 0 || carryHi > 0 ? `~${carryLo}-${carryHi}yds carry` : undefined,
+          product: `${matchedHead.brand} ${matchedHead.model}`,
+        });
+      }
+    }
+  }
+
+  // 2. Loft (driver/wood only). Uses the actual logged loft when there is one (from the template's
+  //    Loft column or an in-app edit) — that's real data about this specific head, not a guess —
+  //    and only falls back to the club's nominal stock loft when nothing's been logged.
   if ((category === "driver" || category === "wood") && needs.launchDelta !== 0) {
-    const nominal = NOMINAL_LOFT[club];
+    const currentLoft = currentBuild?.loftDeg ?? NOMINAL_LOFT[club];
+    const hasLoggedLoft = currentBuild?.loftDeg !== undefined;
     const delta = needs.launchDelta === 1 ? 1.5 : -1.5;
     // Same "~1yd per 0.3deg launch moved toward the optimal window" rule of thumb used by the
     // shaft-vs-shaft what-if math (see analysis/impact.ts) — a small band around that estimate.
@@ -142,8 +195,8 @@ export function deriveTopChanges(
         stats && stats.launchAngle.n > 0
           ? `Launch is consistently ${needs.launchDelta === 1 ? "below" : "above"} the optimal window across your recorded shots — static loft looks like part of the shortfall, not swing path alone.`
           : `Based on your questionnaire answers, not measured launch data — add shot data for ${club} to confirm this actually needs a loft change.`,
-      specFrom: `${nominal}°`,
-      specTo: `${round1(nominal + delta)}°`,
+      specFrom: `${currentLoft}°${hasLoggedLoft ? "" : " (nominal — no loft logged)"}`,
+      specTo: `${round1(currentLoft + delta)}°`,
       improvement: `~${carryLo}-${carryHi}yds carry`,
     });
   }

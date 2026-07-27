@@ -6,7 +6,7 @@ import { byClubOrder, categoryOf, clubDisplayLabel, type ClubType } from "../typ
 import { DEFAULT_INTAKE } from "../types/fitter";
 import { computeFittingNeeds } from "../lib/fitter/needs";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
-import { findBall, findShaft } from "../data/equipment";
+import { findBall, findHead, findShaft } from "../data/equipment";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { TopChangesList } from "../components/fitter/TopChangesList";
 import { deriveTopChanges } from "../lib/fitter/topChanges";
@@ -41,13 +41,14 @@ export function FitterPage({ session, equipment, handedness }: FitterPageProps) 
   const currentBuild = selectedClub ? equipment.current.builds[selectedClub] : undefined;
   const currentShaft = findShaft(currentBuild?.shaftId);
   const currentBall = findBall(equipment.current.ballId);
+  const currentHead = findHead(currentBuild?.headId);
 
   const topChanges = useMemo(
     () =>
       selectedClub && needs
-        ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness)
+        ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead)
         : [],
-    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness],
+    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead],
   );
 
   if (!activeEntry || !selectedClub) {

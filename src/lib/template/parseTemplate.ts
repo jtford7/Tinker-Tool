@@ -101,8 +101,9 @@ function parseEquipmentSheet(rows: Row[], warnings: string[], sheetLabel: string
     const shaftLabelStr = cellToString(row[2]);
     const flexRaw = cellToString(row[3]);
     const weight = cellToNumber(row[4]);
+    const loft = cellToNumber(row[5]);
 
-    if (!headLabel && !shaftLabelStr && !flexRaw && Number.isNaN(weight)) continue;
+    if (!headLabel && !shaftLabelStr && !flexRaw && Number.isNaN(weight) && Number.isNaN(loft)) continue;
 
     const build: NonNullable<BagEquipment["builds"][ClubType]> = {};
     if (headLabel) {
@@ -119,6 +120,7 @@ function parseEquipmentSheet(rows: Row[], warnings: string[], sheetLabel: string
       build.shaftFlex = flexRaw as ShaftFlex;
     }
     if (Number.isFinite(weight)) build.shaftWeightGrams = weight;
+    if (Number.isFinite(loft)) build.loftDeg = loft;
 
     if (Object.keys(build).length > 0) bag.builds[club] = build;
   }
