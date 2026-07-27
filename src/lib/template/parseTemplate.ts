@@ -1,5 +1,5 @@
 import { readSheet } from "read-excel-file/browser";
-import { CLUB_TYPES, type ClubType } from "../../types/club";
+import { categoryOf, CLUB_TYPES, type ClubType } from "../../types/club";
 import { METRIC_COLUMNS, type ShotEntry, type ShotMetrics } from "../../types/shot";
 import type { BagEquipment, ShaftFlex } from "../../types/equipment";
 import { newShot } from "../newShot";
@@ -10,7 +10,7 @@ import {
   SHEET_CANDIDATE_EQUIPMENT,
   FLEX_OPTIONS,
 } from "./schema";
-import { findHeadByLabel, findShaftByLabel, findBallByLabel } from "./equipmentLists";
+import { findHeadByLabel, findShaftByLabel } from "./equipmentLists";
 
 type Cell = string | number | boolean | Date | null | undefined;
 type Row = Cell[];
@@ -70,49 +70,52 @@ function parseShotDataSheet(rows: Row[], warnings: string[]): ParsedTemplateClub
 
 function parseEquipmentSheet(rows: Row[], warnings: string[], sheetLabel: string): BagEquipment {
   const bag: BagEquipment = { builds: {} };
+  const usedSlotsFor = new Map<ClubType, number>(); // club -> 1-indexed slot row, for duplicate warnings
 
-  // Match each row by its own Club-name cell (column A) rather than assuming a fixed row order —
-  // once a workbook leaves this app, rows can get reordered, or a whole row deleted (e.g. someone
-  // removes "MiniDriver" because they don't carry one). A positional match (row 2+i = CLUB_TYPES[i])
-  // would silently shift every row after that disturbance onto the wrong club with no warning.
+  // Each row is a generic bag slot (column A = "Slot" number, informational only) — the club it
+  // holds comes from column B's dropdown, not the row's position, so slots can be filled in any
+  // order and skipped/reordered freely. A golfer only fills in as many slots as clubs they carry;
+  // blank slots (no club picked) are silently skipped, not a partial/malformed row.
   for (let r = 1; r < rows.length; r++) {
     const row = rows[r];
     if (!row) continue;
-    const label = cellToString(row[0]);
-    if (!label) continue;
+    const clubLabel = cellToString(row[1]);
+    if (!clubLabel) continue;
 
-    if (label.toLowerCase() === "ball") {
-      const ballLabel = cellToString(row[1]);
-      if (ballLabel) {
-        const ball = findBallByLabel(ballLabel);
-        if (ball) bag.ballId = ball.id;
-        else warnings.push(`${sheetLabel}: couldn't match ball "${ballLabel}" to the catalog — skipped.`);
-      }
-      continue;
-    }
-
-    const club = normalizeClubName(label) ?? (CLUB_TYPES.includes(label as ClubType) ? (label as ClubType) : null);
+    const club = normalizeClubName(clubLabel) ?? (CLUB_TYPES.includes(clubLabel as ClubType) ? (clubLabel as ClubType) : null);
     if (!club) {
-      warnings.push(`${sheetLabel} row ${r + 1}: couldn't recognize club "${label}" — skipped.`);
+      warnings.push(`${sheetLabel} row ${r + 1}: couldn't recognize club "${clubLabel}" — skipped.`);
       continue;
     }
+    if (usedSlotsFor.has(club)) {
+      warnings.push(
+        `${sheetLabel}: ${club} is picked in more than one slot (rows ${usedSlotsFor.get(club)} and ${r + 1}) — only the first was used.`,
+      );
+      continue;
+    }
+    usedSlotsFor.set(club, r + 1);
 
-    const headLabel = cellToString(row[1]);
-    const shaftLabelStr = cellToString(row[2]);
-    const flexRaw = cellToString(row[3]);
-    const weight = cellToNumber(row[4]);
-    const loft = cellToNumber(row[5]);
+    const headLabel = cellToString(row[2]);
+    const shaftLabelStr = cellToString(row[3]);
+    const flexRaw = cellToString(row[4]);
+    const weight = cellToNumber(row[5]);
+    const loft = cellToNumber(row[6]);
 
     if (!headLabel && !shaftLabelStr && !flexRaw && Number.isNaN(weight) && Number.isNaN(loft)) continue;
 
+    const category = categoryOf(club);
+    const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
     const build: NonNullable<BagEquipment["builds"][ClubType]> = {};
     if (headLabel) {
-      const head = findHeadByLabel(headLabel);
+      // Category-aware: brand+model alone isn't unique (manufacturers reuse names like "GT2" or
+      // "Stealth" across driver/fairway/hybrid lines within a generation), so the same label can
+      // match several catalog heads — pass the slot's own club category to resolve the right one.
+      const head = findHeadByLabel(headLabel, category);
       if (head) build.headId = head.id;
       else warnings.push(`${sheetLabel} (${club}): couldn't match head "${headLabel}" — skipped.`);
     }
     if (shaftLabelStr) {
-      const shaft = findShaftByLabel(shaftLabelStr);
+      const shaft = findShaftByLabel(shaftLabelStr, shaftCategory);
       if (shaft) build.shaftId = shaft.id;
       else warnings.push(`${sheetLabel} (${club}): couldn't match shaft "${shaftLabelStr}" — skipped.`);
     }

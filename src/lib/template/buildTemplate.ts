@@ -3,7 +3,7 @@ import dataValidation, {
   type DataValidationSheetOptions,
   type DataValidationRule,
 } from "@onparallel/write-excel-file-data-validation";
-import { CLUB_TYPES, categoryOf, NOMINAL_LOFT, type ClubType } from "../../types/club";
+import { CLUB_TYPES } from "../../types/club";
 import { METRIC_COLUMNS, METRIC_LABELS, METRIC_UNITS } from "../../types/shot";
 import {
   SHEET_LISTS,
@@ -15,23 +15,18 @@ import {
   SHEET_BALL_REFERENCE,
   LISTS_COLUMNS,
   FLEX_OPTIONS,
+  BAG_SLOTS,
   TEMPLATE_FILENAME,
 } from "./schema";
-import { HEAD_LISTS, SHAFT_LISTS, BALL_LIST } from "./equipmentLists";
+import { HEAD_LIST_ALL, SHAFT_LIST_ALL } from "./equipmentLists";
 import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
 
 type Sheet = SheetOptions<Blob> & DataValidationSheetOptions & { data: unknown };
 
 function listsSheet(): Sheet {
   const columns: { header: string; values: string[] }[] = [
-    { header: "Driver Heads", values: HEAD_LISTS.driver },
-    { header: "Wood Heads", values: HEAD_LISTS.wood },
-    { header: "Hybrid Heads", values: HEAD_LISTS.hybrid },
-    { header: "Iron Heads", values: HEAD_LISTS.iron },
-    { header: "Wedge Heads", values: HEAD_LISTS.wedge },
-    { header: "Wood Shafts", values: SHAFT_LISTS.wood },
-    { header: "Iron Shafts", values: SHAFT_LISTS.iron },
-    { header: "Balls", values: BALL_LIST },
+    { header: "All Heads", values: HEAD_LIST_ALL },
+    { header: "All Shafts", values: SHAFT_LIST_ALL },
   ];
   const maxLen = Math.max(...columns.map((c) => c.values.length));
   const data = [
@@ -46,20 +41,6 @@ function listsSheet(): Sheet {
 /** 1-indexed row range (inclusive) a category's values occupy on the Lists sheet. */
 function listsRange(column: string, count: number): string {
   return `Lists!$${column}$2:$${column}$${count + 1}`;
-}
-
-function headRangeFor(club: ClubType): string {
-  const category = categoryOf(club);
-  const column = LISTS_COLUMNS[category];
-  return listsRange(column, HEAD_LISTS[category].length);
-}
-
-function shaftRangeFor(club: ClubType): string {
-  const category = categoryOf(club);
-  const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
-  const column = shaftCategory === "iron" ? LISTS_COLUMNS.ironShaft : LISTS_COLUMNS.woodShaft;
-  const count = shaftCategory === "iron" ? SHAFT_LISTS.iron.length : SHAFT_LISTS.wood.length;
-  return listsRange(column, count);
 }
 
 const SHOT_ROWS = 40;
@@ -79,46 +60,44 @@ function shotDataSheet(): Sheet {
   return { sheet: SHEET_SHOT_DATA, data, dataValidation: dv };
 }
 
+/**
+ * 13 generic bag slots rather than one fixed row per possible club type — a real bag doesn't carry
+ * all 24 club types this app knows about, so a golfer picks what's actually in their 13 non-putter
+ * slots from a dropdown, same as a real bag setup. Because the club isn't known until that pick is
+ * made, the Head/Shaft dropdowns can't be narrowed to one category ahead of time the way a fixed
+ * per-club row could — every slot offers the full catalog (grouped by category within the list) —
+ * and Loft is left blank rather than pre-filled with a nominal value, for the same reason. Ball
+ * selection isn't part of this sheet — it's a single bag-wide pick already handled in the app itself.
+ */
 function equipmentSheet(name: string): Sheet {
-  const headers = ["Club", "Head", "Shaft", "Flex", "Weight (g)", "Loft (°)"];
+  const headers = ["Slot", "Club", "Head", "Shaft", "Flex", "Weight (g)", "Loft (°)"];
   const rows: unknown[][] = [
     headers.map((h) => ({ value: h, fontWeight: "bold" as const })),
-    ["Ball", null, null, null, null, null],
-    // Loft is pre-filled with the club's standard nominal loft (same default the app itself falls
-    // back to) so the sheet always shows a real number to edit rather than a blank a user has to
-    // go look up — most relevant for wedges, which commonly get bent off standard.
-    ...CLUB_TYPES.map((club) => [club, null, null, null, null, NOMINAL_LOFT[club]]),
+    ...Array.from({ length: BAG_SLOTS }, (_, i) => [i + 1, null, null, null, null, null, null]),
   ];
 
+  const lastRow = 1 + BAG_SLOTS;
   const dv: DataValidationRule[] = [
     {
-      // The Club column is a dropdown too, not just pre-filled text — parsing reads this cell to
-      // know which club a row belongs to (rows can be reordered/deleted once this leaves the app),
-      // so keeping it constrained to a real club name is what makes that match trustworthy.
-      cellRange: { from: { row: 2, column: 1 }, to: { row: 1 + CLUB_TYPES.length + 1, column: 1 } },
-      validation: { type: "list", values: ["Ball", ...CLUB_TYPES], showDropdown: true },
+      // Parsing reads this cell to know which club a slot holds, so it's constrained to a real
+      // club name rather than free text — the same reason the old fixed-row template's Club column
+      // was a dropdown, just applied per-slot instead of per-club now.
+      cellRange: { from: { row: 2, column: 2 }, to: { row: lastRow, column: 2 } },
+      validation: { type: "list", values: [...CLUB_TYPES], showDropdown: true },
     },
     {
-      cellRange: { from: { row: 2, column: 2 }, to: { row: 2, column: 2 } },
-      validation: { type: "list", valuesRange: listsRange(LISTS_COLUMNS.ball, BALL_LIST.length), showDropdown: true },
+      cellRange: { from: { row: 2, column: 3 }, to: { row: lastRow, column: 3 } },
+      validation: { type: "list", valuesRange: listsRange(LISTS_COLUMNS.allHeads, HEAD_LIST_ALL.length), showDropdown: true },
+    },
+    {
+      cellRange: { from: { row: 2, column: 4 }, to: { row: lastRow, column: 4 } },
+      validation: { type: "list", valuesRange: listsRange(LISTS_COLUMNS.allShafts, SHAFT_LIST_ALL.length), showDropdown: true },
+    },
+    {
+      cellRange: { from: { row: 2, column: 5 }, to: { row: lastRow, column: 5 } },
+      validation: { type: "list", values: [...FLEX_OPTIONS], showDropdown: true },
     },
   ];
-
-  CLUB_TYPES.forEach((club, i) => {
-    const row = 3 + i; // row 1 = header, row 2 = ball
-    dv.push({
-      cellRange: { from: { row, column: 2 }, to: { row, column: 2 } },
-      validation: { type: "list", valuesRange: headRangeFor(club), showDropdown: true },
-    });
-    dv.push({
-      cellRange: { from: { row, column: 3 }, to: { row, column: 3 } },
-      validation: { type: "list", valuesRange: shaftRangeFor(club), showDropdown: true },
-    });
-    dv.push({
-      cellRange: { from: { row, column: 4 }, to: { row, column: 4 } },
-      validation: { type: "list", values: [...FLEX_OPTIONS], showDropdown: true },
-    });
-  });
 
   return { sheet: name, data: rows, dataValidation: dv };
 }
