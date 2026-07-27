@@ -73,6 +73,13 @@ export function LandingPage({
   const progress = useHeroProgress();
 
   const hasRealDriverData = driverStats && driverStats.ballSpeed.n > 0;
+  // Gates the secondary "view dashboard" link — with no processed data anywhere in the session,
+  // that link would just drop the golfer onto Dashboard's own "add shot data first" empty state,
+  // which is exactly the confusing dead-end this landing page should be steering them away from.
+  const hasAnyProcessedData = session.clubs.some((c) => {
+    const stats = computeClubStats({ ...c, shots: flagOutliers(c.shots) });
+    return stats !== null && Object.values(stats).some((m) => m.n > 0);
+  });
   const targets = hasRealDriverData
     ? [
         { label: "Ball speed", target: driverStats!.ballSpeed.median, unit: "MPH", decimals: 0 },
@@ -140,13 +147,15 @@ export function LandingPage({
             >
               Start an analysis
             </button>
-            <button
-              type="button"
-              onClick={onViewReport}
-              className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
-            >
-              See a sample dashboard
-            </button>
+            {hasAnyProcessedData && (
+              <button
+                type="button"
+                onClick={onViewReport}
+                className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
+              >
+                View my dashboard
+              </button>
+            )}
           </div>
         </div>
 

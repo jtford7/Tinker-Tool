@@ -12,12 +12,19 @@ import { useUnits } from "./hooks/useUnits";
 import { useFittingFocus } from "./hooks/useFittingFocus";
 import { clubMatchesFocus, type FittingFocus } from "./types/club";
 import type { Session } from "./types/shot";
+import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { SegmentedToggle } from "./components/SegmentedToggle";
 
-/** Flat tab bar, no numbered wizard steps — every tab is reachable directly at any time.
- *  No standalone Equipment tab — current-build editing (head/shaft/flex/weight) is inline in
- *  each club's panel on the Data tab already; only the candidate-bag comparison feature (used by
- *  Dashboard's "projected impact of candidate shaft") doesn't have a home in this nav right now. */
+/** Flat tab bar, not numbered wizard steps — but not every tab is reachable at every point either.
+ *  Data/Dashboard/Recommendations only earn a spot in the nav once there's a session (Data) or real
+ *  processed shot data (Dashboard/Recommendations) to show — surfacing them before that just invites
+ *  a click into an empty "add shot data first" placeholder, which is the confusing/clunky flow this
+ *  gating exists to avoid. History stays visible regardless — it's about *past* saved sessions, not
+ *  the current one, so gating it on the current session's state would strand a returning golfer who
+ *  has old sessions but hasn't (re)entered anything new yet. No standalone Equipment tab — current-
+ *  build editing (head/shaft/flex/weight) is inline in each club's panel on the Data tab already;
+ *  only the candidate-bag comparison feature (used by Dashboard's "projected impact of candidate
+ *  shaft") doesn't have a home in this nav right now. */
 const TABS = ["Landing", "Data", "Dashboard", "Recommendations", "History"] as const;
 type Tab = (typeof TABS)[number];
 const TAB_LABELS: Record<Tab, string> = {
@@ -27,6 +34,17 @@ const TAB_LABELS: Record<Tab, string> = {
   Recommendations: "Recommendations",
   History: "History",
 };
+
+/** Whether the session has real, measured shot data (not just an empty/placeholder club entry) for
+ *  at least one metric on at least one club — the bar for "there's something to show" on Dashboard/
+ *  Recommendations, same check those pages themselves use to decide between real content and their
+ *  own "add shot data" empty state. */
+function hasProcessedData(session: Session): boolean {
+  return session.clubs.some((c) => {
+    const stats = computeClubStats({ ...c, shots: flagOutliers(c.shots) });
+    return stats !== null && Object.values(stats).some((m) => m.n > 0);
+  });
+}
 
 /** How much of a session falls inside a fitting focus, 0-1 — used to rank saved sessions when more
  *  than one matches, since a session entirely of irons is a better "Irons" match than one that's
@@ -74,6 +92,14 @@ function App() {
     setTab("Data");
   }
 
+  const hasClubs = sessionApi.session.clubs.length > 0;
+  const dataHasResults = hasProcessedData(sessionApi.session);
+  const visibleTabs = TABS.filter((t) => {
+    if (t === "Data") return hasClubs;
+    if (t === "Dashboard" || t === "Recommendations") return dataHasResults;
+    return true; // Landing, History
+  });
+
   return (
     <div className="flex min-h-svh flex-col">
       <header className="no-print sticky top-0 z-10 border-b border-[#e5e2dc] bg-[#faf9f6]/92 px-3 py-2 backdrop-blur sm:px-4 sm:py-3">
@@ -112,7 +138,7 @@ function App() {
              row above it); at sm+ it drops back into the single row alongside them, scrolling
              internally if the tabs still don't all fit. */}
           <nav className="order-2 flex w-full min-w-0 gap-1 overflow-x-auto sm:order-none sm:w-auto sm:flex-1">
-            {TABS.map((t) => {
+            {visibleTabs.map((t) => {
               const active = tab === t;
               return (
                 <button
