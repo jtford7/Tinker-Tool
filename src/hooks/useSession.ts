@@ -1,8 +1,10 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ClubType } from "../types/club";
 import type { Session, ShotEntry, ShotMetrics } from "../types/shot";
 import { newShot } from "../lib/newShot";
 import { calcSmashFactor, calcSpinLoft } from "../lib/derive";
+
+const CURRENT_SESSION_KEY = "tinker-tool-current-session";
 
 function blankSession(): Session {
   return {
@@ -13,8 +15,30 @@ function blankSession(): Session {
   };
 }
 
+/** The in-progress session the golfer is actively entering/reviewing data for — separate from the
+ *  explicit "Saved Sessions" list (History tab), but still persisted so reopening the app resumes
+ *  where they left off instead of always starting from a blank prompt. */
+function readStoredCurrentSession(): Session {
+  try {
+    const raw = localStorage.getItem(CURRENT_SESSION_KEY);
+    if (!raw) return blankSession();
+    const parsed = JSON.parse(raw) as Session;
+    return parsed && Array.isArray(parsed.clubs) ? parsed : blankSession();
+  } catch {
+    return blankSession();
+  }
+}
+
 export function useSession() {
-  const [session, setSession] = useState<Session>(blankSession);
+  const [session, setSession] = useState<Session>(readStoredCurrentSession);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CURRENT_SESSION_KEY, JSON.stringify(session));
+    } catch {
+      // ignore write failures (private browsing, storage full)
+    }
+  }, [session]);
 
   const startNewSession = useCallback(() => {
     setSession(blankSession());

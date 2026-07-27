@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSession } from "./hooks/useSession";
+import { useSavedSessions } from "./hooks/useSavedSessions";
 import { LandingPage } from "./pages/LandingPage";
 import { DataEntryPage } from "./pages/DataEntryPage";
 import { ReportPage } from "./pages/ReportPage";
@@ -9,6 +10,8 @@ import { useEquipmentSet } from "./hooks/useEquipmentSet";
 import { useHandedness } from "./hooks/useHandedness";
 import { useUnits } from "./hooks/useUnits";
 import { useFittingFocus } from "./hooks/useFittingFocus";
+import { clubMatchesFocus, type FittingFocus } from "./types/club";
+import type { Session } from "./types/shot";
 import { SegmentedToggle } from "./components/SegmentedToggle";
 
 /** Flat tab bar, no numbered wizard steps — every tab is reachable directly at any time.
@@ -25,6 +28,16 @@ const TAB_LABELS: Record<Tab, string> = {
   History: "History",
 };
 
+/** How much of a session falls inside a fitting focus, 0-1 — used to rank saved sessions when more
+ *  than one matches, since a session entirely of irons is a better "Irons" match than one that's
+ *  mostly irons plus a stray driver entry. Sessions don't carry an explicit focus tag; this reads
+ *  it off the clubs actually logged, the same way SessionsPage's history label already does. */
+function sessionFocusScore(s: Session, focus: FittingFocus): number {
+  if (focus === "full-bag" || s.clubs.length === 0) return s.clubs.length > 0 ? 1 : 0;
+  const matching = s.clubs.filter((c) => clubMatchesFocus(c.club, focus)).length;
+  return matching / s.clubs.length;
+}
+
 function CompassIcon() {
   return (
     <div className="relative h-5 w-5 shrink-0">
@@ -38,10 +51,28 @@ function CompassIcon() {
 function App() {
   const [tab, setTab] = useState<Tab>("Landing");
   const sessionApi = useSession();
+  const savedSessionsApi = useSavedSessions();
   const equipmentApi = useEquipmentSet();
   const { handedness, setHandedness } = useHandedness();
   const { units, setUnits } = useUnits();
   const { fittingFocus, setFittingFocus } = useFittingFocus();
+
+  // "Start an analysis" shouldn't always drop the golfer into a blank Driver prompt — if the
+  // in-progress session already fits the chosen focus, resume it as-is; otherwise pull in whichever
+  // saved session best matches that focus (most in-focus, then most recent) so returning to, say,
+  // "Irons" reopens prior iron data instead of re-asking for it. Only truly new territory (nothing
+  // logged for this focus anywhere) falls through to DataEntryPage's empty-session prompt.
+  function handleStartAnalysis() {
+    const currentMatches = sessionApi.session.clubs.some((c) => clubMatchesFocus(c.club, fittingFocus));
+    if (!currentMatches) {
+      const candidates = savedSessionsApi.sessions
+        .map((s) => ({ s, score: sessionFocusScore(s, fittingFocus) }))
+        .filter((c) => c.score > 0)
+        .sort((a, b) => b.score - a.score || b.s.date.localeCompare(a.s.date));
+      if (candidates.length > 0) sessionApi.setSession(candidates[0].s);
+    }
+    setTab("Data");
+  }
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -109,7 +140,7 @@ function App() {
             handedness={handedness}
             fittingFocus={fittingFocus}
             onChangeFittingFocus={setFittingFocus}
-            onGetStarted={() => setTab("Data")}
+            onGetStarted={handleStartAnalysis}
             onViewReport={() => setTab("Dashboard")}
           />
         )}
