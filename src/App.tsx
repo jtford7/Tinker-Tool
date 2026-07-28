@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSession } from "./hooks/useSession";
 import { LandingPage } from "./pages/LandingPage";
 import { DataEntryPage } from "./pages/DataEntryPage";
@@ -13,6 +13,7 @@ import { useBudget } from "./hooks/useBudget";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { buildSampleSession } from "./lib/sampleSession";
+import { isDemoTab } from "./lib/demoMode";
 import { StartTinkeringModal } from "./components/StartTinkeringModal";
 
 /** Flat tab bar, not numbered wizard steps — but not every tab is reachable at every point either.
@@ -57,7 +58,12 @@ function CompassIcon() {
 }
 
 function App() {
-  const [tab, setTab] = useState<Tab>("Landing");
+  // "View sample dashboard" opens a separate tab (?demo=1) rather than swapping out the current
+  // page — the golfer's own in-progress Data entry stays put in the original tab instead of being
+  // replaced by a fabricated bag, which was confusing anyone who'd already started entering real
+  // shots. Checked once on mount to seed initial state, so the popout tab lands straight on
+  // Dashboard already showing the sample data instead of a flash of the landing page.
+  const [tab, setTab] = useState<Tab>(() => (isDemoTab() ? "Dashboard" : "Landing"));
   const sessionApi = useSession();
   const equipmentApi = useEquipmentSet();
   const { handedness, setHandedness } = useHandedness();
@@ -66,13 +72,17 @@ function App() {
   const { budgetUSD, setBudget } = useBudget();
   const [showIntake, setShowIntake] = useState(false);
 
-  // "View sample dashboard" — a transient, in-memory-only preview of Dashboard/Recommendations
-  // with a fabricated bag, never written into the real session (sessionApi.session/localStorage
-  // stay untouched) and never saved to History on its own. Cached per "viewing" so its ids stay
-  // stable across re-renders instead of a fresh buildSampleSession() (with new crypto.randomUUID()
-  // ids) on every render, which would otherwise break React keys and reset UI selection state.
-  const [viewingSample, setViewingSample] = useState(false);
-  const [sampleSession, setSampleSession] = useState<Session | null>(null);
+  // A transient, in-memory-only preview of Dashboard/Recommendations with a fabricated bag, never
+  // written into the real session (sessionApi.session/localStorage stay untouched) and never saved
+  // to History on its own. Cached per "viewing" so its ids stay stable across re-renders instead of
+  // a fresh buildSampleSession() (with new crypto.randomUUID() ids) on every render, which would
+  // otherwise break React keys and reset UI selection state.
+  const [viewingSample, setViewingSample] = useState(isDemoTab);
+  const [sampleSession] = useState<Session | null>(() => (isDemoTab() ? buildSampleSession() : null));
+
+  useEffect(() => {
+    if (isDemoTab()) document.title = "Sample Dashboard — Tinker Tool";
+  }, []);
 
   // Fires once the "Start Tinkering" intake modal is answered (or skipped — every field there has
   // a sane default already). Always begins a genuinely blank session, waiting for input — that's
@@ -92,9 +102,8 @@ function App() {
   }
 
   function handleSeeSample() {
-    setSampleSession(buildSampleSession());
-    setViewingSample(true);
-    setTab("Dashboard");
+    const url = `${window.location.origin}${window.location.pathname}?demo=1`;
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   // Every path back to the landing page — the header logo, the "Home" nav pill — drops the sample
