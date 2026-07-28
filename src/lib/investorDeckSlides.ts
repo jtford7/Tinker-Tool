@@ -1,7 +1,6 @@
 /** Typed content for the investor deck's slides — DeckCarousel renders real screenshots for all of
  *  them (see deckSlideImages.ts) and falls back to this structured layout data only if a screenshot
- *  is ever missing. The roadmap slide (shipped/next) was dropped once its "next" items (Foresight
- *  CSV/XLSX verification, the Foresight PDF parser, and the equipment backend) all shipped. */
+ *  is ever missing. */
 
 export type DeckSlide =
   | { kind: "title"; eyebrow: string; heading: string; body: string }
@@ -41,6 +40,7 @@ export type DeckSlide =
       flags: { label: string; body: string; severity: "green" | "yellow" }[];
       quote: string;
     }
+  | { kind: "roadmap"; eyebrow: string; heading: string; shipped: string[]; next: string[] }
   | { kind: "closing"; heading: string; body: string };
 
 export const INVESTOR_DECK_SLIDES: DeckSlide[] = [
@@ -84,19 +84,6 @@ export const INVESTOR_DECK_SLIDES: DeckSlide[] = [
     ],
   },
   {
-    kind: "table",
-    eyebrow: "Import",
-    heading: "One import path, any format — with honest coverage",
-    body: "Fields a format doesn't carry import as \"not available\" — the analysis engine skips checks that depend on them instead of fabricating flags off zeroed data.",
-    headers: ["Format", "Coverage", "Status"],
-    rows: [
-      { col1: "TrackMan Report PDF", col2: "Per-club speed, smash, launch, spin, carry, total.", status: "VERIFIED" },
-      { col1: "TrackMan CSV / XLSX", col2: "Adds face angle, club path, dynamic loft, spin axis, curve.", status: "VERIFIED" },
-      { col1: "Foresight CSV / XLSX", col2: "Wired up, flagged in the UI until confirmed against a real export.", status: "UNVERIFIED" },
-      { col1: "Foresight PDF", col2: "No sample or format description available yet.", status: "NOT BUILT" },
-    ],
-  },
-  {
     kind: "dashboard",
     eyebrow: "Dashboard",
     heading: "A dashboard built like an instrument panel",
@@ -128,6 +115,23 @@ export const INVESTOR_DECK_SLIDES: DeckSlide[] = [
       { label: "Dispersion outside tolerance", body: "Left miss exceeds tolerance.", severity: "yellow" },
     ],
     quote: "Fitting heuristics are directional approximations built from published, well-known fitting conventions — not a proprietary black box.",
+  },
+  {
+    kind: "roadmap",
+    eyebrow: "Roadmap",
+    heading: "What's built, what's next",
+    shipped: [
+      "Manual entry, analysis engine, and full report view",
+      "TrackMan PDF and CSV/XLSX import, verified against real exports",
+      "Data Fitter recommendation engine + 340+ head / 115+ shaft / 65 ball database",
+      "Session save/compare, PDF export, what-if sliders",
+    ],
+    next: [
+      "Verify the Foresight CSV/XLSX parser against a real GCQuad/GC3 export",
+      "Build the Foresight PDF parser once a sample export is sourced",
+      "Move equipment reference data off static JSON onto a maintained backend",
+      "Multi-fitter accounts for shops managing many golfer sessions",
+    ],
   },
   {
     kind: "closing",
