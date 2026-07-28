@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Session } from "../types/shot";
 import type { Handedness } from "../hooks/useHandedness";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
+import { DeckCarousel } from "../components/DeckCarousel";
 
 interface LandingPageProps {
   session: Session;
@@ -10,24 +11,6 @@ interface LandingPageProps {
   onViewReport: () => void;
   onSeeSample: () => void;
 }
-
-const STEPS = [
-  {
-    n: "01",
-    title: "Import",
-    body: "TrackMan and Foresight files parse straight into per-club shot tables, or enter shots by hand.",
-  },
-  {
-    n: "02",
-    title: "Analyze",
-    body: "Dispersion, launch/spin windows, and bag gapping surface flags automatically, with the math shown.",
-  },
-  {
-    n: "03",
-    title: "Recommend",
-    body: "The Data Fitter scores a 340+ head, 115+ shaft, 65-ball equipment database against your measured targets.",
-  },
-];
 
 const SAMPLE_TARGETS = [
   { label: "Ball speed", target: 149, unit: "MPH", decimals: 0 },
@@ -125,7 +108,7 @@ export function LandingPage({ session, handedness, onStartTinkering, onViewRepor
                 onClick={onSeeSample}
                 className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
               >
-                See how it works
+                View sample dashboard
               </button>
             )}
           </div>
@@ -166,15 +149,7 @@ export function LandingPage({ session, handedness, onStartTinkering, onViewRepor
         <div className="mb-8 font-mono text-xs font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
           How it works
         </div>
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
-          {STEPS.map((step) => (
-            <div key={step.n}>
-              <div className="mb-3.5 font-mono text-[34px] font-bold text-[#1e4d36]">{step.n}</div>
-              <div className="mb-2 text-[19px] font-semibold tracking-tight text-[#1c1b18]">{step.title}</div>
-              <p className="text-[14.5px] leading-relaxed text-[rgba(28,27,24,0.6)]">{step.body}</p>
-            </div>
-          ))}
-        </div>
+        <DeckCarousel />
       </div>
     </div>
   );

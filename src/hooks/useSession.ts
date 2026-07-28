@@ -3,8 +3,6 @@ import type { ClubType } from "../types/club";
 import type { Session, ShotEntry, ShotMetrics } from "../types/shot";
 import { newShot } from "../lib/newShot";
 import { calcSmashFactor, calcSpinLoft } from "../lib/derive";
-import { buildSampleSession } from "../lib/sampleSession";
-import { isDemoMode } from "../lib/demoMode";
 
 const CURRENT_SESSION_KEY = "tinker-tool-current-session";
 
@@ -19,13 +17,10 @@ function blankSession(): Session {
 
 /** The in-progress session the golfer is actively entering/reviewing data for — separate from the
  *  explicit "Saved Sessions" list (History tab), but still persisted so reopening the app resumes
- *  where they left off instead of always starting from a blank prompt. A "See how it works" demo
- *  tab (opened via ?demo=1, see lib/demoMode.ts) is the one exception: it seeds from the fabricated
- *  sample bag instead of localStorage, and never writes its session back — same-origin tabs share
- *  localStorage, so persisting the demo session would leak into / overwrite the golfer's real
- *  in-progress session in their other tab the next time either one reloads. */
+ *  where they left off instead of always starting from a blank prompt. The "View sample dashboard"
+ *  preview (see App.tsx's viewingSample/sampleSession state) is a separate, purely in-memory bag
+ *  that never touches this storage at all, so it can't leak into or overwrite the real session here. */
 function readStoredCurrentSession(): Session {
-  if (isDemoMode()) return buildSampleSession();
   try {
     const raw = localStorage.getItem(CURRENT_SESSION_KEY);
     if (!raw) return blankSession();
@@ -40,7 +35,6 @@ export function useSession() {
   const [session, setSession] = useState<Session>(readStoredCurrentSession);
 
   useEffect(() => {
-    if (isDemoMode()) return;
     try {
       localStorage.setItem(CURRENT_SESSION_KEY, JSON.stringify(session));
     } catch {
