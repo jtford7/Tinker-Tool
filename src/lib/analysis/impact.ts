@@ -1,7 +1,7 @@
 import type { ShaftSpec, HeadSpec } from "../../types/equipment";
 import type { ProjectedImpact } from "../../types/analysis";
 
-const PROFILE_STEP: Record<string, number> = { low: 0, mid: 1, high: 2 };
+export const PROFILE_STEP: Record<string, number> = { low: 0, mid: 1, high: 2 };
 
 export const CAVEAT =
   "Directional estimate based on published shaft/head profiles, not a guarantee — real numbers require an actual fitting session on a launch monitor.";
@@ -81,6 +81,8 @@ export function projectShaftChange(
     launchDelta: `${launchMid >= 0 ? "+" : ""}${launchLo} to ${launchMid >= 0 ? "+" : ""}${launchHi}°`,
     spinDelta: `${spinMid >= 0 ? "+" : ""}${spinLo} to ${spinMid >= 0 ? "+" : ""}${spinHi}rpm`,
     carryDelta: `${carryLo}-${carryHi}yds`,
+    carryLo,
+    carryHi,
     caveat: CAVEAT,
   };
 }

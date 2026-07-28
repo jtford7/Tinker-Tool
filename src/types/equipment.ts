@@ -4,13 +4,27 @@ export type ShaftFlex = "L" | "A" | "R" | "S" | "X";
 
 export type LaunchSpinProfile = "low" | "mid" | "high";
 
+/** Player-type positioning within a brand+category — the main thing that actually splits price
+ *  within the same brand and year (a forged players iron and a cast game-improvement iron from
+ *  the same brand/season are priced differently; a tour driver and a max-forgiveness driver from
+ *  the same season usually aren't, so this matters more for irons/wedges than for driver/wood/
+ *  hybrid). Derived from the existing forgiveness/workability tendencies — "tour" = low
+ *  forgiveness/high workability (players'/blade), "game-improvement" = high forgiveness/low
+ *  workability (max-forgiveness/cast), "standard" = anything in between (players-distance /
+ *  mainstream). See lib/pricing.ts for how this feeds the price estimate. */
+export type EquipmentTier = "tour" | "standard" | "game-improvement";
+
 export interface HeadSpec {
   id: string;
   brand: string;
   model: string;
   category: "driver" | "wood" | "hybrid" | "iron" | "wedge";
+  tier: EquipmentTier;
   year?: number;
-  msrpUsd?: number; // verified 2026 MSRP in USD; absent where no verified price is available
+  /** Real launch-year MSRP (USD), researched per model rather than blended by brand+category —
+   *  see lib/pricing.ts. Optional so catalog growth doesn't require pricing research before a new
+   *  entry can be added; falls back to a brand+category anchor when absent. */
+  msrpUSD?: number;
   loftOptions?: number[]; // available lofts, deg
   image?: string; // path under /equipment-images/, falls back to category silhouette
   /** Fitting-relevant tendencies, relative to the field of clubs in that category/year — used by
@@ -30,7 +44,10 @@ export interface ShaftSpec {
   model: string;
   category: "wood" | "iron"; // driver/wood shafts vs iron shafts (weight/torque ranges differ)
   year?: number;
-  msrpUsd?: number; // verified 2026 MSRP in USD; absent where no verified price is available
+  /** Real launch-year MSRP (USD), researched per model rather than blended by brand — see
+   *  lib/pricing.ts. Optional so catalog growth doesn't require pricing research before a new
+   *  entry can be added; falls back to a brand+category anchor when absent. */
+  msrpUSD?: number;
   flexOptions: ShaftFlex[];
   weightRangeGrams: [number, number];
   torqueRangeDeg: [number, number];
@@ -62,6 +79,10 @@ export interface ClubBuild {
   shaftFlex?: ShaftFlex;
   shaftWeightGrams?: number;
   gripModel?: string;
+  /** Loft in degrees. Undefined falls back to the club's standard nominal loft (see
+   *  `NOMINAL_LOFT` in types/club.ts) — set explicitly to override, most commonly for wedges
+   *  bent to a non-standard loft. */
+  loftDeg?: number;
 }
 
 export interface BagEquipment {

@@ -5,43 +5,45 @@ import type { Handedness } from "../hooks/useHandedness";
 import type { UnitSystem } from "../hooks/useUnits";
 import { FittingTargetsSection } from "../components/FittingTargetsSection";
 import { analyzeBag } from "../lib/analysis";
-import { projectShaftChange } from "../lib/analysis/impact";
-import { findShaft } from "../data/equipment";
 import { FlagRow } from "../components/FlagBadge";
 import { DispersionChart } from "../components/charts/DispersionChart";
 import { LaunchSpinChart } from "../components/charts/LaunchSpinChart";
 import { CarryHistogram } from "../components/charts/CarryHistogram";
 import { BagGappingChart } from "../components/BagGappingChart";
-import { WhatIfPanel } from "../components/WhatIfPanel";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
-import { NOMINAL_LOFT, categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
-import { CATEGORY_COLOR, STATUS_COLOR } from "../lib/categoryColor";
-import { driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
+import { byClubOrder, categoryOf, clubDisplayLabel, clubMatchesFocus, type ClubType, type FittingFocus } from "../types/club";
+import { CATEGORY_COLOR } from "../lib/categoryColor";
+import { clubLaunchSpinWindow, driverLaunchWindow, driverSpinWindow } from "../lib/analysis/benchmarks";
 
 interface ReportPageProps {
   session: Session;
   equipment: EquipmentSet;
   handedness: Handedness;
   units: UnitSystem;
-  /** True for the Landing page's "See a sample dashboard" preview — shows a badge so it's never
-   *  mistaken for the golfer's own analysis. */
-  isSample?: boolean;
+  fittingFocus: FittingFocus;
 }
 
-export function ReportPage({ session, equipment, handedness, units, isSample }: ReportPageProps) {
+export function ReportPage({ session, equipment, handedness, units, fittingFocus }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
-  const activeClub = selectedClub ?? session.clubs[0]?.club ?? null;
+  // Scope the dashboard to the golfer's chosen fitting focus — falls back to the full bag if
+  // nothing in the session actually falls inside the focus (e.g. they picked "Wedges" but only
+  // logged irons), so a mismatched focus never leaves the page looking empty.
+  const focusedClubs = useMemo(() => {
+    const inFocus = session.clubs.filter((c) => clubMatchesFocus(c.club, fittingFocus));
+    return inFocus.length > 0 ? inFocus : session.clubs;
+  }, [session.clubs, fittingFocus]);
+  const activeClub = selectedClub ?? focusedClubs[0]?.club ?? null;
 
   const gapRows = useMemo(() => {
-    const rows = session.clubs
+    const rows = focusedClubs
       .map((entry) => {
         const stats = computeClubStats({ ...entry, shots: flagOutliers(entry.shots) });
         if (!stats || stats.carryDistance.n === 0) return null;
         return { club: entry.club, carry: stats.carryDistance.median, color: CATEGORY_COLOR[categoryOf(entry.club)].hex };
       })
       .filter((r): r is NonNullable<typeof r> => r !== null)
-      .sort((a, b) => NOMINAL_LOFT[a.club] - NOMINAL_LOFT[b.club]);
+      .sort((a, b) => byClubOrder(a.club, b.club));
 
     return rows.map((r, i) => {
       const next = rows[i + 1];
@@ -49,7 +51,7 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
       const flagged = gap !== null && gap > 30;
       return { ...r, flagged };
     });
-  }, [session.clubs]);
+  }, [focusedClubs]);
 
   const gapTakeaway = useMemo(() => {
     const flaggedRow = gapRows.find((r) => r.flagged);
@@ -61,17 +63,20 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
     return (
       <div className="p-3 sm:p-4">
         <p className="text-sm text-[rgba(28,27,24,0.5)]">
-          Add shot data on the Data Input tab to generate a fitting report.
+          Add shot data on the Data tab to generate a fitting report.
         </p>
       </div>
     );
   }
 
-  const activeCa = analysis.clubs.find((ca) => ca.club === activeClub);
   const activeEntry = session.clubs.find((c) => c.club === activeClub);
   const activeShots = activeEntry ? flagOutliers(activeEntry.shots) : [];
   const activeStats = activeEntry ? computeClubStats({ ...activeEntry, shots: activeShots }) : null;
   const activeCatColor = activeClub ? CATEGORY_COLOR[categoryOf(activeClub)] : CATEGORY_COLOR.driver;
+  const activeClubAnalysis = activeClub ? analysis.clubs.find((c) => c.club === activeClub) : undefined;
+  const activeHasRedFlag = activeClubAnalysis?.flags.some((f) => f.severity === "red") ?? false;
+  const activeHasYellowFlag = activeClubAnalysis?.flags.some((f) => f.severity === "yellow") ?? false;
+  const activeTopFlag = activeClubAnalysis?.flags.find((f) => f.severity !== "green");
 
   const dispersionPoints = activeShots.map((s) => ({
     side: s.metrics.curveDistance,
@@ -84,14 +89,19 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
     excluded: s.excluded,
   }));
   const carryValues = activeShots.filter((s) => !s.excluded).map((s) => s.metrics.carryDistance);
-  const launchSpinWindow =
-    activeClub && categoryOf(activeClub) === "driver" && activeStats && activeStats.clubSpeed.n > 0
-      ? (() => {
-          const [launchLo, launchHi] = driverLaunchWindow(activeStats.clubSpeed.median);
-          const [spinLo, spinHi] = driverSpinWindow(activeStats.clubSpeed.median);
-          return { launchLo, launchHi, spinLo, spinHi };
-        })()
-      : undefined;
+  // Driver/mini-driver scale their window with the golfer's own measured clubhead speed; every
+  // other club uses a fixed, loft-driven window that doesn't need clubSpeed data to be present.
+  const launchSpinWindow = !activeClub
+    ? undefined
+    : categoryOf(activeClub) === "driver"
+      ? activeStats && activeStats.clubSpeed.n > 0
+        ? (() => {
+            const [launchLo, launchHi] = driverLaunchWindow(activeStats.clubSpeed.median);
+            const [spinLo, spinHi] = driverSpinWindow(activeStats.clubSpeed.median);
+            return { launchLo, launchHi, spinLo, spinHi };
+          })()
+        : undefined
+      : clubLaunchSpinWindow(activeClub);
 
   const outsideWindowCount = launchSpinWindow
     ? launchSpinPoints.filter(
@@ -99,23 +109,9 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
       ).length
     : 0;
 
-  const currentBuild = activeClub ? equipment.current.builds[activeClub] : undefined;
-  const candidateBuild = activeClub ? equipment.candidate.builds[activeClub] : undefined;
-  const impact =
-    currentBuild?.shaftId && candidateBuild?.shaftId
-      ? projectShaftChange(findShaft(currentBuild.shaftId), findShaft(candidateBuild.shaftId))
-      : null;
-
   return (
     <div className="space-y-5 p-3 sm:p-4">
-      <div className="no-print flex items-center justify-between gap-2">
-        {isSample ? (
-          <span className="rounded-full border border-[#e5e2dc] bg-[#f1efe9] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.6)]">
-            Sample data
-          </span>
-        ) : (
-          <span />
-        )}
+      <div className="no-print flex justify-end">
         <button
           type="button"
           onClick={() => window.print()}
@@ -129,26 +125,30 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <section className="max-w-2xl">
             <div
-              className="mb-1 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wide"
-              style={{ color: analysis.recommendations.length > 0 ? "var(--status-critical)" : "var(--status-good)" }}
+              className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wide"
+              style={{
+                color: activeHasRedFlag
+                  ? "var(--status-critical)"
+                  : activeHasYellowFlag
+                    ? "var(--status-warning)"
+                    : "var(--status-good)",
+              }}
             >
-              {analysis.recommendations.length > 0 ? "Verdict" : "All clear"}
-              {isSample && (
-                <span className="rounded-full bg-[rgba(28,27,24,0.08)] px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-[rgba(28,27,24,0.6)]">
-                  Sample data
-                </span>
-              )}
+              {activeHasRedFlag ? "Verdict" : activeHasYellowFlag ? "Worth a look" : "All clear"}
             </div>
             <h1 className="mb-1.5 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[30px]">
-              {analysis.recommendations[0]?.action ?? "Your setup checks out."}
+              {activeClubAnalysis?.verdict ?? (activeClub ? `Add shot data for ${clubDisplayLabel(activeClub)} to get a verdict.` : "Add shot data to get a verdict.")}
             </h1>
             <p className="text-sm text-[rgba(28,27,24,0.6)]">
-              {analysis.recommendations[0]?.rationale ??
-                "No material issues flagged across your bag — current setup matches your numbers."}
+              {activeTopFlag?.message ??
+                "No material issues flagged for this club — current setup matches your numbers."}
             </p>
           </section>
           <div className="flex flex-wrap justify-end gap-2">
-            {session.clubs.map((c) => (
+            {focusedClubs
+              .slice()
+              .sort((a, b) => byClubOrder(a.club, b.club))
+              .map((c) => (
               <button
                 key={c.club}
                 type="button"
@@ -168,7 +168,7 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
-            <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Dispersion &mdash; {activeClub}</div>
+            <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Dispersion &mdash; {activeClub ? clubDisplayLabel(activeClub) : ""}</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
               Downrange vs. left/right offset
             </div>
@@ -191,7 +191,9 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
           <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
             <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Launch &amp; spin window</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
-              {launchSpinWindow ? `Green box = optimal for ${activeClub}` : "No optimal window computed for this club"}
+              {launchSpinWindow
+                ? `Green box = optimal for ${activeClub ? clubDisplayLabel(activeClub) : ""}`
+                : "Add club speed data to compute a window for this club"}
             </div>
             {launchSpinPoints.length > 0 ? (
               <LaunchSpinChart points={launchSpinPoints} window={launchSpinWindow} color={activeCatColor.hex} width={480} height={260} />
@@ -201,14 +203,14 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
             <p className="mt-3 border-t border-[#e5e2dc] pt-2.5 text-xs text-[rgba(28,27,24,0.55)]">
               {launchSpinWindow
                 ? `${outsideWindowCount} of ${launchSpinPoints.length} shots fall outside the optimal launch/spin window.`
-                : "Optimal-window overlay is only computed for driver right now."}
+                : "Add club speed data for this club to compute an optimal-window overlay."}
             </p>
           </div>
 
           <div className="rounded-lg border border-[#e5e2dc] bg-white p-6">
             <div className="mb-0.5 text-sm font-semibold text-[#1c1b18]">Carry distance distribution</div>
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wide text-[rgba(28,27,24,0.4)]">
-              {activeClub} &middot; {carryValues.length} shots
+              {activeClub ? clubDisplayLabel(activeClub) : ""} &middot; {carryValues.length} shots
             </div>
             {carryValues.length > 0 ? (
               <CarryHistogram values={carryValues} color={activeCatColor.hex} width={480} height={260} />
@@ -232,7 +234,7 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
           </div>
         </div>
 
-        {activeClub && categoryOf(activeClub) === "driver" && (
+        {activeClub && (
           <FittingTargetsSection
             club={activeClub}
             units={units}
@@ -240,41 +242,9 @@ export function ReportPage({ session, equipment, handedness, units, isSample }: 
             avgLaunchAngle={activeStats && activeStats.launchAngle.n > 0 ? activeStats.launchAngle.median : undefined}
             avgSpinRate={activeStats && activeStats.spinRate.n > 0 ? activeStats.spinRate.median : undefined}
             avgCarry={activeStats && activeStats.carryDistance.n > 0 ? activeStats.carryDistance.median : undefined}
+            avgSmashFactor={activeStats && activeStats.smashFactor.n > 0 ? activeStats.smashFactor.median : undefined}
+            avgDescentAngle={activeStats && activeStats.descentAngle.n > 0 ? activeStats.descentAngle.median : undefined}
           />
-        )}
-
-        {activeCa && (
-          <section className="rounded-lg border-l-4 bg-white p-3" style={{ borderLeftColor: activeCatColor.hex }}>
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[#1c1b18]">Flags for {activeClub}</h2>
-              <span
-                className="rounded px-2 py-0.5 text-[10px] font-medium text-white"
-                style={{ backgroundColor: activeCa.goodStuff ? STATUS_COLOR.good : STATUS_COLOR.warning }}
-              >
-                {activeCa.goodStuff ? "Good stuff" : "Opportunity found"}
-              </span>
-            </div>
-            <div className="space-y-1.5">
-              {activeCa.flags.map((f, i) => (
-                <FlagRow key={i} flag={f} />
-              ))}
-              {impact && (
-                <div className="mt-2 rounded border border-[#e5e2dc] bg-[#faf9f6] px-3 py-2 text-xs">
-                  <p className="font-medium" style={{ color: activeCatColor.hex }}>
-                    Projected impact of candidate shaft
-                  </p>
-                  <p className="mt-1 text-[rgba(28,27,24,0.7)]">{impact.description}</p>
-                  <p className="mt-1 font-numeric text-[rgba(28,27,24,0.7)]">
-                    Launch {impact.launchDelta} · Spin {impact.spinDelta} · Carry {impact.carryDelta}
-                  </p>
-                  <p className="mt-1 text-[10px] text-[rgba(28,27,24,0.5)]">{impact.caveat}</p>
-                </div>
-              )}
-            </div>
-            <div className="no-print mt-3">
-              <WhatIfPanel club={activeClub ?? ""} />
-            </div>
-          </section>
         )}
 
         {analysis.bagLevelFlags.length > 0 && (

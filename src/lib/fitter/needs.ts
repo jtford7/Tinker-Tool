@@ -42,6 +42,21 @@ function weightTargetFor(category: ReturnType<typeof categoryOf>, clubSpeed: num
   return isIronLike ? bySkill[skillLevel] + 40 : bySkill[skillLevel];
 }
 
+/** Same weight/flex target math as above, bundled for callers that want both at once — used both
+ *  by computeFittingNeeds (per-club) and by the Fitter's group-level shaft recommendation for
+ *  irons/wedges, which targets the whole set from one aggregate clubSpeed rather than each club's
+ *  own number (a real iron/wedge set plays one consistent shaft, not one per club). */
+export function shaftTargetFor(
+  category: ReturnType<typeof categoryOf>,
+  clubSpeed: number | undefined,
+  skillLevel: FitterIntake["skillLevel"],
+): { weightTargetGrams: number; flexTarget: ShaftFlex } {
+  return {
+    weightTargetGrams: weightTargetFor(category, clubSpeed, skillLevel),
+    flexTarget: flexTargetFor(clubSpeed, skillLevel),
+  };
+}
+
 function flexTargetFor(clubSpeed: number | undefined, skillLevel: FitterIntake["skillLevel"]): ShaftFlex {
   if (clubSpeed && Number.isFinite(clubSpeed)) {
     if (clubSpeed < 75) return "A";
@@ -140,8 +155,7 @@ export function computeFittingNeeds(
     reasons.push(`You mentioned a ${intake.missTendency} miss — forgiveness and gear-effect-friendly options are weighted higher below.`);
   }
 
-  const weightTargetGrams = weightTargetFor(category, clubSpeed, intake.skillLevel);
-  const flexTarget = flexTargetFor(clubSpeed, intake.skillLevel);
+  const { weightTargetGrams, flexTarget } = shaftTargetFor(category, clubSpeed, intake.skillLevel);
 
   if (clubSpeed === undefined) {
     reasons.push(

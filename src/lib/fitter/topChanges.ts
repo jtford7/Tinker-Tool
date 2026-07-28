@@ -1,10 +1,36 @@
 import type { ClubStats } from "../../types/shot";
 import type { ClubType } from "../../types/club";
 import { categoryOf, NOMINAL_LOFT } from "../../types/club";
-import type { BallSpec, ClubBuild, ShaftFlex, ShaftSpec } from "../../types/equipment";
+import type { BallSpec, HeadSpec, ClubBuild, LaunchSpinProfile, ShaftFlex, ShaftSpec } from "../../types/equipment";
+import type { Handedness } from "../../hooks/useHandedness";
 import type { FittingNeeds } from "./needs";
-import { projectShaftChange } from "../analysis/impact";
-import { SHAFTS, BALLS } from "../../data/equipment";
+import { computeShaftDeltaImpact, describeHeadChange, projectShaftChange, PROFILE_STEP } from "../analysis/impact";
+import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
+import { estimateBallPriceUSD, estimateHeadPriceUSD, estimateShaftPriceUSD, INSTALL_LABOR_USD } from "../pricing";
+import { judgeValue, type CostCategory, type ImpactMetric } from "./valueJudgment";
+
+/** Cost of a shop adjustment (loft bend, lie bend) that doesn't involve buying new equipment —
+ *  a flat estimate, not derived from the equipment catalog like head/shaft/ball costs are. */
+const SHOP_ADJUSTMENT_COST_USD = 30;
+
+function attachValueJudgment(
+  change: TopChange,
+  impactMagnitude: number,
+  metric: ImpactMetric,
+  costUSD: number,
+  costCategory: CostCategory,
+  costIncludesInstall = false,
+): TopChange {
+  const judgment = judgeValue(impactMagnitude, metric, costUSD, costCategory);
+  return {
+    ...change,
+    costUSD,
+    costIncludesInstall,
+    valueTier: judgment.verdict,
+    valueVerdict: judgment.verdictLabel,
+    valueRationale: judgment.rationale,
+  };
+}
 
 const FLEX_LABEL: Record<ShaftFlex, string> = {
   L: "Ladies",
@@ -13,6 +39,15 @@ const FLEX_LABEL: Record<ShaftFlex, string> = {
   S: "Stiff",
   X: "Extra Stiff",
 };
+
+/** Shaft flex/weight target for a whole iron/wedge set, plus how many clubs it applies to — passed
+ *  in by the caller (the Fitter page aggregates clubSpeed across every iron/wedge in the bag)
+ *  since a set is fit as one platform, not club-by-club. See lib/fitter/needs.ts's shaftTargetFor. */
+export interface GroupShaftTarget {
+  weightTargetGrams: number;
+  flexTarget: ShaftFlex;
+  clubCount: number;
+}
 
 export type Confidence = "high" | "medium" | "low";
 
@@ -26,6 +61,21 @@ export interface TopChange {
   /** A specific real catalog product this change points toward, e.g. "Fujikura Ventus Red 5R" —
    *  shown as a small label under the title, distinct from the generic spec-change column. */
   product?: string;
+  /** Estimated USD cost of making this change (catalog MSRP estimate, or a flat shop-adjustment
+   *  fee) — the other half of "is this worth it," alongside the improvement above. */
+  costUSD?: number;
+  /** Whether costUSD bundles a shop install-labor charge on top of the part's MSRP (a shaft/head
+   *  swap always does; a ball purchase or a loft/lie bend never does) — drives the "(+install)"
+   *  suffix in TopChangesList so the labor component is visible instead of silently baked in. */
+  costIncludesInstall?: boolean;
+  /** Which of the four value bands this fell into — for styling the verdict without string-
+   *  matching valueVerdict. See lib/fitter/valueJudgment.ts. */
+  valueTier?: "strong" | "worth-it" | "marginal" | "questionable";
+  /** Short "is this worth it" verdict label, e.g. "Worth the investment" or "Steep cost for the
+   *  gain". */
+  valueVerdict?: string;
+  /** The full plain-language sentence behind the verdict. */
+  valueRationale?: string;
 }
 
 /** Picks the closest real shaft in the catalog to a flex/weight target, for the shaft-change
@@ -42,10 +92,41 @@ function bestShaftMatch(category: "wood" | "iron", flexTarget: ShaftFlex, weight
 
 /** Picks a real lower-spin ball for the ball-switch card — any catalog ball whose driver spin
  *  tendency reads "low", preferring the lowest compression as a (rough) tiebreak. */
+/** Tour-caliber lines only — Titleist Pro V1/Pro V1x/Left Dash/AVX, TaylorMade TP5/TP5x, Srixon
+ *  Z-Star family, Callaway Chrome Tour/Chrome Soft family. A plain "lowest compression among
+ *  low-spin balls" pick keeps surfacing bargain-bin distance balls (Wilson Duo Soft+, Callaway
+ *  Supersoft) as the default recommendation just because they're soft — soft isn't the same as
+ *  tour-caliber, and this app shouldn't default-recommend a ball nobody actually wants fit into. */
+const TOUR_BALL_PATTERNS: RegExp[] = [/^Pro V1/, /^AVX$/, /^TP5/, /^Z-Star/, /^Chrome Tour/, /^Chrome Soft/];
+
 function bestLowSpinBall(): BallSpec | undefined {
-  const candidates = BALLS.filter((b) => b.driverSpinTendency === "low");
+  const lowSpin = BALLS.filter((b) => b.driverSpinTendency === "low");
+  const tourCaliber = lowSpin.filter((b) => TOUR_BALL_PATTERNS.some((re) => re.test(b.model)));
+  const pool = tourCaliber.length > 0 ? tourCaliber : lowSpin;
+  if (pool.length === 0) return undefined;
+  // Within the tour-caliber pool, prefer the low-driver-spin/high-greenside-spin combination that
+  // real tour balls are built for (low off the tee, still checks up around the green) before
+  // falling back to compression as the tiebreak.
+  const withGreenSpin = pool.filter((b) => b.shortGameSpinTendency === "high");
+  const finalPool = withGreenSpin.length > 0 ? withGreenSpin : pool;
+  return finalPool.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
+}
+
+/** Picks the catalog head in this category that best matches the desired spin/launch tendency
+ *  (whichever the swing needs actually call for — an undefined desired value doesn't score), for
+ *  the head-swap card's product pick. Excludes the current head so it never "recommends" the same
+ *  head the golfer is already gaming. */
+function bestHeadMatch(
+  category: "driver" | "wood" | "hybrid",
+  desiredSpin: LaunchSpinProfile | undefined,
+  desiredLaunch: LaunchSpinProfile | undefined,
+  excludeId: string | undefined,
+): HeadSpec | undefined {
+  const candidates = HEADS.filter((h) => h.category === category && h.id !== excludeId && h.spinTendency && h.launchTendency);
   if (candidates.length === 0) return undefined;
-  return candidates.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
+  const score = (h: HeadSpec) =>
+    (desiredSpin && h.spinTendency === desiredSpin ? 1 : 0) + (desiredLaunch && h.launchTendency === desiredLaunch ? 1 : 0);
+  return candidates.reduce((best, h) => (score(h) > score(best) ? h : best));
 }
 
 /** Distills the Fitter's shaft/head math into up to three plain "change this" cards, ranked by how
@@ -58,45 +139,79 @@ export function deriveTopChanges(
   currentBuild: ClubBuild | undefined,
   currentShaft: ShaftSpec | undefined,
   currentBall?: BallSpec,
+  handedness: Handedness = "right",
+  currentHead?: HeadSpec,
+  groupShaftTarget?: GroupShaftTarget,
 ): TopChange[] {
   const category = categoryOf(club);
   const changes: TopChange[] = [];
   const hasMeasuredClubSpeed = needs.clubSpeed !== undefined;
 
-  // 1. Shaft flex/weight.
+  // 1. Shaft flex/weight. Irons/wedges use the whole-set target passed in via groupShaftTarget
+  //    (a real iron/wedge set is built on one consistent shaft platform, not fit club-by-club) —
+  //    falling back to the per-club needs target only if the caller didn't supply one.
+  const isSetShaft = (category === "iron" || category === "wedge") && groupShaftTarget !== undefined;
+  const flexTarget = isSetShaft ? groupShaftTarget!.flexTarget : needs.flexTarget;
+  const weightTargetGrams = isSetShaft ? groupShaftTarget!.weightTargetGrams : needs.weightTargetGrams;
+  const clubCount = isSetShaft ? Math.max(1, groupShaftTarget!.clubCount) : 1;
   const currentFlex = currentBuild?.shaftFlex;
   const currentWeight = currentBuild?.shaftWeightGrams ?? (currentShaft ? Math.round((currentShaft.weightRangeGrams[0] + currentShaft.weightRangeGrams[1]) / 2) : undefined);
-  const flexMismatch = currentFlex !== undefined && currentFlex !== needs.flexTarget;
-  const weightMismatch = currentWeight !== undefined && Math.abs(currentWeight - needs.weightTargetGrams) >= 8;
+  const flexMismatch = currentFlex !== undefined && currentFlex !== flexTarget;
+  const weightMismatch = currentWeight !== undefined && Math.abs(currentWeight - weightTargetGrams) >= 8;
   if (flexMismatch || weightMismatch || (!currentFlex && !currentWeight)) {
-    const targetLabel = FLEX_LABEL[needs.flexTarget];
+    const targetLabel = FLEX_LABEL[flexTarget];
     const specFrom =
       currentFlex || currentWeight ? `${currentFlex ? FLEX_LABEL[currentFlex] : "?"} / ${currentWeight ?? "?"}g` : undefined;
-    const specTo = `${targetLabel} / ${needs.weightTargetGrams}g`;
+    const specTo = `${targetLabel} / ${weightTargetGrams}g`;
     const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
-    const matchedShaft = bestShaftMatch(shaftCategory, needs.flexTarget, needs.weightTargetGrams);
-    changes.push({
+    const matchedShaft = bestShaftMatch(shaftCategory, flexTarget, weightTargetGrams);
+    // Quantify the change the same way the shaft-vs-shaft what-if comparison does, so this card
+    // isn't left with a blank "Expected improvement" whenever a current shaft is on file. Falls
+    // back to a weight-only estimate when a shaft weight is logged but not matched to a real
+    // catalog shaft (no flex/launch/spin profile to project from in that case).
+    const projection = matchedShaft ? projectShaftChange(currentShaft, matchedShaft) : null;
+    const weightOnlyImpact =
+      !projection && currentWeight !== undefined ? computeShaftDeltaImpact(weightTargetGrams - currentWeight, 0, 0) : null;
+    const carryLo = projection?.carryLo ?? weightOnlyImpact?.carryLo;
+    const carryHi = projection?.carryHi ?? weightOnlyImpact?.carryHi;
+    const improvement = carryLo !== undefined && carryHi !== undefined ? `~${carryLo}-${carryHi}yds carry` : undefined;
+    const setNote = isSetShaft && clubCount > 1 ? ` This is a set-level call across all ${clubCount} of your irons/wedges, not a per-club pick.` : "";
+    const shaftChange: TopChange = {
       confidence: hasMeasuredClubSpeed ? "high" : "low",
       title: flexMismatch || weightMismatch ? "Adjust shaft flex and weight" : "Confirm shaft flex and weight",
-      description: hasMeasuredClubSpeed
-        ? `Measured club speed points to a ${targetLabel} flex around ${needs.weightTargetGrams}g for ${club} — ${
+      description: (hasMeasuredClubSpeed
+        ? `Measured club speed points to a ${targetLabel} flex around ${weightTargetGrams}g for ${
+            isSetShaft ? "your iron/wedge set" : club
+          } — ${
             currentFlex || currentWeight ? "your current build doesn't match that." : "you haven't logged a current build to compare against."
           }`
-        : `No measured club speed yet — ${targetLabel} flex around ${needs.weightTargetGrams}g is an estimate from your skill level, not your actual swing.`,
+        : `No measured club speed yet — ${targetLabel} flex around ${weightTargetGrams}g is an estimate from your skill level, not your actual swing.`) + setNote,
       specFrom,
       specTo,
+      improvement,
       product: matchedShaft ? `${matchedShaft.brand} ${matchedShaft.model}` : undefined,
-    });
+    };
+    if (matchedShaft && carryLo !== undefined && carryHi !== undefined) {
+      // Full price of the new shaft(s) plus labor — there's no trade-in credit for the shaft
+      // being replaced at a real fitting shop, so this shouldn't net against what the old one is
+      // separately worth. That undercounted the true cost whenever the old shaft happened to be
+      // similarly priced to the new one.
+      const cost = (estimateShaftPriceUSD(matchedShaft) + INSTALL_LABOR_USD) * clubCount;
+      changes.push(attachValueJudgment(shaftChange, (carryLo + carryHi) / 2, "carryYds", cost, "shaft", true));
+    } else {
+      changes.push(shaftChange);
+    }
   }
 
-  // 1b. Ball switch — only when spin needs to come down and the ball currently in play is
-  //     already a higher-spin construction (or unknown), since a low-spin shaft change alone
-  //     won't fix a ball that's compounding the problem.
-  if ((category === "driver" || category === "wood") && needs.spinDelta === -1 && currentBall?.driverSpinTendency !== "low") {
+  // 1b. Ball switch — driver-only trigger, since driver spin is the standard real-world diagnostic
+  //     for "is my ball too spinny" and ball choice is a single bag-wide pick, not per-club — so
+  //     this card should only ever surface from the driver tab, not be duplicated across every
+  //     wood in the bag.
+  if (category === "driver" && needs.spinDelta === -1 && currentBall?.driverSpinTendency !== "low") {
     const lowSpinBall = bestLowSpinBall();
     if (lowSpinBall) {
       const currentBallLabel = currentBall ? `${currentBall.brand} ${currentBall.model}` : "current ball";
-      changes.push({
+      const ballChange: TopChange = {
         confidence: hasMeasuredClubSpeed && stats && stats.spinRate.n > 0 ? "medium" : "low",
         title: "Switch to a lower-spin ball",
         description: currentBall
@@ -106,37 +221,94 @@ export function deriveTopChanges(
         specTo: `${lowSpinBall.brand} ${lowSpinBall.model}`,
         improvement: "-150 to -250 RPM driver spin",
         product: `${lowSpinBall.brand} ${lowSpinBall.model}`,
-      });
+      };
+      // Full dozen price of the new ball — you buy a new sleeve/dozen outright, you don't get a
+      // refund on the balls already in your bag, so this isn't a net-of-current delta either.
+      const ballCost = estimateBallPriceUSD(lowSpinBall);
+      changes.push(attachValueJudgment(ballChange, 200, "spinRpm", ballCost, "ball"));
     }
   }
 
-  // 2. Loft (driver/wood only — no reliable dialed-in "current loft" is tracked, so this uses the
-  //    nominal loft for the club as a stand-in, clearly framed as directional).
+  // 1c. Head fit (driver/wood/hybrid — the categories where a head swap materially moves spin/
+  //     launch via CG and face design; irons/wedges are more about set composition than a single
+  //     "better" head). Desired tendency comes straight off the same spin/launch deltas the shaft
+  //     card uses, so both cards point the same direction when both fire.
+  if (category === "driver" || category === "wood" || category === "hybrid") {
+    const desiredSpin: LaunchSpinProfile | undefined = needs.spinDelta === -1 ? "low" : needs.spinDelta === 1 ? "high" : undefined;
+    const desiredLaunch: LaunchSpinProfile | undefined = needs.launchDelta === -1 ? "low" : needs.launchDelta === 1 ? "high" : undefined;
+    const currentMatches =
+      currentHead &&
+      (desiredSpin === undefined || currentHead.spinTendency === desiredSpin) &&
+      (desiredLaunch === undefined || currentHead.launchTendency === desiredLaunch);
+    if ((desiredSpin || desiredLaunch) && !currentMatches) {
+      const matchedHead = bestHeadMatch(category, desiredSpin, desiredLaunch, currentHead?.id);
+      if (matchedHead) {
+        const launchStepDelta = PROFILE_STEP[matchedHead.launchTendency ?? "mid"] - PROFILE_STEP[currentHead?.launchTendency ?? "mid"];
+        const spinStepDelta = PROFILE_STEP[matchedHead.spinTendency ?? "mid"] - PROFILE_STEP[currentHead?.spinTendency ?? "mid"];
+        const { carryLo, carryHi } = computeShaftDeltaImpact(0, launchStepDelta, spinStepDelta);
+        const currentHeadLabel = currentHead ? `${currentHead.brand} ${currentHead.model}` : "current head";
+        const headChange: TopChange = {
+          confidence: hasMeasuredClubSpeed && stats && (stats.spinRate.n > 0 || stats.launchAngle.n > 0) ? "medium" : "low",
+          title: currentHead ? "Consider a different head" : "Confirm head fits your numbers",
+          description:
+            describeHeadChange(currentHead, matchedHead) ??
+            `No current head is logged for ${club} — based on your numbers, a ${matchedHead.spinTendency}-spin/${matchedHead.launchTendency}-launch head like this fits better than a generic pick.`,
+          specFrom: currentHeadLabel,
+          specTo: `${matchedHead.brand} ${matchedHead.model}`,
+          improvement: carryLo > 0 || carryHi > 0 ? `~${carryLo}-${carryHi}yds carry` : undefined,
+          product: `${matchedHead.brand} ${matchedHead.model}`,
+        };
+        // Full price of the new head plus labor, same reasoning as the shaft cost above — no
+        // trade-in credit for the head being replaced, so this shouldn't net against its value.
+        const headCost = estimateHeadPriceUSD(matchedHead) + INSTALL_LABOR_USD;
+        changes.push(attachValueJudgment(headChange, (carryLo + carryHi) / 2, "carryYds", headCost, "head", true));
+      }
+    }
+  }
+
+  // 2. Loft (driver/wood only). Uses the actual logged loft when there is one (from the template's
+  //    Loft column or an in-app edit) — that's real data about this specific head, not a guess —
+  //    and only falls back to the club's nominal stock loft when nothing's been logged.
   if ((category === "driver" || category === "wood") && needs.launchDelta !== 0) {
-    const nominal = NOMINAL_LOFT[club];
+    const currentLoft = currentBuild?.loftDeg ?? NOMINAL_LOFT[club];
+    const hasLoggedLoft = currentBuild?.loftDeg !== undefined;
     const delta = needs.launchDelta === 1 ? 1.5 : -1.5;
-    changes.push({
+    // Same "~1yd per 0.3deg launch moved toward the optimal window" rule of thumb used by the
+    // shaft-vs-shaft what-if math (see analysis/impact.ts) — a small band around that estimate.
+    const carryMid = Math.round(Math.abs(delta) / 0.3);
+    const carryLo = Math.max(1, carryMid - 2);
+    const carryHi = carryMid + 2;
+    const loftChange: TopChange = {
       confidence: stats && stats.launchAngle.n > 0 ? "medium" : "low",
       title: needs.launchDelta === 1 ? `Increase ${club.toLowerCase()} loft` : `Decrease ${club.toLowerCase()} loft`,
       description:
         stats && stats.launchAngle.n > 0
           ? `Launch is consistently ${needs.launchDelta === 1 ? "below" : "above"} the optimal window across your recorded shots — static loft looks like part of the shortfall, not swing path alone.`
           : `Based on your questionnaire answers, not measured launch data — add shot data for ${club} to confirm this actually needs a loft change.`,
-      specFrom: `${nominal}°`,
-      specTo: `${round1(nominal + delta)}°`,
-    });
+      specFrom: `${currentLoft}°${hasLoggedLoft ? "" : " (nominal — no loft logged)"}`,
+      specTo: `${round1(currentLoft + delta)}°`,
+      improvement: `~${carryLo}-${carryHi}yds carry`,
+    };
+    // A loft change is a bend at the shop, not a new part — flat adjustment fee, not a catalog price.
+    changes.push(attachValueJudgment(loftChange, (carryLo + carryHi) / 2, "carryYds", SHOP_ADJUSTMENT_COST_USD, "adjustment"));
   }
 
   // 3. Lie angle — always low confidence: a consistent horizontal miss can come from lie angle,
   //    face angle, path, or grip, and this app can't isolate which without a real fitting session.
   if (stats && stats.curveDistance.n >= 3 && Math.abs(stats.curveDistance.median) > 4) {
-    const missRight = stats.curveDistance.median > 0;
+    // curveDistance is stored player-relative (+ = this golfer's own slice/fade side), which is
+    // what the upright/flat fix below keys off — that relationship is the same for both hands.
+    // The plain-English "right"/"left" in the sentence is a real-world compass direction, though,
+    // and slice-side mirrors to the golfer's left for a left-handed golfer, so it needs translating.
+    const missSlice = stats.curveDistance.median > 0;
+    const missRight = handedness === "left" ? !missSlice : missSlice;
     changes.push({
       confidence: "low",
       title: "Consider lie angle",
       description: `A consistent ${missRight ? "right" : "left"}-side miss can point to lie angle, but face angle/path/gear-effect can cause the same pattern — this app can't isolate which without a real fitting session (see the shot-shape flags below).`,
       specFrom: "Standard",
-      specTo: missRight ? "Slightly upright" : "Slightly flat",
+      specTo: missSlice ? "Slightly upright" : "Slightly flat",
+      improvement: "Tighter left/right dispersion",
     });
   }
 

@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ClubType } from "../types/club";
-import { categoryOf } from "../types/club";
+import { byClubOrder, categoryOf } from "../types/club";
 import type { Session } from "../types/shot";
 import type { UnitSystem } from "../hooks/useUnits";
 import { useSavedSessions } from "../hooks/useSavedSessions";
@@ -58,6 +58,18 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
   const { sessions, save, remove } = useSavedSessions();
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  // Without visible feedback, a successful save looked identical to a no-op click, which is
+  // exactly what read as "the save button doesn't work" — and a save that silently failed (e.g.
+  // localStorage quota/private-browsing) looked identical to a successful one. justSaved only
+  // flips true when save() actually confirms the write landed; saveFailed surfaces the other case
+  // instead of pretending it worked. Both reset whenever the session changes so neither lingers
+  // stale over new data.
+  const [justSaved, setJustSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  useEffect(() => {
+    setJustSaved(false);
+    setSaveFailed(false);
+  }, [session.id, session.clubs.length]);
 
   function toggleCompare(id: string) {
     setCompareIds((prev) => {
@@ -70,7 +82,7 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
   const clubsAcrossSessions = useMemo(() => {
     const set = new Set<ClubType>();
     for (const s of sessions) for (const c of s.clubs) set.add(c.club);
-    return Array.from(set);
+    return Array.from(set).sort(byClubOrder);
   }, [sessions]);
 
   const activeClub = selectedClub ?? clubsAcrossSessions[0] ?? null;
@@ -111,12 +123,16 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => save(session)}
+              onClick={() => {
+                const ok = save(session);
+                setJustSaved(ok);
+                setSaveFailed(!ok);
+              }}
               disabled={session.clubs.length === 0}
               className="rounded px-3 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
               style={{ background: "var(--cat-driver)" }}
             >
-              Save "{session.name}"
+              {justSaved ? "Saved ✓" : `Save "${session.name}"`}
             </button>
             <button
               type="button"
@@ -136,9 +152,15 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
         </div>
         <p className="text-xs text-[rgba(28,27,24,0.5)]">
           {session.clubs.length === 0
-            ? "Add shot data on the Data Input tab before saving."
+            ? "Add shot data on the Data tab before saving."
             : `${session.clubs.length} club${session.clubs.length === 1 ? "" : "s"}, ${session.date}.`}
         </p>
+        {saveFailed && (
+          <p className="mt-1 text-xs text-red-700">
+            Couldn't save — your browser's local storage may be full or blocked (private browsing
+            mode blocks this in some browsers).
+          </p>
+        )}
       </section>
 
       <section>

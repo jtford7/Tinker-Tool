@@ -1,5 +1,5 @@
 import type { ClubType } from "../types/club";
-import { categoryOf } from "../types/club";
+import { categoryOf, NOMINAL_LOFT } from "../types/club";
 import type { ClubBuild, ShaftFlex } from "../types/equipment";
 import { HEADS, SHAFTS } from "../data/equipment";
 import { EquipmentSelect } from "./EquipmentSelect";
@@ -43,7 +43,7 @@ export function BuildRow({ club, build, onChange, onApplyToGroup, groupLabel }: 
 
   return (
     <div className="border-b border-[#e5e2dc] py-2 sm:py-1.5">
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[3rem_1fr_1fr_5.5rem_5rem] sm:items-center sm:gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[3rem_1fr_1fr_5.5rem_5rem_4.5rem] sm:items-center sm:gap-2">
         <span className="font-numeric text-xs font-semibold text-[rgba(28,27,24,0.7)] sm:font-normal sm:text-[rgba(28,27,24,0.55)]">
           {club}
         </span>
@@ -89,6 +89,17 @@ export function BuildRow({ club, build, onChange, onApplyToGroup, groupLabel }: 
               title="Leave blank if you don't know the shaft weight"
               value={build?.shaftWeightGrams ?? ""}
               onChange={(e) => onChange({ shaftWeightGrams: e.target.valueAsNumber || undefined })}
+              className="w-full rounded border border-[#e5e2dc] bg-white px-1.5 py-1.5 text-right font-numeric text-xs text-[#1c1b18]"
+            />
+          </div>
+          <div className="flex-1 sm:flex-none">
+            <span className="mb-1 block text-[9px] uppercase text-[rgba(28,27,24,0.5)] sm:hidden">Loft (°)</span>
+            <input
+              type="number"
+              step={0.5}
+              title="Standard loft for this club — change if yours is bent to a non-standard loft"
+              value={build?.loftDeg ?? NOMINAL_LOFT[club]}
+              onChange={(e) => onChange({ loftDeg: e.target.valueAsNumber || undefined })}
               className="w-full rounded border border-[#e5e2dc] bg-white px-1.5 py-1.5 text-right font-numeric text-xs text-[#1c1b18]"
             />
           </div>

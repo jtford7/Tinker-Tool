@@ -10,6 +10,8 @@ export function normalizeClubName(raw: string): ClubType | null {
   const s = raw.trim().toLowerCase().replace(/\s+/g, "");
 
   if (s === "driver" || s === "dr") return "Driver";
+  if (s === "minidriver" || s === "mini") return "MiniDriver";
+  if (s === "utilityiron" || s === "drivingiron" || s === "ui" || s === "di") return "UI";
 
   if (s === "pitchingwedge" || s === "pw" || s === "p") return "PW";
   if (s === "gapwedge" || s === "approachwedge" || s === "gw" || s === "aw" || s === "a") return "GW";

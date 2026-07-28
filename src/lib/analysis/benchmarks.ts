@@ -1,3 +1,5 @@
+import { categoryOf, type ClubCategory, type ClubType } from "../../types/club";
+
 /** Linear interpolation over sorted (x, y) anchor points; clamps outside the table's range. */
 function interp(anchors: [number, number][], x: number): number {
   if (x <= anchors[0][0]) return anchors[0][1];
@@ -90,4 +92,122 @@ export function descentAngleTarget(
 
 function round1(n: number): number {
   return Math.round(n * 10) / 10;
+}
+
+/**
+ * Fixed per-club optimal launch/spin windows for every non-driver club — anchored to widely
+ * published TrackMan/manufacturer optimization tables. Unlike the driver table above (which scales
+ * with clubhead speed), loft dominates the target window far more than swing speed does once
+ * you're past the driver, so these are flat per-club anchors. Same caveat as the driver table:
+ * directional guidance, not a substitute for a real fitting session. Driver/MiniDriver rows are
+ * unused placeholders — those two go through the clubSpeed-scaled driverLaunchWindow/driverSpinWindow
+ * path instead (see clubLaunchSpinWindow below).
+ */
+const CLUB_LAUNCH_SPIN_WINDOW: Record<ClubType, { launch: [number, number]; spin: [number, number] }> = {
+  Driver: { launch: [0, 0], spin: [0, 0] },
+  MiniDriver: { launch: [0, 0], spin: [0, 0] },
+  "2W": { launch: [10, 12.5], spin: [3600, 4400] },
+  "3W": { launch: [11, 13.5], spin: [4000, 4800] },
+  "5W": { launch: [12.5, 15], spin: [4400, 5200] },
+  "7W": { launch: [13.5, 16], spin: [4800, 5600] },
+  "9W": { launch: [14.5, 17], spin: [5200, 6000] },
+  "2H": { launch: [12.5, 15.5], spin: [4200, 5000] },
+  "3H": { launch: [13.5, 16.5], spin: [4500, 5300] },
+  "4H": { launch: [14.5, 17.5], spin: [4800, 5600] },
+  "5H": { launch: [15.5, 18.5], spin: [5100, 5900] },
+  UI: { launch: [13.5, 16.5], spin: [4600, 5400] },
+  "2i": { launch: [14, 17], spin: [5000, 5800] },
+  "3i": { launch: [15, 18], spin: [5400, 6200] },
+  "4i": { launch: [16, 19], spin: [5900, 6700] },
+  "5i": { launch: [17, 20], spin: [6300, 7100] },
+  "6i": { launch: [18, 21], spin: [6800, 7600] },
+  "7i": { launch: [19.5, 22.5], spin: [7300, 8100] },
+  "8i": { launch: [21.5, 24.5], spin: [7900, 8700] },
+  "9i": { launch: [23.5, 26.5], spin: [8500, 9300] },
+  PW: { launch: [25.5, 28.5], spin: [9100, 9900] },
+  GW: { launch: [27.5, 30.5], spin: [9600, 10400] },
+  SW: { launch: [29.5, 33], spin: [10000, 10800] },
+  LW: { launch: [31.5, 35], spin: [10300, 11100] },
+};
+
+/** Optimal launch/spin window for any non-driver club (flat, loft-driven). Driver/MiniDriver
+ *  should go through `clubLaunchSpinWindowScaled` instead, which uses their clubSpeed-scaled window. */
+export function clubLaunchSpinWindow(club: ClubType): { launchLo: number; launchHi: number; spinLo: number; spinHi: number } {
+  const w = CLUB_LAUNCH_SPIN_WINDOW[club];
+  return { launchLo: w.launch[0], launchHi: w.launch[1], spinLo: w.spin[0], spinHi: w.spin[1] };
+}
+
+/** Optimal launch/spin window for any club, given a reference driver clubhead speed — driver and
+ *  mini-driver scale with clubhead speed (see driverLaunchWindow/driverSpinWindow); every other
+ *  club uses its own flat, loft-driven window from the table above. */
+export function clubLaunchSpinWindowScaled(
+  club: ClubType,
+  driverClubSpeed: number,
+): { launchLo: number; launchHi: number; spinLo: number; spinHi: number } {
+  if (categoryOf(club) === "driver") {
+    const clubSpeed = driverClubSpeed * CLUB_SPEED_RATIO[club];
+    const [launchLo, launchHi] = driverLaunchWindow(clubSpeed);
+    const [spinLo, spinHi] = driverSpinWindow(clubSpeed);
+    return { launchLo, launchHi, spinLo, spinHi };
+  }
+  return clubLaunchSpinWindow(club);
+}
+
+/** Typical clubhead speed relative to driver — well-documented ratios (a 7-iron swings roughly
+ *  75% as fast as a driver, etc.) — used to scale ball-speed/launch/spin targets down through the
+ *  bag from a single reference driver clubhead speed (the same swing-speed-tier input already used
+ *  for the driver-only targets). */
+export const CLUB_SPEED_RATIO: Record<ClubType, number> = {
+  Driver: 1,
+  MiniDriver: 0.98,
+  "2W": 0.95,
+  "3W": 0.93,
+  "5W": 0.9,
+  "7W": 0.87,
+  "9W": 0.85,
+  "2H": 0.89,
+  "3H": 0.87,
+  "4H": 0.85,
+  "5H": 0.83,
+  UI: 0.85,
+  "2i": 0.85,
+  "3i": 0.83,
+  "4i": 0.81,
+  "5i": 0.79,
+  "6i": 0.77,
+  "7i": 0.75,
+  "8i": 0.73,
+  "9i": 0.71,
+  PW: 0.69,
+  GW: 0.67,
+  SW: 0.65,
+  LW: 0.63,
+};
+
+/** Typical smash factor (ball speed / club speed) band by category — driver's [1.47, 1.50] matches
+ *  the multiplier the driver ball-speed target already assumed; shorter, more-lofted clubs run
+ *  progressively lower as more of the strike's energy goes into spin loft rather than ball speed. */
+const SMASH_BAND: Record<ClubCategory, [number, number]> = {
+  driver: [1.47, 1.5],
+  wood: [1.42, 1.46],
+  hybrid: [1.38, 1.42],
+  iron: [1.28, 1.34],
+  wedge: [1.15, 1.24],
+};
+
+export function smashFactorTarget(club: ClubType): [number, number] {
+  return SMASH_BAND[categoryOf(club)];
+}
+
+/** Ball-speed target window for any club, given a reference driver clubhead speed. */
+export function clubBallSpeedWindow(club: ClubType, driverClubSpeed: number): [number, number] {
+  const clubSpeed = driverClubSpeed * CLUB_SPEED_RATIO[club];
+  const [smashLo, smashHi] = smashFactorTarget(club);
+  return [Math.round(clubSpeed * smashLo), Math.round(clubSpeed * smashHi)];
+}
+
+/** Carry-distance target window from a ball-speed window — the same ~1.4-1.55yds-per-mph
+ *  convention used for the driver-only target already, applied uniformly across the bag. */
+export function carryWindowFromBallSpeed(ballSpeedLo: number, ballSpeedHi: number): [number, number] {
+  return [Math.round(ballSpeedLo * 1.4), Math.round(ballSpeedHi * 1.55)];
 }

@@ -4,13 +4,12 @@ import type { Handedness } from "../hooks/useHandedness";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
 import { DeckCarousel } from "../components/DeckCarousel";
 
-const DECK_SLIDES = Array.from({ length: 10 }, (_, i) => `/deck/slide-${String(i + 1).padStart(2, "0")}.jpg`);
-
 interface LandingPageProps {
   session: Session;
   handedness: Handedness;
-  onGetStarted: () => void;
+  onStartTinkering: () => void;
   onViewReport: () => void;
+  onSeeSample: () => void;
 }
 
 const SAMPLE_TARGETS = [
@@ -39,7 +38,7 @@ function useHeroProgress() {
   return progress;
 }
 
-export function LandingPage({ session, handedness, onGetStarted, onViewReport }: LandingPageProps) {
+export function LandingPage({ session, handedness, onStartTinkering, onViewReport, onSeeSample }: LandingPageProps) {
   const driverEntry = session.clubs.find((c) => c.club === "Driver");
   const driverStats = useMemo(
     () => (driverEntry ? computeClubStats({ ...driverEntry, shots: flagOutliers(driverEntry.shots) }) : null),
@@ -48,6 +47,13 @@ export function LandingPage({ session, handedness, onGetStarted, onViewReport }:
   const progress = useHeroProgress();
 
   const hasRealDriverData = driverStats && driverStats.ballSpeed.n > 0;
+  // Gates the secondary "view dashboard" link — with no processed data anywhere in the session,
+  // that link would just drop the golfer onto Dashboard's own "add shot data first" empty state,
+  // which is exactly the confusing dead-end this landing page should be steering them away from.
+  const hasAnyProcessedData = session.clubs.some((c) => {
+    const stats = computeClubStats({ ...c, shots: flagOutliers(c.shots) });
+    return stats !== null && Object.values(stats).some((m) => m.n > 0);
+  });
   const targets = hasRealDriverData
     ? [
         { label: "Ball speed", target: driverStats!.ballSpeed.median, unit: "MPH", decimals: 0 },
@@ -78,22 +84,33 @@ export function LandingPage({ session, handedness, onGetStarted, onViewReport }:
           <p className="mb-9 max-w-[460px] text-lg leading-relaxed text-[rgba(28,27,24,0.65)]">
             Upload launch monitor sessions and get a plain-language verdict on shaft, loft, and lie — backed by the shot data, not a sales pitch.
           </p>
+
           <div className="flex flex-wrap items-center gap-3.5">
             <button
               type="button"
-              onClick={onGetStarted}
+              onClick={onStartTinkering}
               className="rounded px-[26px] py-3.5 text-[15px] font-semibold text-white"
               style={{ background: "var(--cat-driver)" }}
             >
-              Start an analysis
+              Start Tinkering
             </button>
-            <button
-              type="button"
-              onClick={onViewReport}
-              className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
-            >
-              See a sample dashboard
-            </button>
+            {hasAnyProcessedData ? (
+              <button
+                type="button"
+                onClick={onViewReport}
+                className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
+              >
+                View my dashboard
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onSeeSample}
+                className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
+              >
+                View sample dashboard
+              </button>
+            )}
           </div>
         </div>
 
@@ -132,7 +149,7 @@ export function LandingPage({ session, handedness, onGetStarted, onViewReport }:
         <div className="mb-8 font-mono text-xs font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
           How it works
         </div>
-        <DeckCarousel slides={DECK_SLIDES} />
+        <DeckCarousel />
       </div>
     </div>
   );

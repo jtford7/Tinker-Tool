@@ -1,8 +1,10 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ClubType } from "../types/club";
 import type { Session, ShotEntry, ShotMetrics } from "../types/shot";
 import { newShot } from "../lib/newShot";
 import { calcSmashFactor, calcSpinLoft } from "../lib/derive";
+
+const CURRENT_SESSION_KEY = "tinker-tool-current-session";
 
 function blankSession(): Session {
   return {
@@ -13,21 +15,47 @@ function blankSession(): Session {
   };
 }
 
+/** The in-progress session the golfer is actively entering/reviewing data for — separate from the
+ *  explicit "Saved Sessions" list (History tab), but still persisted so reopening the app resumes
+ *  where they left off instead of always starting from a blank prompt. The "View sample dashboard"
+ *  preview (see App.tsx's viewingSample/sampleSession state) is a separate, purely in-memory bag
+ *  that never touches this storage at all, so it can't leak into or overwrite the real session here. */
+function readStoredCurrentSession(): Session {
+  try {
+    const raw = localStorage.getItem(CURRENT_SESSION_KEY);
+    if (!raw) return blankSession();
+    const parsed = JSON.parse(raw) as Session;
+    return parsed && Array.isArray(parsed.clubs) ? parsed : blankSession();
+  } catch {
+    return blankSession();
+  }
+}
+
 export function useSession() {
-  const [session, setSession] = useState<Session>(blankSession);
+  const [session, setSession] = useState<Session>(readStoredCurrentSession);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CURRENT_SESSION_KEY, JSON.stringify(session));
+    } catch {
+      // ignore write failures (private browsing, storage full)
+    }
+  }, [session]);
 
   const startNewSession = useCallback(() => {
     setSession(blankSession());
   }, []);
 
   const addClub = useCallback((club: ClubType) => {
+    const newId = crypto.randomUUID();
     setSession((s) => {
       if (s.clubs.some((c) => c.club === club)) return s;
       return {
         ...s,
-        clubs: [...s.clubs, { id: crypto.randomUUID(), club, shots: [newShot(club)] }],
+        clubs: [...s.clubs, { id: newId, club, shots: [newShot(club)] }],
       };
     });
+    return newId;
   }, []);
 
   const removeClub = useCallback((clubEntryId: string) => {

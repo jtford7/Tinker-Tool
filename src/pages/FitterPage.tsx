@@ -2,19 +2,22 @@ import { useMemo, useState } from "react";
 import type { Session } from "../types/shot";
 import type { EquipmentSet } from "../types/equipment";
 import type { Handedness } from "../hooks/useHandedness";
-import { categoryOf, clubDisplayLabel, type ClubType } from "../types/club";
+import { byClubOrder, categoryOf, clubDisplayLabel, clubMatchesFocus, type ClubType, type FittingFocus } from "../types/club";
 import { DEFAULT_INTAKE } from "../types/fitter";
-import { computeFittingNeeds } from "../lib/fitter/needs";
+import { computeFittingNeeds, shaftTargetFor } from "../lib/fitter/needs";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
-import { findBall, findShaft } from "../data/equipment";
+import { median } from "../lib/stats";
+import { findBall, findHead, findShaft } from "../data/equipment";
 import { CATEGORY_COLOR } from "../lib/categoryColor";
 import { TopChangesList } from "../components/fitter/TopChangesList";
-import { deriveTopChanges } from "../lib/fitter/topChanges";
+import { deriveTopChanges, type GroupShaftTarget } from "../lib/fitter/topChanges";
 
 interface FitterPageProps {
   session: Session;
   equipment: EquipmentSet;
   handedness: Handedness;
+  fittingFocus: FittingFocus;
+  budgetUSD?: number;
 }
 
 // No questionnaire UI anymore (see the stripped-down Recommendations page) — computeFittingNeeds
@@ -22,9 +25,17 @@ interface FitterPageProps {
 // default stands in rather than asking the golfer to fill out a form.
 const INTAKE = DEFAULT_INTAKE;
 
-export function FitterPage({ session, equipment }: FitterPageProps) {
+export function FitterPage({ session, equipment, handedness, fittingFocus, budgetUSD }: FitterPageProps) {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
-  const activeEntry = session.clubs.find((c) => c.id === selectedClubId) ?? session.clubs[0];
+  // Scope the club tabs to the golfer's chosen fitting focus — falls back to the full bag if
+  // nothing logged actually falls inside the focus, so a mismatched focus doesn't leave this
+  // page empty.
+  const orderedClubs = useMemo(() => {
+    const inFocus = session.clubs.filter((c) => clubMatchesFocus(c.club, fittingFocus));
+    const scoped = inFocus.length > 0 ? inFocus : session.clubs;
+    return scoped.slice().sort((a, b) => byClubOrder(a.club, b.club));
+  }, [session.clubs, fittingFocus]);
+  const activeEntry = orderedClubs.find((c) => c.id === selectedClubId) ?? orderedClubs[0];
   const selectedClub: ClubType | undefined = activeEntry?.club;
 
   const stats = useMemo(() => {
@@ -40,16 +51,38 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
   const currentBuild = selectedClub ? equipment.current.builds[selectedClub] : undefined;
   const currentShaft = findShaft(currentBuild?.shaftId);
   const currentBall = findBall(equipment.current.ballId);
+  const currentHead = findHead(currentBuild?.headId);
+
+  // Irons and wedges are built on one shaft platform across the whole set, not fit club-by-club —
+  // aggregate club speed across every iron/wedge in the bag (median of medians, one number per
+  // club) and derive a single shared target from that, rather than each club's own measured speed.
+  const groupShaftTarget: GroupShaftTarget | undefined = useMemo(() => {
+    const ironWedgeEntries = session.clubs.filter((c) => {
+      const cat = categoryOf(c.club);
+      return cat === "iron" || cat === "wedge";
+    });
+    if (ironWedgeEntries.length === 0) return undefined;
+    const clubSpeeds = ironWedgeEntries
+      .map((c) => computeClubStats({ ...c, shots: flagOutliers(c.shots) })?.clubSpeed)
+      .filter((cs): cs is NonNullable<typeof cs> => cs !== undefined && cs.n > 0)
+      .map((cs) => cs.median);
+    const aggregateClubSpeed = clubSpeeds.length > 0 ? median(clubSpeeds) : undefined;
+    const target = shaftTargetFor("iron", aggregateClubSpeed, INTAKE.skillLevel);
+    return { ...target, clubCount: ironWedgeEntries.length };
+  }, [session.clubs]);
 
   const topChanges = useMemo(
-    () => (selectedClub && needs ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall) : []),
-    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall],
+    () =>
+      selectedClub && needs
+        ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead, groupShaftTarget)
+        : [],
+    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead, groupShaftTarget],
   );
 
   if (!activeEntry || !selectedClub) {
     return (
       <div className="p-3 sm:p-4">
-        <p className="text-sm text-[rgba(28,27,24,0.5)]">Add shot data on the Data Input tab to get recommendations.</p>
+        <p className="text-sm text-[rgba(28,27,24,0.5)]">Add shot data on the Data tab to get recommendations.</p>
       </div>
     );
   }
@@ -62,11 +95,13 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
             Recommendations
           </div>
           <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[32px]">
-            Three changes, ranked by confidence
+            {topChanges.length === 0
+              ? "No changes to flag"
+              : `${topChanges.length} change${topChanges.length === 1 ? "" : "s"}, ranked by confidence`}
           </h1>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
-          {session.clubs.map((c) => (
+          {orderedClubs.map((c) => (
             <button
               key={c.id}
               type="button"
@@ -84,7 +119,7 @@ export function FitterPage({ session, equipment }: FitterPageProps) {
         </div>
       </div>
 
-      <TopChangesList changes={topChanges} />
+      <TopChangesList changes={topChanges} budgetUSD={budgetUSD} />
 
       <p className="text-[10px] text-[rgba(28,27,24,0.4)]">
         Directional recommendations based on general fitting conventions, not a guarantee — an

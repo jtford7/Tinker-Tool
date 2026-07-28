@@ -14,12 +14,14 @@ type Source = "trackman" | "foresight";
 
 const ACCEPTED_EXT: Record<Source, string> = {
   trackman: ".pdf,.csv,.xlsx",
-  foresight: ".csv,.xlsx",
+  foresight: ".pdf,.csv,.xlsx",
 };
 
 interface UploadImportProps {
   onImport: (imports: { club: ClubType; shots: ShotEntry[] }[]) => void;
-  onSaveSession: () => void;
+  /** Returns whether the save actually persisted — the "Saved ✓" label should only show on a real
+   *  success, not just because the button was clicked. */
+  onSaveSession: () => boolean;
 }
 
 export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
@@ -32,6 +34,7 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [justImported, setJustImported] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   async function handleFile(file: File) {
     setError(null);
@@ -52,7 +55,10 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
       } else if (source === "foresight" && (ext === "csv" || ext === "xlsx")) {
         result = await parseForesightTabular(file);
       } else if (source === "foresight" && ext === "pdf") {
-        throw new Error("Foresight PDF import isn't built yet — no sample export was available to match the layout against. Try a CSV/XLSX export instead.");
+        // Lazy-loaded for the same reason as the TrackMan PDF path — pdfjs-dist is heavy and most
+        // sessions use CSV/XLSX or manual entry instead.
+        const { parseForesightPdf } = await import("../lib/parsers/foresightPdf");
+        result = await parseForesightPdf(file);
       } else {
         throw new Error(`Unsupported file type "${ext}" for ${source === "trackman" ? "TrackMan" : "Foresight"}. Expected ${ACCEPTED_EXT[source]}.`);
       }
@@ -133,7 +139,7 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
           {loading ? "Parsing…" : "Drop a session file here, or click to browse"}
         </span>
         <span className="text-[13px] text-[rgba(28,27,24,0.5)]">
-          {source === "trackman" ? "TrackMan report PDF, CSV, or XLSX" : "Foresight CSV or XLSX"} — one row per shot
+          {source === "trackman" ? "TrackMan report PDF, CSV, or XLSX" : "Foresight report PDF, CSV, or XLSX"} — one row per shot
         </span>
         <input
           type="file"
@@ -154,10 +160,12 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
           PDF report's naming convention (not confirmed against a real multi-club file).
         </p>
       ) : (
-        <p className="mt-2 text-xs text-[#8a6508]">
-          ⚠️ Foresight CSV/XLSX support is best-effort and unverified — no real Foresight export
-          was available to build against, so the column layout is reconstructed from secondhand
-          descriptions. Double-check results carefully, and send a real export to fix this.
+        <p className="mt-2 text-xs text-[rgba(28,27,24,0.5)]">
+          Foresight CSV/XLSX and Session Report PDF are both supported, verified against a real
+          GCQuad session export covering a full bag (driver through lob wedge). Offline/curve
+          distance isn't present in either format and imports as unavailable; the PDF path is also
+          missing Spin Axis, Attack Angle, Club Path, Face Angle, Dynamic Loft, Spin Loft, Peak
+          Height, and Descent Angle — those only show up in the CSV/XLSX export.
         </p>
       )}
 
@@ -173,13 +181,17 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
           <button
             type="button"
             onClick={() => {
-              onSaveSession();
-              setSaved(true);
+              const ok = onSaveSession();
+              setSaved(ok);
+              setSaveFailed(!ok);
             }}
             className="rounded border border-[rgba(30,77,54,0.4)] px-2 py-1 text-[10px] font-medium text-[#1e4d36] hover:bg-[rgba(30,77,54,0.08)]"
           >
             {saved ? "Saved ✓" : "💾 Save session for comparison"}
           </button>
+          {saveFailed && (
+            <p className="text-[10px] text-red-700">Couldn't save — your browser's local storage may be full or blocked.</p>
+          )}
         </div>
       )}
 

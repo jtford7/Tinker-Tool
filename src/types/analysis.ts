@@ -31,6 +31,10 @@ export interface ProjectedImpact {
   launchDelta?: string;
   spinDelta?: string;
   carryDelta?: string;
+  /** Same carry-yards estimate as carryDelta, as raw numbers rather than a formatted string —
+   *  for callers that need to do further math with it (e.g. a cost-vs-benefit value judgment). */
+  carryLo: number;
+  carryHi: number;
   caveat: string;
 }
 

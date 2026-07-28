@@ -1,11 +1,20 @@
-import { driverLaunchWindow, driverSpinWindow } from "./analysis/benchmarks";
+import type { ClubType } from "../types/club";
+import {
+  carryWindowFromBallSpeed,
+  clubBallSpeedWindow,
+  clubLaunchSpinWindowScaled,
+  descentAngleTarget,
+  smashFactorTarget,
+} from "./analysis/benchmarks";
+import { categoryOf } from "../types/club";
 
 export type Gender = "male" | "female";
 export type AgeGroup = "<30" | "30-50" | "50+";
 export type SwingSpeedTier = "slow" | "moderate" | "fast" | "tour";
 
 /** Representative driver clubhead speed (mph) per tier — the only input the actual target math
- *  below depends on, since ball flight physics cares about clubhead speed, not demographics. */
+ *  below depends on, since ball flight physics cares about clubhead speed, not demographics. Every
+ *  other club's target scales down from this one number via its clubhead-speed ratio to driver. */
 const TIER_CLUB_SPEED: Record<SwingSpeedTier, number> = {
   slow: 75,
   moderate: 95,
@@ -34,17 +43,35 @@ export interface FittingTargetWindow {
   spinHi: number;
   carryLo: number;
   carryHi: number;
+  smashLo: number;
+  smashHi: number;
+  descentLo: number;
+  descentHi: number;
 }
 
-/** Driver-only for now (the underlying launch/spin windows are driver-calibrated) — same
- *  ~2yds-carry-per-1mph-ball-speed convention used elsewhere in this app's analysis engine. */
-export function fittingTargetsFor(tier: SwingSpeedTier): FittingTargetWindow {
-  const clubSpeed = TIER_CLUB_SPEED[tier];
-  const [launchLo, launchHi] = driverLaunchWindow(clubSpeed);
-  const [spinLo, spinHi] = driverSpinWindow(clubSpeed);
-  const ballSpeedLo = Math.round(clubSpeed * 1.47);
-  const ballSpeedHi = Math.round(clubSpeed * 1.5);
-  const carryLo = Math.round(ballSpeedLo * 1.4);
-  const carryHi = Math.round(ballSpeedHi * 1.55);
-  return { ballSpeedLo, ballSpeedHi, launchLo, launchHi, spinLo, spinHi, carryLo, carryHi };
+/** Target window for any club in the bag, for the given swing-speed tier — ball speed, launch,
+ *  spin, and carry all scale down from the tier's reference driver clubhead speed using that
+ *  club's typical clubhead-speed ratio and smash factor (see benchmarks.ts); launch/spin for
+ *  non-driver clubs use a flat, loft-driven window instead of scaling with speed. */
+export function fittingTargetsFor(tier: SwingSpeedTier, club: ClubType): FittingTargetWindow {
+  const driverClubSpeed = TIER_CLUB_SPEED[tier];
+  const { launchLo, launchHi, spinLo, spinHi } = clubLaunchSpinWindowScaled(club, driverClubSpeed);
+  const [ballSpeedLo, ballSpeedHi] = clubBallSpeedWindow(club, driverClubSpeed);
+  const [carryLo, carryHi] = carryWindowFromBallSpeed(ballSpeedLo, ballSpeedHi);
+  const [smashLo, smashHi] = smashFactorTarget(club);
+  const [descentLo, descentHi] = descentAngleTarget(categoryOf(club), club);
+  return {
+    ballSpeedLo,
+    ballSpeedHi,
+    launchLo,
+    launchHi,
+    spinLo,
+    spinHi,
+    carryLo,
+    carryHi,
+    smashLo,
+    smashHi,
+    descentLo,
+    descentHi,
+  };
 }
