@@ -12,7 +12,7 @@ import { useFittingFocus } from "./hooks/useFittingFocus";
 import { useBudget } from "./hooks/useBudget";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
-import { buildSampleSession } from "./lib/sampleSession";
+import { isDemoMode, demoModeUrl } from "./lib/demoMode";
 import { SegmentedToggle } from "./components/SegmentedToggle";
 import { StartTinkeringModal } from "./components/StartTinkeringModal";
 
@@ -58,7 +58,7 @@ function CompassIcon() {
 }
 
 function App() {
-  const [tab, setTab] = useState<Tab>("Landing");
+  const [tab, setTab] = useState<Tab>(() => (isDemoMode() ? "Dashboard" : "Landing"));
   const sessionApi = useSession();
   const equipmentApi = useEquipmentSet();
   const { handedness, setHandedness } = useHandedness();
@@ -84,12 +84,15 @@ function App() {
     setTab("Data");
   }
 
-  // "See how it works" — loads a fabricated demo bag (never saved to History on its own) so a
-  // first-time visitor can see Dashboard/Recommendations with real content before entering
-  // anything themselves, without that preview being confused for their actual data.
+  // "See how it works" opens a genuinely new browser tab (?demo=1) rather than swapping the
+  // current tab's session in place — same-origin tabs share localStorage, so loading the demo bag
+  // into *this* tab's session would either force a discard-your-work confirm or, worse, get
+  // silently persisted over whatever the golfer already had in progress. A separate tab boots its
+  // own isolated app instance (see useSession.ts/App.tsx's isDemoMode checks) that never touches
+  // the shared "current session" storage, so it can't conflict with the tab "Start Tinkering" led
+  // to at all.
   function handleSeeSample() {
-    sessionApi.setSession(buildSampleSession());
-    setTab("Dashboard");
+    window.open(demoModeUrl(), "_blank", "noopener,noreferrer");
   }
 
   const hasClubs = sessionApi.session.clubs.length > 0;
