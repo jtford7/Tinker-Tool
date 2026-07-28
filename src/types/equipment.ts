@@ -10,6 +10,7 @@ export interface HeadSpec {
   model: string;
   category: "driver" | "wood" | "hybrid" | "iron" | "wedge";
   year?: number;
+  msrpUsd?: number; // verified 2026 MSRP in USD; absent where no verified price is available
   loftOptions?: number[]; // available lofts, deg
   image?: string; // path under /equipment-images/, falls back to category silhouette
   /** Fitting-relevant tendencies, relative to the field of clubs in that category/year — used by
@@ -29,6 +30,7 @@ export interface ShaftSpec {
   model: string;
   category: "wood" | "iron"; // driver/wood shafts vs iron shafts (weight/torque ranges differ)
   year?: number;
+  msrpUsd?: number; // verified 2026 MSRP in USD; absent where no verified price is available
   flexOptions: ShaftFlex[];
   weightRangeGrams: [number, number];
   torqueRangeDeg: [number, number];
