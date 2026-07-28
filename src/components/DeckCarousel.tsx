@@ -238,7 +238,24 @@ export function DeckCarousel() {
 
   return (
     <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="relative overflow-hidden">
+      <div className="relative">
+        <button
+          type="button"
+          aria-label="Previous slide"
+          onClick={() => setIndex((i) => (i - 1 + count) % count)}
+          className="absolute left-0 top-1/2 z-10 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#e5e2dc] bg-white text-[rgba(28,27,24,0.6)] shadow-sm hover:bg-[#f1efe9] sm:h-10 sm:w-10"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          aria-label="Next slide"
+          onClick={() => setIndex((i) => (i + 1) % count)}
+          className="absolute right-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-[#e5e2dc] bg-white text-[rgba(28,27,24,0.6)] shadow-sm hover:bg-[#f1efe9] sm:h-10 sm:w-10"
+        >
+          ›
+        </button>
+        <div className="overflow-hidden">
         <div
           className="flex items-stretch transition-transform duration-500 ease-out"
           style={{
@@ -290,42 +307,23 @@ export function DeckCarousel() {
             );
           })}
         </div>
+        </div>
       </div>
 
-      <div className="mt-7 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-1.5">
-          {INVESTOR_DECK_SLIDES.map((s, i) => (
-            <button
-              key={slideKey(s, i)}
-              type="button"
-              aria-label={`Go to slide ${i + 1}`}
-              onClick={() => setIndex(i)}
-              className="h-1.5 rounded-full transition-all"
-              style={{
-                width: i === index ? 20 : 6,
-                background: i === index ? "#1e4d36" : "#e5e2dc",
-              }}
-            />
-          ))}
-        </div>
-        <div className="flex items-center gap-1.5">
+      <div className="mt-7 flex items-center justify-center gap-1.5">
+        {INVESTOR_DECK_SLIDES.map((s, i) => (
           <button
+            key={slideKey(s, i)}
             type="button"
-            aria-label="Previous slide"
-            onClick={() => setIndex((i) => (i - 1 + count) % count)}
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-[#e5e2dc] text-[rgba(28,27,24,0.6)] hover:bg-[#f1efe9]"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            aria-label="Next slide"
-            onClick={() => setIndex((i) => (i + 1) % count)}
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-[#e5e2dc] text-[rgba(28,27,24,0.6)] hover:bg-[#f1efe9]"
-          >
-            ›
-          </button>
-        </div>
+            aria-label={`Go to slide ${i + 1}`}
+            onClick={() => setIndex(i)}
+            className="h-1.5 rounded-full transition-all"
+            style={{
+              width: i === index ? 20 : 6,
+              background: i === index ? "#1e4d36" : "#e5e2dc",
+            }}
+          />
+        ))}
       </div>
     </div>
   );
