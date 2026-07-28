@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSession } from "./hooks/useSession";
 import { LandingPage } from "./pages/LandingPage";
 import { DataEntryPage } from "./pages/DataEntryPage";
@@ -13,8 +13,8 @@ import { useBudget } from "./hooks/useBudget";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { buildSampleSession } from "./lib/sampleSession";
-import { isDemoTab } from "./lib/demoMode";
 import { StartTinkeringModal } from "./components/StartTinkeringModal";
+import { SampleDashboardModal } from "./components/SampleDashboardModal";
 
 /** Flat tab bar, not numbered wizard steps — but not every tab is reachable at every point either.
  *  Data/Dashboard/Recommendations only earn a spot in the nav once there's a session (Data) or real
@@ -58,12 +58,7 @@ function CompassIcon() {
 }
 
 function App() {
-  // "View sample dashboard" opens a separate tab (?demo=1) rather than swapping out the current
-  // page — the golfer's own in-progress Data entry stays put in the original tab instead of being
-  // replaced by a fabricated bag, which was confusing anyone who'd already started entering real
-  // shots. Checked once on mount to seed initial state, so the popout tab lands straight on
-  // Dashboard already showing the sample data instead of a flash of the landing page.
-  const [tab, setTab] = useState<Tab>(() => (isDemoTab() ? "Dashboard" : "Landing"));
+  const [tab, setTab] = useState<Tab>("Landing");
   const sessionApi = useSession();
   const equipmentApi = useEquipmentSet();
   const { handedness, setHandedness } = useHandedness();
@@ -72,17 +67,12 @@ function App() {
   const { budgetUSD, setBudget } = useBudget();
   const [showIntake, setShowIntake] = useState(false);
 
-  // A transient, in-memory-only preview of Dashboard/Recommendations with a fabricated bag, never
-  // written into the real session (sessionApi.session/localStorage stay untouched) and never saved
-  // to History on its own. Cached per "viewing" so its ids stay stable across re-renders instead of
-  // a fresh buildSampleSession() (with new crypto.randomUUID() ids) on every render, which would
-  // otherwise break React keys and reset UI selection state.
-  const [viewingSample, setViewingSample] = useState(isDemoTab);
-  const [sampleSession] = useState<Session | null>(() => (isDemoTab() ? buildSampleSession() : null));
-
-  useEffect(() => {
-    if (isDemoTab()) document.title = "Sample Dashboard — Tinker Tool";
-  }, []);
+  // "View sample dashboard" — an overlay on top of the current page rather than swapping it out
+  // (same-tab navigation would wipe out in-progress Data entry; a popout tab split the sample into
+  // a separate window). Built once on first open and cached so its ids stay stable across re-
+  // renders, and entirely independent of sessionApi/localStorage — it's never saved to History.
+  const [showSampleModal, setShowSampleModal] = useState(false);
+  const [sampleSession, setSampleSession] = useState<Session | null>(null);
 
   // Fires once the "Start Tinkering" intake modal is answered (or skipped — every field there has
   // a sane default already). Always begins a genuinely blank session, waiting for input — that's
@@ -102,20 +92,12 @@ function App() {
   }
 
   function handleSeeSample() {
-    const url = `${window.location.origin}${window.location.pathname}?demo=1`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    setSampleSession((prev) => prev ?? buildSampleSession());
+    setShowSampleModal(true);
   }
 
-  // Every path back to the landing page — the header logo, the "Home" nav pill — drops the sample
-  // preview, so it never lingers once you've left to go do something else.
-  function goHome() {
-    setViewingSample(false);
-    setTab("Landing");
-  }
-
-  const displaySession = viewingSample && sampleSession ? sampleSession : sessionApi.session;
   const hasClubs = sessionApi.session.clubs.length > 0;
-  const dataHasResults = viewingSample || hasProcessedData(sessionApi.session);
+  const dataHasResults = hasProcessedData(sessionApi.session);
   const visibleTabs = TABS.filter((t) => {
     if (t === "Data") return hasClubs;
     if (t === "Dashboard" || t === "Recommendations") return dataHasResults;
@@ -128,7 +110,7 @@ function App() {
         <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap">
           <button
             type="button"
-            onClick={goHome}
+            onClick={() => setTab("Landing")}
             className="flex min-w-0 shrink-0 items-center gap-2.5"
           >
             <CompassIcon />
@@ -146,7 +128,7 @@ function App() {
                 <button
                   key={t}
                   type="button"
-                  onClick={() => (t === "Landing" ? goHome() : setTab(t))}
+                  onClick={() => setTab(t)}
                   className="shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium sm:px-4 sm:text-[13.5px]"
                   style={{
                     color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
@@ -183,7 +165,7 @@ function App() {
         )}
         {tab === "Recommendations" && (
           <FitterPage
-            session={displaySession}
+            session={sessionApi.session}
             equipment={equipmentApi.equipment}
             handedness={handedness}
             fittingFocus={fittingFocus}
@@ -192,7 +174,7 @@ function App() {
         )}
         {tab === "Dashboard" && (
           <ReportPage
-            session={displaySession}
+            session={sessionApi.session}
             equipment={equipmentApi.equipment}
             handedness={handedness}
             units={units}
@@ -226,6 +208,17 @@ function App() {
           onChangeHandedness={setHandedness}
           onClose={() => setShowIntake(false)}
           onSubmit={handleStartAnalysis}
+        />
+      )}
+
+      {showSampleModal && sampleSession && (
+        <SampleDashboardModal
+          session={sampleSession}
+          equipment={equipmentApi.equipment}
+          handedness={handedness}
+          units={units}
+          fittingFocus={fittingFocus}
+          onClose={() => setShowSampleModal(false)}
         />
       )}
     </div>
