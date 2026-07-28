@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSession } from "./hooks/useSession";
 import { LandingPage } from "./pages/LandingPage";
 import { DataEntryPage } from "./pages/DataEntryPage";
@@ -13,6 +13,7 @@ import { useBudget } from "./hooks/useBudget";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { buildSampleSession } from "./lib/sampleSession";
+import { loadEquipmentCatalog } from "./data/equipment";
 import { StartTinkeringModal } from "./components/StartTinkeringModal";
 import { SampleDashboardModal } from "./components/SampleDashboardModal";
 
@@ -67,6 +68,20 @@ function App() {
   const { budgetUSD, setBudget } = useBudget();
   const [showIntake, setShowIntake] = useState(false);
 
+  // Equipment catalog (heads/shafts/balls) now lives in Supabase instead of bundled JSON, so it
+  // has to be fetched before anything that reads HEADS/SHAFTS/BALLS can safely render — those
+  // arrays are consumed synchronously all over (analysis, template, fitter code), so gating the
+  // whole app behind one fetch here is simpler than threading a loading state through every caller.
+  const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
+  useEffect(() => {
+    loadEquipmentCatalog()
+      .then(() => setCatalogStatus("ready"))
+      .catch((e) => {
+        console.error(e);
+        setCatalogStatus("error");
+      });
+  }, []);
+
   // "View sample dashboard" — an overlay on top of the current page rather than swapping it out
   // (same-tab navigation would wipe out in-progress Data entry; a popout tab split the sample into
   // a separate window). Built once on first open and cached so its ids stay stable across re-
@@ -103,6 +118,33 @@ function App() {
     if (t === "Dashboard" || t === "Recommendations") return dataHasResults;
     return true; // Landing, History
   });
+
+  if (catalogStatus !== "ready") {
+    return (
+      <div className="flex min-h-svh items-center justify-center bg-[#faf9f6] px-4">
+        <div className="max-w-sm text-center">
+          {catalogStatus === "loading" ? (
+            <>
+              <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
+                Loading
+              </div>
+              <p className="text-sm text-[rgba(28,27,24,0.6)]">Loading the equipment catalog…</p>
+            </>
+          ) : (
+            <>
+              <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wide text-[#b3261e]">
+                Couldn't load equipment data
+              </div>
+              <p className="text-sm text-[rgba(28,27,24,0.6)]">
+                Check your connection and reload the page. If this keeps happening, the equipment
+                database may be unreachable.
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-svh flex-col">
