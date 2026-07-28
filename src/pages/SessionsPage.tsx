@@ -58,11 +58,18 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
   const { sessions, save, remove } = useSavedSessions();
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
-  // The save call itself is silent (no return value to react to) — without this, a successful
-  // click looks identical to a no-op, which is exactly what read as "the save button doesn't
-  // work." Resets whenever the session changes so a stale checkmark doesn't linger over new data.
+  // Without visible feedback, a successful save looked identical to a no-op click, which is
+  // exactly what read as "the save button doesn't work" — and a save that silently failed (e.g.
+  // localStorage quota/private-browsing) looked identical to a successful one. justSaved only
+  // flips true when save() actually confirms the write landed; saveFailed surfaces the other case
+  // instead of pretending it worked. Both reset whenever the session changes so neither lingers
+  // stale over new data.
   const [justSaved, setJustSaved] = useState(false);
-  useEffect(() => setJustSaved(false), [session.id, session.clubs.length]);
+  const [saveFailed, setSaveFailed] = useState(false);
+  useEffect(() => {
+    setJustSaved(false);
+    setSaveFailed(false);
+  }, [session.id, session.clubs.length]);
 
   function toggleCompare(id: string) {
     setCompareIds((prev) => {
@@ -117,8 +124,9 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
             <button
               type="button"
               onClick={() => {
-                save(session);
-                setJustSaved(true);
+                const ok = save(session);
+                setJustSaved(ok);
+                setSaveFailed(!ok);
               }}
               disabled={session.clubs.length === 0}
               className="rounded px-3 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
@@ -147,6 +155,12 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
             ? "Add shot data on the Data tab before saving."
             : `${session.clubs.length} club${session.clubs.length === 1 ? "" : "s"}, ${session.date}.`}
         </p>
+        {saveFailed && (
+          <p className="mt-1 text-xs text-red-700">
+            Couldn't save — your browser's local storage may be full or blocked (private browsing
+            mode blocks this in some browsers).
+          </p>
+        )}
       </section>
 
       <section>

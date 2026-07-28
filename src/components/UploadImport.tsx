@@ -19,7 +19,9 @@ const ACCEPTED_EXT: Record<Source, string> = {
 
 interface UploadImportProps {
   onImport: (imports: { club: ClubType; shots: ShotEntry[] }[]) => void;
-  onSaveSession: () => void;
+  /** Returns whether the save actually persisted — the "Saved ✓" label should only show on a real
+   *  success, not just because the button was clicked. */
+  onSaveSession: () => boolean;
 }
 
 export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
@@ -32,6 +34,7 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [justImported, setJustImported] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   async function handleFile(file: File) {
     setError(null);
@@ -173,13 +176,17 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
           <button
             type="button"
             onClick={() => {
-              onSaveSession();
-              setSaved(true);
+              const ok = onSaveSession();
+              setSaved(ok);
+              setSaveFailed(!ok);
             }}
             className="rounded border border-[rgba(30,77,54,0.4)] px-2 py-1 text-[10px] font-medium text-[#1e4d36] hover:bg-[rgba(30,77,54,0.08)]"
           >
             {saved ? "Saved ✓" : "💾 Save session for comparison"}
           </button>
+          {saveFailed && (
+            <p className="text-[10px] text-red-700">Couldn't save — your browser's local storage may be full or blocked.</p>
+          )}
         </div>
       )}
 

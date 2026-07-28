@@ -8,7 +8,9 @@ import { parseTemplate } from "../lib/template/parseTemplate";
 interface TemplateSectionProps {
   onImportShots: (imports: { club: ClubType; shots: ShotEntry[] }[]) => void;
   equipmentApi: ReturnType<typeof useEquipmentSet>;
-  onSaveSession: () => void;
+  /** Returns whether the save actually persisted — the "Saved ✓" label should only show on a real
+   *  success, not just because the button was clicked. */
+  onSaveSession: () => boolean;
 }
 
 /** Compact download/upload affordances for the fill-in-template spreadsheet — deliberately just
@@ -20,6 +22,7 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
   const [error, setError] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   async function handleDownload() {
     setDownloading(true);
@@ -114,13 +117,17 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
           <button
             type="button"
             onClick={() => {
-              onSaveSession();
-              setSaved(true);
+              const ok = onSaveSession();
+              setSaved(ok);
+              setSaveFailed(!ok);
             }}
             className="rounded border border-[rgba(30,77,54,0.4)] px-2 py-1 text-[10px] font-medium text-[#1e4d36] hover:bg-[rgba(30,77,54,0.08)]"
           >
             {saved ? "Saved ✓" : "💾 Save session for comparison"}
           </button>
+          {saveFailed && (
+            <p className="text-[10px] text-red-700">Couldn't save — your browser's local storage may be full or blocked.</p>
+          )}
         </div>
       )}
       {warnings.length > 0 && (
