@@ -8,6 +8,7 @@ interface LandingPageProps {
   handedness: Handedness;
   onStartTinkering: () => void;
   onViewReport: () => void;
+  onSeeSample: () => void;
 }
 
 const STEPS = [
@@ -54,7 +55,7 @@ function useHeroProgress() {
   return progress;
 }
 
-export function LandingPage({ session, handedness, onStartTinkering, onViewReport }: LandingPageProps) {
+export function LandingPage({ session, handedness, onStartTinkering, onViewReport, onSeeSample }: LandingPageProps) {
   const driverEntry = session.clubs.find((c) => c.club === "Driver");
   const driverStats = useMemo(
     () => (driverEntry ? computeClubStats({ ...driverEntry, shots: flagOutliers(driverEntry.shots) }) : null),
@@ -110,13 +111,21 @@ export function LandingPage({ session, handedness, onStartTinkering, onViewRepor
             >
               Start Tinkering
             </button>
-            {hasAnyProcessedData && (
+            {hasAnyProcessedData ? (
               <button
                 type="button"
                 onClick={onViewReport}
                 className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
               >
                 View my dashboard
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onSeeSample}
+                className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
+              >
+                See how it works
               </button>
             )}
           </div>

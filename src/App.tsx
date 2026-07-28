@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useSession } from "./hooks/useSession";
-import { useSavedSessions } from "./hooks/useSavedSessions";
 import { LandingPage } from "./pages/LandingPage";
 import { DataEntryPage } from "./pages/DataEntryPage";
 import { ReportPage } from "./pages/ReportPage";
@@ -11,9 +10,9 @@ import { useHandedness } from "./hooks/useHandedness";
 import { useUnits } from "./hooks/useUnits";
 import { useFittingFocus } from "./hooks/useFittingFocus";
 import { useBudget } from "./hooks/useBudget";
-import { clubMatchesFocus, type FittingFocus } from "./types/club";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
+import { buildSampleSession } from "./lib/sampleSession";
 import { SegmentedToggle } from "./components/SegmentedToggle";
 import { StartTinkeringModal } from "./components/StartTinkeringModal";
 
@@ -48,16 +47,6 @@ function hasProcessedData(session: Session): boolean {
   });
 }
 
-/** How much of a session falls inside a fitting focus, 0-1 — used to rank saved sessions when more
- *  than one matches, since a session entirely of irons is a better "Irons" match than one that's
- *  mostly irons plus a stray driver entry. Sessions don't carry an explicit focus tag; this reads
- *  it off the clubs actually logged, the same way SessionsPage's history label already does. */
-function sessionFocusScore(s: Session, focus: FittingFocus): number {
-  if (focus === "full-bag" || s.clubs.length === 0) return s.clubs.length > 0 ? 1 : 0;
-  const matching = s.clubs.filter((c) => clubMatchesFocus(c.club, focus)).length;
-  return matching / s.clubs.length;
-}
-
 function CompassIcon() {
   return (
     <div className="relative h-5 w-5 shrink-0">
@@ -71,7 +60,6 @@ function CompassIcon() {
 function App() {
   const [tab, setTab] = useState<Tab>("Landing");
   const sessionApi = useSession();
-  const savedSessionsApi = useSavedSessions();
   const equipmentApi = useEquipmentSet();
   const { handedness, setHandedness } = useHandedness();
   const { units, setUnits } = useUnits();
@@ -80,22 +68,28 @@ function App() {
   const [showIntake, setShowIntake] = useState(false);
 
   // Fires once the "Start Tinkering" intake modal is answered (or skipped — every field there has
-  // a sane default already). Shouldn't always drop the golfer into a blank Driver prompt either —
-  // if the in-progress session already fits the chosen focus, resume it as-is; otherwise pull in
-  // whichever saved session best matches that focus (most in-focus, then most recent) so returning
-  // to, say, "Irons" reopens prior iron data instead of re-asking for it. Only truly new territory
-  // (nothing logged for this focus anywhere) falls through to DataEntryPage's empty-session prompt.
+  // a sane default already). Always begins a genuinely blank session, waiting for input — that's
+  // the point of "Start Tinkering" as a deliberate new-start action, distinct from just reopening
+  // the app (which resumes the in-progress session on its own) or loading old data explicitly from
+  // History. Guards against silently discarding real unsaved work already in progress.
   function handleStartAnalysis() {
-    const currentMatches = sessionApi.session.clubs.some((c) => clubMatchesFocus(c.club, fittingFocus));
-    if (!currentMatches) {
-      const candidates = savedSessionsApi.sessions
-        .map((s) => ({ s, score: sessionFocusScore(s, fittingFocus) }))
-        .filter((c) => c.score > 0)
-        .sort((a, b) => b.score - a.score || b.s.date.localeCompare(a.s.date));
-      if (candidates.length > 0) sessionApi.setSession(candidates[0].s);
+    if (
+      sessionApi.session.clubs.length > 0 &&
+      !confirm(`Start fresh? "${sessionApi.session.name}" has unsaved data that will be lost unless you've already saved it.`)
+    ) {
+      return;
     }
+    sessionApi.startNewSession();
     setShowIntake(false);
     setTab("Data");
+  }
+
+  // "See how it works" — loads a fabricated demo bag (never saved to History on its own) so a
+  // first-time visitor can see Dashboard/Recommendations with real content before entering
+  // anything themselves, without that preview being confused for their actual data.
+  function handleSeeSample() {
+    sessionApi.setSession(buildSampleSession());
+    setTab("Dashboard");
   }
 
   const hasClubs = sessionApi.session.clubs.length > 0;
@@ -172,6 +166,7 @@ function App() {
             handedness={handedness}
             onStartTinkering={() => setShowIntake(true)}
             onViewReport={() => setTab("Dashboard")}
+            onSeeSample={handleSeeSample}
           />
         )}
         {tab === "Data" && (
