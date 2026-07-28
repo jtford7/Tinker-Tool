@@ -46,7 +46,7 @@ export function csvTextToGrid(text: string): Grid {
   return rows;
 }
 
-function normalizeHeader(s: string): string {
+export function normalizeHeader(s: string): string {
   return s.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
@@ -57,11 +57,18 @@ export type ColumnAliases = Partial<Record<keyof ShotMetrics, string[]>>;
 export interface TabularFormatSpec {
   /** Aliases (normalized) that identify the club-name column. */
   clubColumnAliases: string[];
-  /** Aliases (normalized) for each metric column. */
+  /** Aliases (normalized) for each metric column. Listed in priority order — when a file's header
+   *  row contains columns matching more than one alias for the same metric (e.g. both "Backspin"
+   *  and "Total Spin"), the earliest-listed alias wins, regardless of which column appears first
+   *  left-to-right in the file. */
   metricAliases: ColumnAliases;
   /** At least one of these normalized headers must be present in a row for it to be treated as
    *  the header row (used to locate the header among title/metadata rows some exports prepend). */
   headerSniffAliases: string[];
+  /** Per-metric conversion applied to every parsed value after the raw number is read — for a
+   *  format that reports a field in different units than this app's canonical unit (e.g. Foresight
+   *  exports Peak Height in yards; this app stores it in feet). */
+  metricUnitConversions?: Partial<Record<keyof ShotMetrics, (raw: number) => number>>;
   source: ShotEntry["source"];
 }
 
@@ -93,6 +100,13 @@ function findHeaderRowIndex(rows: Grid, sniffAliases: string[]): number {
   return -1;
 }
 
+/** Whether any of the first 15 rows of `grid` looks like a header row for this format — used to
+ *  pick the right sheet out of a multi-sheet workbook (e.g. Foresight exports a "Session Info"
+ *  metadata sheet before the actual "Shot Data" sheet). */
+export function gridHasRecognizableHeader(grid: Grid, sniffAliases: string[]): boolean {
+  return findHeaderRowIndex(grid, sniffAliases) !== -1;
+}
+
 /** A row of all bracketed units (e.g. "[mph]") or blanks is a units row, not data — skip it. */
 function isUnitsRow(row: Grid[number]): boolean {
   const nonEmpty = row.map(cellToString).filter((c) => c.length > 0);
@@ -122,8 +136,16 @@ export function parseTabularGrid(grid: Grid, spec: TabularFormatSpec): TabularPa
     keyof ShotMetrics,
     string[],
   ][]) {
-    const idx = headerRow.findIndex((h) => aliases.includes(h));
-    if (idx !== -1) metricColIdx[key] = idx;
+    // Try each alias in priority order rather than scanning columns left-to-right, so a more
+    // specific alias listed first (e.g. "totalspin") wins over a less-specific one that happens
+    // to sit in an earlier column (e.g. "backspin").
+    for (const alias of aliases) {
+      const idx = headerRow.indexOf(alias);
+      if (idx !== -1) {
+        metricColIdx[key] = idx;
+        break;
+      }
+    }
   }
 
   const missingMetrics = (Object.keys(spec.metricAliases) as (keyof ShotMetrics)[]).filter(
@@ -150,7 +172,9 @@ export function parseTabularGrid(grid: Grid, spec: TabularFormatSpec): TabularPa
     const metrics = {} as ShotMetrics;
     for (const key of Object.keys(spec.metricAliases) as (keyof ShotMetrics)[]) {
       const idx = metricColIdx[key];
-      metrics[key] = idx === undefined ? NaN : cellToNumber(row[idx]);
+      const raw = idx === undefined ? NaN : cellToNumber(row[idx]);
+      const convert = spec.metricUnitConversions?.[key];
+      metrics[key] = convert && Number.isFinite(raw) ? convert(raw) : raw;
     }
 
     const shot = newShot(club ?? ("Driver" as ClubType));

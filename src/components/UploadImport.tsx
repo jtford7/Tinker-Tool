@@ -157,10 +157,10 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
           PDF report's naming convention (not confirmed against a real multi-club file).
         </p>
       ) : (
-        <p className="mt-2 text-xs text-[#8a6508]">
-          ⚠️ Foresight CSV/XLSX support is best-effort and unverified — no real Foresight export
-          was available to build against, so the column layout is reconstructed from secondhand
-          descriptions. Double-check results carefully, and send a real export to fix this.
+        <p className="mt-2 text-xs text-[rgba(28,27,24,0.5)]">
+          Foresight CSV/XLSX is supported, verified against a real GCQuad session export covering
+          a full bag (driver through lob wedge). Offline/curve distance isn't present in Foresight's
+          shot-level export and imports as unavailable; Foresight PDF import still isn't built.
         </p>
       )}
 
