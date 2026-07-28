@@ -23,9 +23,12 @@ interface ReportPageProps {
   equipment: EquipmentSet;
   handedness: Handedness;
   units: UnitSystem;
+  /** True for the Landing page's "See a sample dashboard" preview — shows a badge so it's never
+   *  mistaken for the golfer's own analysis. */
+  isSample?: boolean;
 }
 
-export function ReportPage({ session, equipment, handedness, units }: ReportPageProps) {
+export function ReportPage({ session, equipment, handedness, units, isSample }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   const activeClub = selectedClub ?? session.clubs[0]?.club ?? null;
@@ -105,7 +108,14 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
 
   return (
     <div className="space-y-5 p-3 sm:p-4">
-      <div className="no-print flex justify-end">
+      <div className="no-print flex items-center justify-between gap-2">
+        {isSample ? (
+          <span className="rounded-full border border-[#e5e2dc] bg-[#f1efe9] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.6)]">
+            Sample data
+          </span>
+        ) : (
+          <span />
+        )}
         <button
           type="button"
           onClick={() => window.print()}
@@ -119,10 +129,15 @@ export function ReportPage({ session, equipment, handedness, units }: ReportPage
         <div className="flex flex-wrap items-start justify-between gap-4">
           <section className="max-w-2xl">
             <div
-              className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wide"
+              className="mb-1 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wide"
               style={{ color: analysis.recommendations.length > 0 ? "var(--status-critical)" : "var(--status-good)" }}
             >
               {analysis.recommendations.length > 0 ? "Verdict" : "All clear"}
+              {isSample && (
+                <span className="rounded-full bg-[rgba(28,27,24,0.08)] px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-[rgba(28,27,24,0.6)]">
+                  Sample data
+                </span>
+              )}
             </div>
             <h1 className="mb-1.5 text-[26px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[30px]">
               {analysis.recommendations[0]?.action ?? "Your setup checks out."}

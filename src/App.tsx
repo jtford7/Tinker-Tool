@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useSession } from "./hooks/useSession";
 import { LandingPage } from "./pages/LandingPage";
 import { DataEntryPage } from "./pages/DataEntryPage";
@@ -9,7 +9,7 @@ import { FitterPage } from "./pages/FitterPage";
 import { useEquipmentSet } from "./hooks/useEquipmentSet";
 import { useHandedness } from "./hooks/useHandedness";
 import { useUnits } from "./hooks/useUnits";
-import { SegmentedToggle } from "./components/SegmentedToggle";
+import { buildSampleSession } from "./data/sampleSession";
 
 /** Flat tab bar, no numbered wizard steps — every tab is reachable directly at any time.
  *  Equipment is a deliberate addition beyond the reference nav (Landing/Data input/Dashboard/
@@ -19,11 +19,21 @@ const TABS = ["Landing", "Data Input", "Equipment", "Recommendations", "Dashboar
 type Tab = (typeof TABS)[number];
 
 function App() {
-  const [tab, setTab] = useState<Tab>("Landing");
+  const [tab, setTabState] = useState<Tab>("Landing");
+  const [sampleMode, setSampleMode] = useState(false);
   const sessionApi = useSession();
   const equipmentApi = useEquipmentSet();
-  const { handedness, setHandedness } = useHandedness();
-  const { units, setUnits } = useUnits();
+  const { handedness } = useHandedness();
+  const { units } = useUnits();
+  const sampleSession = useMemo(() => buildSampleSession(), []);
+
+  /** The sample dashboard is a preview, not real state — it only lives for as long as you stay
+   *  off the Landing tab. Any navigation back to Landing (nav click or a page's own back-to-home
+   *  action) drops it, so the Dashboard reverts to the real (possibly empty) session. */
+  function setTab(next: Tab) {
+    if (next === "Landing") setSampleMode(false);
+    setTabState(next);
+  }
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -39,24 +49,6 @@ function App() {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <SegmentedToggle
-              value={handedness}
-              onChange={setHandedness}
-              title="Dexterity — flips left/right wording on directional numbers (spin axis, curve, face/path) to match the golfer's dominant hand"
-              options={[
-                { value: "right", label: "RH" },
-                { value: "left", label: "LH" },
-              ]}
-            />
-            <SegmentedToggle
-              value={units}
-              onChange={setUnits}
-              title="Units — mph/yards or km/h/meters for displayed speed and distance figures"
-              options={[
-                { value: "imperial", label: "YD / MPH" },
-                { value: "metric", label: "M / KPH" },
-              ]}
-            />
             <nav className="flex gap-1 overflow-x-auto">
               {TABS.map((t) => {
                 const active = tab === t;
@@ -86,7 +78,10 @@ function App() {
             session={sessionApi.session}
             handedness={handedness}
             onGetStarted={() => setTab("Data Input")}
-            onViewReport={() => setTab("Dashboard")}
+            onViewReport={() => {
+              setSampleMode(true);
+              setTab("Dashboard");
+            }}
           />
         )}
         {tab === "Data Input" && (
@@ -114,10 +109,11 @@ function App() {
         )}
         {tab === "Dashboard" && (
           <ReportPage
-            session={sessionApi.session}
+            session={sampleMode ? sampleSession : sessionApi.session}
             equipment={equipmentApi.equipment}
             handedness={handedness}
             units={units}
+            isSample={sampleMode}
           />
         )}
         {tab === "History" && (
