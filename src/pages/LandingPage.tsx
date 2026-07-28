@@ -13,18 +13,18 @@ interface LandingPageProps {
 const STEPS = [
   {
     n: "01",
-    title: "Upload",
-    body: "Enter club-by-club averages manually or drop a launch monitor CSV export.",
+    title: "Import",
+    body: "TrackMan and Foresight files parse straight into per-club shot tables, or enter shots by hand.",
   },
   {
     n: "02",
     title: "Analyze",
-    body: "We compare your numbers against optimal windows for your swing speed and club type.",
+    body: "Dispersion, launch/spin windows, and bag gapping surface flags automatically, with the math shown.",
   },
   {
     n: "03",
-    title: "Fit",
-    body: "Get ranked spec changes with the data behind each one and an expected improvement.",
+    title: "Recommend",
+    body: "The Data Fitter scores a 300+ head, 65+ shaft equipment database against your measured targets.",
   },
 ];
 
