@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabaseClient";
+import { getSupabaseClient } from "../lib/supabaseClient";
 import type { BallSpec, HeadSpec, ShaftSpec } from "../types/equipment";
 
 // Populated once by loadEquipmentCatalog() before the app renders (see App.tsx) — every consumer
@@ -109,6 +109,7 @@ function ballFromRow(r: BallRow): BallSpec {
  *  rather than silently falling back to an empty catalog, since every recommendation/template/
  *  analysis feature depends on this data being real. */
 export async function loadEquipmentCatalog(): Promise<void> {
+  const supabase = getSupabaseClient();
   const [headsRes, shaftsRes, ballsRes] = await Promise.all([
     supabase.from("heads").select("*").order("brand").order("model"),
     supabase.from("shafts").select("*").order("brand").order("model"),
