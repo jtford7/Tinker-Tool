@@ -172,38 +172,6 @@ function SlideContent({ slide, n, count }: { slide: DeckSlide; n: number; count:
         </div>
       );
 
-    case "roadmap":
-      return (
-        <div>
-          <SlideEyebrow eyebrow={slide.eyebrow} n={n} count={count} />
-          <h3 className="mb-5 text-[22px] font-bold leading-tight tracking-tight text-[#1c1b18] sm:text-[26px]">{slide.heading}</h3>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <div className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-[#1e4d36]">Shipped</div>
-              <ul className="flex flex-col gap-2">
-                {slide.shipped.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-[13.5px] leading-relaxed text-[rgba(28,27,24,0.65)]">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1e4d36]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <div className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.45)]">Next</div>
-              <ul className="flex flex-col gap-2">
-                {slide.next.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-[13.5px] leading-relaxed text-[rgba(28,27,24,0.65)]">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full border border-[rgba(28,27,24,0.35)]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      );
-
     case "closing":
       return (
         <div className="flex h-full flex-col items-center justify-center py-6 text-center">

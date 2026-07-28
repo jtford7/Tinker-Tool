@@ -43,39 +43,60 @@ export function SampleDashboardModal({
         className="flex max-h-full w-full max-w-[1200px] flex-col overflow-hidden rounded-lg bg-[#faf9f6] shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-[#e5e2dc] bg-white px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
-              Sample dashboard
-            </span>
-            <nav className="flex gap-1">
-              {TABS.map((t) => {
-                const active = tab === t;
-                return (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTab(t)}
-                    className="rounded-md px-3 py-1.5 text-[13px] font-medium"
-                    style={{
-                      color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
-                      background: active ? "rgba(30,77,54,0.08)" : "transparent",
-                    }}
-                  >
-                    {t}
-                  </button>
-                );
-              })}
-            </nav>
+        <div className="border-b border-[#e5e2dc] bg-white px-4 py-3 sm:px-6">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-4">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
+                Sample dashboard
+              </span>
+              <nav className="hidden gap-1 sm:flex">
+                {TABS.map((t) => {
+                  const active = tab === t;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setTab(t)}
+                      className="rounded-md px-3 py-1.5 text-[13px] font-medium"
+                      style={{
+                        color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
+                        background: active ? "rgba(30,77,54,0.08)" : "transparent",
+                      }}
+                    >
+                      {t}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close sample dashboard"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-[rgba(28,27,24,0.5)] hover:bg-[#f1efe9]"
+            >
+              ✕
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close sample dashboard"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-[rgba(28,27,24,0.5)] hover:bg-[#f1efe9]"
-          >
-            ✕
-          </button>
+          <nav className="mt-2 flex gap-1 sm:hidden">
+            {TABS.map((t) => {
+              const active = tab === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTab(t)}
+                  className="rounded-md px-3 py-1.5 text-[13px] font-medium"
+                  style={{
+                    color: active ? "#1e4d36" : "rgba(28,27,24,0.55)",
+                    background: active ? "rgba(30,77,54,0.08)" : "transparent",
+                  }}
+                >
+                  {t}
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
         <div className="overflow-y-auto">
