@@ -17,6 +17,7 @@ interface FitterPageProps {
   equipment: EquipmentSet;
   handedness: Handedness;
   fittingFocus: FittingFocus;
+  budgetUSD?: number;
 }
 
 // No questionnaire UI anymore (see the stripped-down Recommendations page) — computeFittingNeeds
@@ -24,7 +25,7 @@ interface FitterPageProps {
 // default stands in rather than asking the golfer to fill out a form.
 const INTAKE = DEFAULT_INTAKE;
 
-export function FitterPage({ session, equipment, handedness, fittingFocus }: FitterPageProps) {
+export function FitterPage({ session, equipment, handedness, fittingFocus, budgetUSD }: FitterPageProps) {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
   // Scope the club tabs to the golfer's chosen fitting focus — falls back to the full bag if
   // nothing logged actually falls inside the focus, so a mismatched focus doesn't leave this
@@ -118,7 +119,7 @@ export function FitterPage({ session, equipment, handedness, fittingFocus }: Fit
         </div>
       </div>
 
-      <TopChangesList changes={topChanges} />
+      <TopChangesList changes={topChanges} budgetUSD={budgetUSD} />
 
       <p className="text-[10px] text-[rgba(28,27,24,0.4)]">
         Directional recommendations based on general fitting conventions, not a guarantee — an

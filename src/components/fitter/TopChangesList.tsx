@@ -15,11 +15,14 @@ const VALUE_TIER_STYLE: Record<NonNullable<TopChange["valueTier"]>, { bg: string
 
 interface TopChangesListProps {
   changes: TopChange[];
+  /** The golfer's optional budget from the "Start Tinkering" intake — undefined means no limit was
+   *  given, in which case no budget badge shows at all rather than a misleading "within $undefined". */
+  budgetUSD?: number;
 }
 
 /** The "three changes, ranked by confidence" summary — a plain-language distillation of the
  *  Fitter's math, sitting above the specific shaft/head/ball catalog picks. */
-export function TopChangesList({ changes }: TopChangesListProps) {
+export function TopChangesList({ changes, budgetUSD }: TopChangesListProps) {
   if (changes.length === 0) {
     return (
       <p className="text-xs text-[rgba(28,27,24,0.5)]">
@@ -71,6 +74,14 @@ export function TopChangesList({ changes }: TopChangesListProps) {
                     {c.costUSD <= 0
                       ? "—"
                       : `~$${Math.round(c.costUSD)}${c.costIncludesInstall ? " (+install)" : ""}`}
+                  </div>
+                )}
+                {budgetUSD !== undefined && c.costUSD !== undefined && c.costUSD > 0 && (
+                  <div
+                    className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-wide"
+                    style={{ color: c.costUSD > budgetUSD ? "#c2410c" : "#1e4d36" }}
+                  >
+                    {c.costUSD > budgetUSD ? `Over your $${budgetUSD} budget` : "Within your budget"}
                   </div>
                 )}
               </div>

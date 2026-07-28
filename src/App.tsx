@@ -10,10 +10,12 @@ import { useEquipmentSet } from "./hooks/useEquipmentSet";
 import { useHandedness } from "./hooks/useHandedness";
 import { useUnits } from "./hooks/useUnits";
 import { useFittingFocus } from "./hooks/useFittingFocus";
+import { useBudget } from "./hooks/useBudget";
 import { clubMatchesFocus, type FittingFocus } from "./types/club";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { SegmentedToggle } from "./components/SegmentedToggle";
+import { StartTinkeringModal } from "./components/StartTinkeringModal";
 
 /** Flat tab bar, not numbered wizard steps — but not every tab is reachable at every point either.
  *  Data/Dashboard/Recommendations only earn a spot in the nav once there's a session (Data) or real
@@ -74,12 +76,15 @@ function App() {
   const { handedness, setHandedness } = useHandedness();
   const { units, setUnits } = useUnits();
   const { fittingFocus, setFittingFocus } = useFittingFocus();
+  const { budgetUSD, setBudget } = useBudget();
+  const [showIntake, setShowIntake] = useState(false);
 
-  // "Start an analysis" shouldn't always drop the golfer into a blank Driver prompt — if the
-  // in-progress session already fits the chosen focus, resume it as-is; otherwise pull in whichever
-  // saved session best matches that focus (most in-focus, then most recent) so returning to, say,
-  // "Irons" reopens prior iron data instead of re-asking for it. Only truly new territory (nothing
-  // logged for this focus anywhere) falls through to DataEntryPage's empty-session prompt.
+  // Fires once the "Start Tinkering" intake modal is answered (or skipped — every field there has
+  // a sane default already). Shouldn't always drop the golfer into a blank Driver prompt either —
+  // if the in-progress session already fits the chosen focus, resume it as-is; otherwise pull in
+  // whichever saved session best matches that focus (most in-focus, then most recent) so returning
+  // to, say, "Irons" reopens prior iron data instead of re-asking for it. Only truly new territory
+  // (nothing logged for this focus anywhere) falls through to DataEntryPage's empty-session prompt.
   function handleStartAnalysis() {
     const currentMatches = sessionApi.session.clubs.some((c) => clubMatchesFocus(c.club, fittingFocus));
     if (!currentMatches) {
@@ -89,6 +94,7 @@ function App() {
         .sort((a, b) => b.score - a.score || b.s.date.localeCompare(a.s.date));
       if (candidates.length > 0) sessionApi.setSession(candidates[0].s);
     }
+    setShowIntake(false);
     setTab("Data");
   }
 
@@ -164,9 +170,7 @@ function App() {
           <LandingPage
             session={sessionApi.session}
             handedness={handedness}
-            fittingFocus={fittingFocus}
-            onChangeFittingFocus={setFittingFocus}
-            onGetStarted={handleStartAnalysis}
+            onStartTinkering={() => setShowIntake(true)}
             onViewReport={() => setTab("Dashboard")}
           />
         )}
@@ -186,6 +190,7 @@ function App() {
             equipment={equipmentApi.equipment}
             handedness={handedness}
             fittingFocus={fittingFocus}
+            budgetUSD={budgetUSD}
           />
         )}
         {tab === "Dashboard" && (
@@ -209,6 +214,23 @@ function App() {
           />
         )}
       </main>
+
+      {showIntake && (
+        <StartTinkeringModal
+          fittingFocus={fittingFocus}
+          onChangeFittingFocus={setFittingFocus}
+          ballId={equipmentApi.equipment.current.ballId}
+          onChangeBall={(id) => equipmentApi.setBall("current", id ?? "")}
+          budgetUSD={budgetUSD}
+          onChangeBudget={setBudget}
+          units={units}
+          onChangeUnits={setUnits}
+          handedness={handedness}
+          onChangeHandedness={setHandedness}
+          onClose={() => setShowIntake(false)}
+          onSubmit={handleStartAnalysis}
+        />
+      )}
     </div>
   );
 }

@@ -2,14 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import type { Session } from "../types/shot";
 import type { Handedness } from "../hooks/useHandedness";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
-import { FITTING_FOCUS_OPTIONS, type FittingFocus } from "../types/club";
 
 interface LandingPageProps {
   session: Session;
   handedness: Handedness;
-  fittingFocus: FittingFocus;
-  onChangeFittingFocus: (focus: FittingFocus) => void;
-  onGetStarted: () => void;
+  onStartTinkering: () => void;
   onViewReport: () => void;
 }
 
@@ -57,14 +54,7 @@ function useHeroProgress() {
   return progress;
 }
 
-export function LandingPage({
-  session,
-  handedness,
-  fittingFocus,
-  onChangeFittingFocus,
-  onGetStarted,
-  onViewReport,
-}: LandingPageProps) {
+export function LandingPage({ session, handedness, onStartTinkering, onViewReport }: LandingPageProps) {
   const driverEntry = session.clubs.find((c) => c.club === "Driver");
   const driverStats = useMemo(
     () => (driverEntry ? computeClubStats({ ...driverEntry, shots: flagOutliers(driverEntry.shots) }) : null),
@@ -111,41 +101,14 @@ export function LandingPage({
             Upload launch monitor sessions and get a plain-language verdict on shaft, loft, and lie — backed by the shot data, not a sales pitch.
           </p>
 
-          <div className="mb-8 max-w-[520px]">
-            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-wide text-[rgba(28,27,24,0.5)]">
-              What are we fitting?
-            </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {FITTING_FOCUS_OPTIONS.map((opt) => {
-                const active = fittingFocus === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    title={opt.description}
-                    onClick={() => onChangeFittingFocus(opt.value)}
-                    className="rounded-md border px-3 py-2.5 text-left text-[13px] font-medium transition-colors"
-                    style={{
-                      borderColor: active ? "#1e4d36" : "#e5e2dc",
-                      background: active ? "rgba(30,77,54,0.08)" : "#fff",
-                      color: active ? "#1e4d36" : "#1c1b18",
-                    }}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           <div className="flex flex-wrap items-center gap-3.5">
             <button
               type="button"
-              onClick={onGetStarted}
+              onClick={onStartTinkering}
               className="rounded px-[26px] py-3.5 text-[15px] font-semibold text-white"
               style={{ background: "var(--cat-driver)" }}
             >
-              Start an analysis
+              Start Tinkering
             </button>
             {hasAnyProcessedData && (
               <button
