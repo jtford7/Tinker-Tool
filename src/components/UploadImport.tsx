@@ -14,7 +14,7 @@ type Source = "trackman" | "foresight";
 
 const ACCEPTED_EXT: Record<Source, string> = {
   trackman: ".pdf,.csv,.xlsx",
-  foresight: ".csv,.xlsx",
+  foresight: ".pdf,.csv,.xlsx",
 };
 
 interface UploadImportProps {
@@ -55,7 +55,10 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
       } else if (source === "foresight" && (ext === "csv" || ext === "xlsx")) {
         result = await parseForesightTabular(file);
       } else if (source === "foresight" && ext === "pdf") {
-        throw new Error("Foresight PDF import isn't built yet — no sample export was available to match the layout against. Try a CSV/XLSX export instead.");
+        // Lazy-loaded for the same reason as the TrackMan PDF path — pdfjs-dist is heavy and most
+        // sessions use CSV/XLSX or manual entry instead.
+        const { parseForesightPdf } = await import("../lib/parsers/foresightPdf");
+        result = await parseForesightPdf(file);
       } else {
         throw new Error(`Unsupported file type "${ext}" for ${source === "trackman" ? "TrackMan" : "Foresight"}. Expected ${ACCEPTED_EXT[source]}.`);
       }
@@ -136,7 +139,7 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
           {loading ? "Parsing…" : "Drop a session file here, or click to browse"}
         </span>
         <span className="text-[13px] text-[rgba(28,27,24,0.5)]">
-          {source === "trackman" ? "TrackMan report PDF, CSV, or XLSX" : "Foresight CSV or XLSX"} — one row per shot
+          {source === "trackman" ? "TrackMan report PDF, CSV, or XLSX" : "Foresight report PDF, CSV, or XLSX"} — one row per shot
         </span>
         <input
           type="file"
@@ -158,9 +161,11 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
         </p>
       ) : (
         <p className="mt-2 text-xs text-[rgba(28,27,24,0.5)]">
-          Foresight CSV/XLSX is supported, verified against a real GCQuad session export covering
-          a full bag (driver through lob wedge). Offline/curve distance isn't present in Foresight's
-          shot-level export and imports as unavailable; Foresight PDF import still isn't built.
+          Foresight CSV/XLSX and Session Report PDF are both supported, verified against a real
+          GCQuad session export covering a full bag (driver through lob wedge). Offline/curve
+          distance isn't present in either format and imports as unavailable; the PDF path is also
+          missing Spin Axis, Attack Angle, Club Path, Face Angle, Dynamic Loft, Spin Loft, Peak
+          Height, and Descent Angle — those only show up in the CSV/XLSX export.
         </p>
       )}
 
