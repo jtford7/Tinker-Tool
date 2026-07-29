@@ -23,14 +23,6 @@ interface StartTinkeringModalProps {
   onSubmit: () => void;
 }
 
-const BALL_OPTIONS = BALLS.map((b) => ({
-  id: b.id,
-  label: `${b.brand} ${b.model}`,
-  description: b.description,
-  iconKind: "ball" as const,
-  iconColor: "#e6e6e0",
-}));
-
 /** A short intake, shown once right after "Start Tinkering" instead of leaving these settings
  *  sitting on the landing page as clutter — everything here already has a sane default (current
  *  focus/units/handedness selections, no ball, no budget), so nothing is required; the golfer can
@@ -54,10 +46,23 @@ export function StartTinkeringModal({
 }: StartTinkeringModalProps) {
   const [budgetInput, setBudgetInput] = useState(budgetUSD !== undefined ? String(budgetUSD) : "");
   const [handicapInput, setHandicapInput] = useState(handicapIndex !== undefined ? String(handicapIndex) : "");
+  // Computed on every render rather than at module load — BALLS starts empty and is only filled in
+  // once loadEquipmentCatalog() resolves (see data/equipment.ts); a module-level snapshot would
+  // have frozen this list at empty forever, since reassigning the exported `BALLS` binding later
+  // doesn't retroactively update anything already derived from its old value.
+  const ballOptions = BALLS.map((b) => ({
+    id: b.id,
+    label: `${b.brand} ${b.model}`,
+    description: b.description,
+    iconKind: "ball" as const,
+    iconColor: "#e6e6e0",
+  }));
 
   function handleSubmit() {
     const n = Number(budgetInput);
-    onChangeBudget(budgetInput.trim() !== "" && Number.isFinite(n) && n > 0 ? n : undefined);
+    // n >= 0, not n > 0 — an explicit "0" is a real (very restrictive) budget, not "no limit";
+    // only a genuinely blank field means "no limit".
+    onChangeBudget(budgetInput.trim() !== "" && Number.isFinite(n) && n >= 0 ? n : undefined);
     const h = Number(handicapInput);
     onChangeHandicapIndex(handicapInput.trim() !== "" && Number.isFinite(h) ? h : undefined);
     onSubmit();
@@ -104,7 +109,7 @@ export function StartTinkeringModal({
 
           <div>
             <div className="mb-2.5 text-sm font-semibold text-[#1c1b18]">What ball are you using?</div>
-            <EquipmentSelect options={BALL_OPTIONS} value={ballId} onChange={onChangeBall} placeholder="Select ball… (optional)" />
+            <EquipmentSelect options={ballOptions} value={ballId} onChange={onChangeBall} placeholder="Select ball… (optional)" />
           </div>
 
           <div>
