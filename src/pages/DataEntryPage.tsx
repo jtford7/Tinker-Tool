@@ -5,8 +5,7 @@ import { useSavedSessions } from "../hooks/useSavedSessions";
 import type { UnitSystem } from "../hooks/useUnits";
 import { ClubPicker } from "../components/ClubPicker";
 import { ClubEntryPanel } from "../components/ClubEntryPanel";
-import { UploadImport } from "../components/UploadImport";
-import { TemplateSection } from "../components/TemplateSection";
+import { ImportSection } from "../components/ImportSection";
 import { flagOutliers } from "../lib/aggregate";
 import {
   byClubOrder,
@@ -115,26 +114,20 @@ export function DataEntryPage({
             confidence.
           </p>
         </div>
-        <div className="flex flex-col items-end gap-1.5">
-          <TemplateSection
-            onImportShots={handleImport}
-            equipmentApi={equipmentApi}
-            onSaveSession={() => save(session)}
-          />
-          <button
-            type="button"
-            onClick={() => setShowImport((v) => !v)}
-            className="flex h-8 items-center gap-1.5 rounded border border-[#e5e2dc] px-2.5 text-xs font-medium text-[#1c1b18] hover:bg-[#f1efe9]"
-          >
-            <span aria-hidden="true">⇧+</span>
-            {showImport ? "Hide import" : "Import launch monitor file"}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setShowImport((v) => !v)}
+          className="flex h-8 shrink-0 items-center gap-1.5 rounded border border-[#e5e2dc] px-2.5 text-xs font-medium text-[#1c1b18] hover:bg-[#f1efe9]"
+        >
+          <span aria-hidden="true">⇧+</span>
+          {showImport ? "Hide import" : "Import shot data"}
+        </button>
       </div>
 
       {showImport && (
-        <UploadImport
+        <ImportSection
           onImport={handleImport}
+          equipmentApi={equipmentApi}
           onSaveSession={() => save(session)}
         />
       )}
