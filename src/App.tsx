@@ -10,6 +10,7 @@ import { useHandedness } from "./hooks/useHandedness";
 import { useUnits } from "./hooks/useUnits";
 import { useFittingFocus } from "./hooks/useFittingFocus";
 import { useBudget } from "./hooks/useBudget";
+import { useHandicapIndex } from "./hooks/useHandicapIndex";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { buildSampleSession } from "./lib/sampleSession";
@@ -66,6 +67,7 @@ function App() {
   const { units, setUnits } = useUnits();
   const { fittingFocus, setFittingFocus } = useFittingFocus();
   const { budgetUSD, setBudget } = useBudget();
+  const { handicapIndex, setHandicapIndex } = useHandicapIndex();
   const [showIntake, setShowIntake] = useState(false);
 
   // Equipment catalog (heads/shafts/balls) now lives in Supabase instead of bundled JSON, so it
@@ -220,6 +222,7 @@ function App() {
             handedness={handedness}
             units={units}
             fittingFocus={fittingFocus}
+            handicapIndex={handicapIndex}
           />
         )}
         {tab === "History" && (
@@ -241,6 +244,8 @@ function App() {
           onChangeFittingFocus={setFittingFocus}
           ballId={equipmentApi.equipment.current.ballId}
           onChangeBall={(id) => equipmentApi.setBall("current", id ?? "")}
+          handicapIndex={handicapIndex}
+          onChangeHandicapIndex={setHandicapIndex}
           budgetUSD={budgetUSD}
           onChangeBudget={setBudget}
           units={units}

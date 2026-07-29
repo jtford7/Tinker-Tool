@@ -11,6 +11,8 @@ interface StartTinkeringModalProps {
   onChangeFittingFocus: (focus: FittingFocus) => void;
   ballId: string | undefined;
   onChangeBall: (id: string | undefined) => void;
+  handicapIndex: number | undefined;
+  onChangeHandicapIndex: (n: number | undefined) => void;
   budgetUSD: number | undefined;
   onChangeBudget: (n: number | undefined) => void;
   units: UnitSystem;
@@ -39,6 +41,8 @@ export function StartTinkeringModal({
   onChangeFittingFocus,
   ballId,
   onChangeBall,
+  handicapIndex,
+  onChangeHandicapIndex,
   budgetUSD,
   onChangeBudget,
   units,
@@ -49,10 +53,13 @@ export function StartTinkeringModal({
   onSubmit,
 }: StartTinkeringModalProps) {
   const [budgetInput, setBudgetInput] = useState(budgetUSD !== undefined ? String(budgetUSD) : "");
+  const [handicapInput, setHandicapInput] = useState(handicapIndex !== undefined ? String(handicapIndex) : "");
 
   function handleSubmit() {
     const n = Number(budgetInput);
     onChangeBudget(budgetInput.trim() !== "" && Number.isFinite(n) && n > 0 ? n : undefined);
+    const h = Number(handicapInput);
+    onChangeHandicapIndex(handicapInput.trim() !== "" && Number.isFinite(h) ? h : undefined);
     onSubmit();
   }
 
@@ -98,6 +105,18 @@ export function StartTinkeringModal({
           <div>
             <div className="mb-2.5 text-sm font-semibold text-[#1c1b18]">What ball are you using?</div>
             <EquipmentSelect options={BALL_OPTIONS} value={ballId} onChange={onChangeBall} placeholder="Select ball… (optional)" />
+          </div>
+
+          <div>
+            <div className="mb-2.5 text-sm font-semibold text-[#1c1b18]">What's your handicap index?</div>
+            <input
+              type="number"
+              step={0.1}
+              value={handicapInput}
+              onChange={(e) => setHandicapInput(e.target.value)}
+              placeholder="Optional"
+              className="w-32 rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-sm text-[#1c1b18] focus:border-[#1e4d36] focus:outline-none"
+            />
           </div>
 
           <div>
