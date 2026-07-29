@@ -107,6 +107,7 @@ export function SampleDashboardModal({
               handedness={handedness}
               units={units}
               fittingFocus={fittingFocus}
+              onViewRecommendations={() => setTab("Recommendations")}
             />
           ) : (
             <FitterPage

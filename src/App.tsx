@@ -91,18 +91,31 @@ function App() {
   const [showSampleModal, setShowSampleModal] = useState(false);
   const [sampleSession, setSampleSession] = useState<Session | null>(null);
 
-  // Fires once the "Start Tinkering" intake modal is answered (or skipped — every field there has
-  // a sane default already). Always begins a genuinely blank session, waiting for input — that's
-  // the point of "Start Tinkering" as a deliberate new-start action, distinct from just reopening
-  // the app (which resumes the in-progress session on its own) or loading old data explicitly from
-  // History. Guards against silently discarding real unsaved work already in progress.
-  function handleStartAnalysis() {
+  // "Start Tinkering" itself is the deliberate new-start action — guards against silently
+  // discarding real unsaved work already in progress, same confirm as before, just moved here
+  // (from the intake's submit) so it fires before the golfer spends time answering the intake for
+  // a session they might then decline to start. Resets ball/handicap/budget to blank right here
+  // too — those are answers about *this* fitting session, not sticky app-wide prefs the way units/
+  // handedness are, so the intake shouldn't open pre-filled with a previous session's ball or
+  // budget as if it were still current. Doing this at open time (not after intake submit) matters:
+  // the intake's own submit already writes the golfer's just-typed answers into these same hooks
+  // before calling onSubmit, so resetting after that would immediately erase what they just chose.
+  function handleOpenIntake() {
     if (
       sessionApi.session.clubs.length > 0 &&
       !confirm(`Start fresh? "${sessionApi.session.name}" has unsaved data that will be lost unless you've already saved it.`)
     ) {
       return;
     }
+    equipmentApi.setBall("current", "");
+    setHandicapIndex(undefined);
+    setBudget(0);
+    setShowIntake(true);
+  }
+
+  // Fires once the "Start Tinkering" intake modal is answered (or skipped — every field there has
+  // a sane default already, from handleOpenIntake's reset above).
+  function handleStartAnalysis() {
     sessionApi.startNewSession();
     setShowIntake(false);
     setTab("Data");
@@ -192,7 +205,7 @@ function App() {
           <LandingPage
             session={sessionApi.session}
             handedness={handedness}
-            onStartTinkering={() => setShowIntake(true)}
+            onStartTinkering={handleOpenIntake}
             onSeeSample={handleSeeSample}
           />
         )}
@@ -223,6 +236,7 @@ function App() {
             units={units}
             fittingFocus={fittingFocus}
             handicapIndex={handicapIndex}
+            onViewRecommendations={() => setTab("Recommendations")}
           />
         )}
         {tab === "History" && (
