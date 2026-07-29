@@ -11,11 +11,15 @@ interface TemplateSectionProps {
   /** Returns whether the save actually persisted — the "Saved ✓" label should only show on a real
    *  success, not just because the button was clicked. */
   onSaveSession: () => boolean;
+  /** When nested inside ImportSection's own card/heading (the normal case now), skip this
+   *  component's own outer spacing so the two don't double up. */
+  embedded?: boolean;
 }
 
-/** Compact download/upload affordances for the fill-in-template spreadsheet — deliberately just
- *  two icon buttons rather than a dedicated card/page, so the flow lives inline with manual entry. */
-export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: TemplateSectionProps) {
+/** Download/upload affordances for the fill-in-template spreadsheet — a two-step flow (download
+ *  the blank template, fill it in offline, upload it back) distinct from UploadImport's direct
+ *  launch-monitor-export path, for golfers entering data by hand or combining multiple sessions. */
+export function TemplateSection({ onImportShots, equipmentApi, onSaveSession, embedded }: TemplateSectionProps) {
   const [downloading, setDownloading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -74,24 +78,20 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
   }
 
   return (
-    <div>
-      <div className="flex items-center gap-1.5">
+    <div className={embedded ? "" : "mb-4 rounded-lg border border-[#e5e2dc] bg-white p-3"}>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <button
           type="button"
           onClick={handleDownload}
           disabled={downloading}
-          title="Download fill-in template"
-          aria-label="Download fill-in template"
-          className="flex h-8 w-8 items-center justify-center rounded border border-[#e5e2dc] text-sm text-[#1c1b18] hover:bg-[#f1efe9] disabled:opacity-50"
+          className="flex items-center gap-2 rounded border border-[#e5e2dc] px-3 py-2 text-xs font-medium text-[#1c1b18] hover:bg-[#f1efe9] disabled:opacity-50"
         >
-          {downloading ? "…" : "⇩"}
+          <span aria-hidden="true">⇩</span>
+          {downloading ? "Preparing…" : "1. Download template"}
         </button>
-        <label
-          title="Upload filled template"
-          aria-label="Upload filled template"
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded border border-[#e5e2dc] text-sm text-[#1c1b18] hover:bg-[#f1efe9]"
-        >
-          {uploading ? "…" : "⇧+"}
+        <label className="flex cursor-pointer items-center gap-2 rounded border border-[#e5e2dc] px-3 py-2 text-xs font-medium text-[#1c1b18] hover:bg-[#f1efe9]">
+          <span aria-hidden="true">⇧+</span>
+          {uploading ? "Parsing…" : "2. Upload completed template"}
           <input
             type="file"
             accept=".xlsx"
@@ -103,8 +103,12 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession }: 
             }}
           />
         </label>
-        <span className="text-xs text-[rgba(28,27,24,0.5)]">Fill-in template (equipment + shots)</span>
       </div>
+      <p className="mt-2 text-xs text-[rgba(28,27,24,0.5)]">
+        Covers every field the app tracks — equipment builds (head, shaft, flex, weight, lie angle)
+        and shot-by-shot metrics (carry, spin, face angle, club path, curve, and more). Good for
+        entering data by hand or combining shots from multiple sessions into one file.
+      </p>
 
       {error && (
         <p className="mt-2 rounded border border-red-300 bg-red-50 px-2 py-1.5 text-xs text-red-700">

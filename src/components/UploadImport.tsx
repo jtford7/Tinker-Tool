@@ -22,9 +22,12 @@ interface UploadImportProps {
   /** Returns whether the save actually persisted — the "Saved ✓" label should only show on a real
    *  success, not just because the button was clicked. */
   onSaveSession: () => boolean;
+  /** When nested inside ImportSection's own card/heading (the normal case now), skip this
+   *  component's own outer border and "Import shot data" heading so the two don't double up. */
+  embedded?: boolean;
 }
 
-export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
+export function UploadImport({ onImport, onSaveSession, embedded }: UploadImportProps) {
   const [source, setSource] = useState<Source>("trackman");
   const [parsed, setParsed] = useState<ParsedClub[] | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -100,9 +103,9 @@ export function UploadImport({ onImport, onSaveSession }: UploadImportProps) {
   }
 
   return (
-    <div className="mb-4 rounded-lg border border-[#e5e2dc] bg-white p-3">
+    <div className={embedded ? "" : "mb-4 rounded-lg border border-[#e5e2dc] bg-white p-3"}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-[#1c1b18]">Import shot data</h3>
+        {!embedded && <h3 className="text-sm font-semibold text-[#1c1b18]">Import shot data</h3>}
         <div className="flex items-center gap-1.5 text-xs">
           <span className="text-[rgba(28,27,24,0.5)]">Source:</span>
           <select
