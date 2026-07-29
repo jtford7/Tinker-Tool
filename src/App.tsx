@@ -191,7 +191,6 @@ function App() {
             session={sessionApi.session}
             handedness={handedness}
             onStartTinkering={() => setShowIntake(true)}
-            onViewReport={() => setTab("Dashboard")}
             onSeeSample={handleSeeSample}
           />
         )}
