@@ -108,6 +108,7 @@ export function SampleDashboardModal({
               units={units}
               fittingFocus={fittingFocus}
               onViewRecommendations={() => setTab("Recommendations")}
+              showExportPdf={false}
             />
           ) : (
             <FitterPage
