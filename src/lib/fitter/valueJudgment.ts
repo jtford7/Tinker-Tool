@@ -6,7 +6,7 @@
  * app works: directional guidance shown with its reasoning, not a mysterious score.
  */
 
-export type ImpactMetric = "carryYds" | "spinRpm";
+export type ImpactMetric = "carryYds" | "spinRpm" | "dispersionYds";
 
 /** A magnitude of this size (in its own unit) counts as "as good as a single spec change
  *  realistically gets" — 100% of the impact score. Bigger measured gains just cap at 1.0 rather
@@ -14,6 +14,7 @@ export type ImpactMetric = "carryYds" | "spinRpm";
 const IMPACT_CEILING: Record<ImpactMetric, number> = {
   carryYds: 15,
   spinRpm: 300,
+  dispersionYds: 8,
 };
 
 export type CostCategory = "shaft" | "head" | "ball" | "adjustment";
@@ -55,7 +56,9 @@ export function judgeValue(
   const impactPhrase =
     metric === "carryYds"
       ? `~${Math.round(Math.abs(impactMagnitude))}yds of carry`
-      : `~${Math.round(Math.abs(impactMagnitude))}rpm of spin correction`;
+      : metric === "dispersionYds"
+        ? `~${Math.round(Math.abs(impactMagnitude))}yds tighter dispersion`
+        : `~${Math.round(Math.abs(impactMagnitude))}rpm of spin correction`;
   const costPhrase = costUSD <= 0 ? "no added cost" : `~$${Math.round(costUSD)}`;
 
   if (value >= 0.4) {

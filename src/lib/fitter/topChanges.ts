@@ -8,6 +8,7 @@ import { computeShaftDeltaImpact, describeHeadChange, projectShaftChange, PROFIL
 import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
 import { estimateBallPriceUSD, estimateHeadPriceUSD, estimateShaftPriceUSD, INSTALL_LABOR_USD } from "../pricing";
 import { judgeValue, type CostCategory, type ImpactMetric } from "./valueJudgment";
+import { diagnoseDirectionalMiss } from "./lieDiagnosis";
 
 /** Cost of a shop adjustment (loft bend, lie bend) that doesn't involve buying new equipment —
  *  a flat estimate, not derived from the equipment catalog like head/shaft/ball costs are. */
@@ -76,6 +77,10 @@ export interface TopChange {
   valueVerdict?: string;
   /** The full plain-language sentence behind the verdict. */
   valueRationale?: string;
+  /** Whether this card is an equipment change or a note that the pattern looks swing/mechanics-
+   *  driven instead — undefined means "equipment" (every existing card is one), same as every
+   *  other optional field here that predates this distinction. See lib/fitter/lieDiagnosis.ts. */
+  attribution?: "equipment" | "swing";
 }
 
 /** Picks the closest real shaft in the catalog to a flex/weight target, for the shaft-change
@@ -139,7 +144,10 @@ export function deriveTopChanges(
   currentBuild: ClubBuild | undefined,
   currentShaft: ShaftSpec | undefined,
   currentBall?: BallSpec,
-  handedness: Handedness = "right",
+  // Kept for API stability with callers (FitterPage) — no longer used internally now that the
+  // lie-angle diagnosis below talks in handedness-agnostic "open/closed"/"upright/flat" terms
+  // instead of literal "left"/"right" compass words. See lib/fitter/lieDiagnosis.ts.
+  _handedness: Handedness = "right",
   currentHead?: HeadSpec,
   groupShaftTarget?: GroupShaftTarget,
 ): TopChange[] {
@@ -293,23 +301,44 @@ export function deriveTopChanges(
     changes.push(attachValueJudgment(loftChange, (carryLo + carryHi) / 2, "carryYds", SHOP_ADJUSTMENT_COST_USD, "adjustment"));
   }
 
-  // 3. Lie angle — always low confidence: a consistent horizontal miss can come from lie angle,
-  //    face angle, path, or grip, and this app can't isolate which without a real fitting session.
-  if (stats && stats.curveDistance.n >= 3 && Math.abs(stats.curveDistance.median) > 4) {
-    // curveDistance is stored player-relative (+ = this golfer's own slice/fade side), which is
-    // what the upright/flat fix below keys off — that relationship is the same for both hands.
-    // The plain-English "right"/"left" in the sentence is a real-world compass direction, though,
-    // and slice-side mirrors to the golfer's left for a left-handed golfer, so it needs translating.
-    const missSlice = stats.curveDistance.median > 0;
-    const missRight = handedness === "left" ? !missSlice : missSlice;
-    changes.push({
-      confidence: "low",
-      title: "Consider lie angle",
-      description: `A consistent ${missRight ? "right" : "left"}-side miss can point to lie angle, but face angle/path/gear-effect can cause the same pattern — this app can't isolate which without a real fitting session (see the shot-shape flags below).`,
-      specFrom: "Standard",
-      specTo: missSlice ? "Slightly upright" : "Slightly flat",
-      improvement: "Tighter left/right dispersion",
-    });
+  // 3. Lie angle / directional-miss attribution — irons & wedges only, since lie bending is
+  //    practically an irons/wedges thing, not a driver/wood one. Uses face angle and club path
+  //    (not just net dispersion) to separate a real lie/face-bias fit issue from a swing-path shot
+  //    shape or plain shot-to-shot inconsistency — see lib/fitter/lieDiagnosis.ts for the physics
+  //    reasoning and the handedness-agnostic sign convention.
+  if ((category === "iron" || category === "wedge") && stats) {
+    const diagnosis = diagnoseDirectionalMiss(stats);
+    if (diagnosis.attribution === "lie" && diagnosis.lieDeltaDeg !== undefined) {
+      const currentLie = currentBuild?.lieDeg ?? 0;
+      const newLie = round1(currentLie + diagnosis.lieDeltaDeg);
+      const lieChange: TopChange = {
+        confidence: "medium",
+        title: diagnosis.lieDeltaDeg > 0 ? "Bend lie angle more upright" : "Bend lie angle flatter",
+        description: diagnosis.message,
+        specFrom: currentLie === 0 ? "Standard" : `${currentLie > 0 ? "+" : ""}${currentLie}°`,
+        specTo: `${newLie > 0 ? "+" : ""}${newLie}°`,
+        improvement: "Tighter dispersion",
+      };
+      // A lie bend is a shop adjustment, not a new part — same flat fee as the loft-change card.
+      changes.push(attachValueJudgment(lieChange, 4, "dispersionYds", SHOP_ADJUSTMENT_COST_USD, "adjustment"));
+    } else if (diagnosis.attribution === "swing-path" || diagnosis.attribution === "inconsistent") {
+      changes.push({
+        confidence: "low",
+        attribution: "swing",
+        title: diagnosis.attribution === "inconsistent" ? "Looks like swing consistency, not equipment" : "Looks like swing path, not equipment",
+        description: diagnosis.message,
+        specTo: "No equipment change indicated",
+      });
+    } else if (diagnosis.attribution === "insufficient-data" && stats.curveDistance.n >= 3 && Math.abs(stats.curveDistance.median) > 4) {
+      // A real miss is there, but not enough shots or fields to attribute it confidently.
+      changes.push({
+        confidence: "low",
+        title: "Consider lie angle",
+        description: diagnosis.message,
+        specFrom: "Standard",
+        specTo: "Fitting session recommended",
+      });
+    }
   }
 
   return changes

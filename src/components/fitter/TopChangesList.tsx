@@ -13,6 +13,11 @@ const VALUE_TIER_STYLE: Record<NonNullable<TopChange["valueTier"]>, { bg: string
   questionable: { bg: "rgba(232,89,12,0.08)", border: "rgba(232,89,12,0.35)", color: "#c2410c" },
 };
 
+/** Distinct from CONFIDENCE_STYLE's green/amber/blue — a muted purple keeps "this looks like
+ *  swing, not gear" visually separate from every equipment-confidence badge so it doesn't read as
+ *  just another confidence level. */
+const SWING_NOTE_STYLE = { label: "LIKELY SWING, NOT GEAR", bg: "rgba(107,70,140,0.1)", color: "#6b468c" };
+
 interface TopChangesListProps {
   changes: TopChange[];
   /** The golfer's optional budget from the "Start Tinkering" intake — undefined means no limit was
@@ -39,12 +44,22 @@ export function TopChangesList({ changes, budgetUSD }: TopChangesListProps) {
           <div key={i} className="rounded-lg border border-[#e5e2dc] bg-white p-7">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
               <div>
-                <span
-                  className="mb-2.5 inline-block rounded px-[9px] py-1 font-mono text-[10.5px] font-bold tracking-wide"
-                  style={{ background: conf.bg, color: conf.color }}
-                >
-                  {conf.label}
-                </span>
+                <div className="mb-2.5 flex flex-wrap gap-1.5">
+                  <span
+                    className="inline-block rounded px-[9px] py-1 font-mono text-[10.5px] font-bold tracking-wide"
+                    style={{ background: conf.bg, color: conf.color }}
+                  >
+                    {conf.label}
+                  </span>
+                  {c.attribution === "swing" && (
+                    <span
+                      className="inline-block rounded px-[9px] py-1 font-mono text-[10.5px] font-bold tracking-wide"
+                      style={{ background: SWING_NOTE_STYLE.bg, color: SWING_NOTE_STYLE.color }}
+                    >
+                      {SWING_NOTE_STYLE.label}
+                    </span>
+                  )}
+                </div>
                 <div className="mb-1 text-[19px] font-semibold tracking-tight text-[#1c1b18]">{c.title}</div>
                 {c.product && <div className="mb-2.5 font-mono text-[12.5px] font-semibold text-[#1e4d36]">{c.product}</div>}
                 <p className="mt-2.5 text-sm leading-relaxed text-[rgba(28,27,24,0.62)]">{c.description}</p>
