@@ -94,7 +94,7 @@ export function LandingPage({ session, handedness, onStartTinkering, onViewRepor
             >
               Start Tinkering
             </button>
-            {hasAnyProcessedData ? (
+            {hasAnyProcessedData && (
               <button
                 type="button"
                 onClick={onViewReport}
@@ -102,15 +102,14 @@ export function LandingPage({ session, handedness, onStartTinkering, onViewRepor
               >
                 View my dashboard
               </button>
-            ) : (
-              <button
-                type="button"
-                onClick={onSeeSample}
-                className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
-              >
-                View sample dashboard
-              </button>
             )}
+            <button
+              type="button"
+              onClick={onSeeSample}
+              className="text-sm text-[rgba(28,27,24,0.55)] underline underline-offset-[3px]"
+            >
+              View sample dashboard
+            </button>
           </div>
         </div>
 

@@ -286,7 +286,7 @@ export function DeckCarousel() {
                     className="overflow-hidden rounded-lg border bg-white"
                     style={{
                       borderColor: "#e5e2dc",
-                      minHeight: 340,
+                      minHeight: DECK_SLIDE_IMAGES[i] ? undefined : 340,
                       boxShadow: isActive ? "0 8px 28px rgba(28,27,24,0.08)" : "none",
                     }}
                   >
