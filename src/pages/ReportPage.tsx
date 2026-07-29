@@ -21,9 +21,10 @@ interface ReportPageProps {
   handedness: Handedness;
   units: UnitSystem;
   fittingFocus: FittingFocus;
+  handicapIndex?: number;
 }
 
-export function ReportPage({ session, equipment, handedness, units, fittingFocus }: ReportPageProps) {
+export function ReportPage({ session, equipment, handedness, units, fittingFocus, handicapIndex }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   // Scope the dashboard to the golfer's chosen fitting focus — falls back to the full bag if
@@ -238,6 +239,7 @@ export function ReportPage({ session, equipment, handedness, units, fittingFocus
           <FittingTargetsSection
             club={activeClub}
             units={units}
+            handicapIndex={handicapIndex}
             avgBallSpeed={activeStats && activeStats.ballSpeed.n > 0 ? activeStats.ballSpeed.median : undefined}
             avgLaunchAngle={activeStats && activeStats.launchAngle.n > 0 ? activeStats.launchAngle.median : undefined}
             avgSpinRate={activeStats && activeStats.spinRate.n > 0 ? activeStats.spinRate.median : undefined}

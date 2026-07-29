@@ -4,8 +4,8 @@ import { FittingTargetBar } from "./FittingTargetBar";
 import {
   fittingTargetsFor,
   suggestedTier,
-  type AgeGroup,
   type Gender,
+  type HandicapBracket,
   type SwingSpeedTier,
 } from "../lib/fittingTargets";
 import { clubDisplayLabel, type ClubType } from "../types/club";
@@ -15,6 +15,9 @@ import { formatSpeed, formatDistance, speedUnitLabel, distanceUnitLabel } from "
 interface FittingTargetsSectionProps {
   club: ClubType;
   units: UnitSystem;
+  /** Numeric handicap index from the "Start Tinkering" intake, if the golfer gave one — used only
+   *  to preselect a starting bracket below so that profile doesn't need re-entering here too. */
+  handicapIndex?: number;
   avgBallSpeed?: number;
   avgLaunchAngle?: number;
   avgSpinRate?: number;
@@ -23,14 +26,23 @@ interface FittingTargetsSectionProps {
   avgDescentAngle?: number;
 }
 
-/** Compares the golfer's measured averages against a target window for their profile. Gender/age
- *  only pick a reasonable *default* swing-speed tier (general, well-documented averages skew
- *  slower for women/seniors) — the actual target numbers always come from the Swing Speed tier
- *  itself, since that's what ball-flight physics actually depends on. Works for any club in the
- *  bag — the underlying benchmarks scale/rebase per club (see lib/fittingTargets.ts). */
+function bracketFromIndex(index: number | undefined): HandicapBracket {
+  if (index === undefined) return "6-15";
+  if (index <= 5) return "0-5";
+  if (index <= 15) return "6-15";
+  if (index <= 30) return "16-30";
+  return "30+";
+}
+
+/** Compares the golfer's measured averages against a target window for their profile. Gender/
+ *  handicap only pick a reasonable *default* swing-speed tier (general, well-documented averages
+ *  skew faster for lower handicaps) — the actual target numbers always come from the Swing Speed
+ *  tier itself, since that's what ball-flight physics actually depends on. Works for any club in
+ *  the bag — the underlying benchmarks scale/rebase per club (see lib/fittingTargets.ts). */
 export function FittingTargetsSection({
   club,
   units,
+  handicapIndex,
   avgBallSpeed,
   avgLaunchAngle,
   avgSpinRate,
@@ -39,8 +51,8 @@ export function FittingTargetsSection({
   avgDescentAngle,
 }: FittingTargetsSectionProps) {
   const [gender, setGender] = useState<Gender>("male");
-  const [age, setAge] = useState<AgeGroup>("30-50");
-  const [tier, setTier] = useState<SwingSpeedTier>(suggestedTier("male", "30-50"));
+  const [handicap, setHandicap] = useState<HandicapBracket>(bracketFromIndex(handicapIndex));
+  const [tier, setTier] = useState<SwingSpeedTier>(suggestedTier("male", bracketFromIndex(handicapIndex)));
 
   const targets = fittingTargetsFor(tier, club);
 
@@ -59,7 +71,7 @@ export function FittingTargetsSection({
               value={gender}
               onChange={(v) => {
                 setGender(v);
-                setTier(suggestedTier(v, age));
+                setTier(suggestedTier(v, handicap));
               }}
               options={[
                 { value: "male", label: "Male" },
@@ -67,17 +79,18 @@ export function FittingTargetsSection({
               ]}
             />
           </Field>
-          <Field label="Age group">
+          <Field label="Handicap">
             <SegmentedToggle
-              value={age}
+              value={handicap}
               onChange={(v) => {
-                setAge(v);
+                setHandicap(v);
                 setTier(suggestedTier(gender, v));
               }}
               options={[
-                { value: "<30", label: "<30" },
-                { value: "30-50", label: "30-50" },
-                { value: "50+", label: "50+" },
+                { value: "0-5", label: "0-5" },
+                { value: "6-15", label: "6-15" },
+                { value: "16-30", label: "16-30" },
+                { value: "30+", label: "30+" },
               ]}
             />
           </Field>
@@ -146,8 +159,8 @@ export function FittingTargetsSection({
 
       <p className="mt-3 border-t border-[#e5e2dc] pt-2.5 text-[10px] text-[rgba(28,27,24,0.45)]">
         General fitting convention for the selected profile and club — not a personalized
-        benchmark. Swing speed is what actually drives these numbers; gender/age just preselect a
-        reasonable starting tier.
+        benchmark. Swing speed is what actually drives these numbers; gender/handicap just
+        preselect a reasonable starting tier.
       </p>
     </div>
   );
