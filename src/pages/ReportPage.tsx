@@ -26,9 +26,21 @@ interface ReportPageProps {
    *  Recommendations tab to jump to, but a caller with no such next step (if one ever exists)
    *  isn't forced to invent one. */
   onViewRecommendations?: () => void;
+  /** Defaults to shown — the sample dashboard sets this false since exporting fabricated demo data
+   *  as a "report" isn't a real action a visitor should be offered there. */
+  showExportPdf?: boolean;
 }
 
-export function ReportPage({ session, equipment, handedness, units, fittingFocus, handicapIndex, onViewRecommendations }: ReportPageProps) {
+export function ReportPage({
+  session,
+  equipment,
+  handedness,
+  units,
+  fittingFocus,
+  handicapIndex,
+  onViewRecommendations,
+  showExportPdf = true,
+}: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   // Scope the dashboard to the golfer's chosen fitting focus — falls back to the full bag if
@@ -117,13 +129,15 @@ export function ReportPage({ session, equipment, handedness, units, fittingFocus
   return (
     <div className="space-y-5 p-3 sm:p-4">
       <div className="no-print flex items-center justify-end gap-2.5">
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
-        >
-          Export PDF
-        </button>
+        {showExportPdf && (
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
+          >
+            Export PDF
+          </button>
+        )}
         {onViewRecommendations && (
           <button
             type="button"
