@@ -22,9 +22,13 @@ interface ReportPageProps {
   units: UnitSystem;
   fittingFocus: FittingFocus;
   handicapIndex?: number;
+  /** Undefined hides the button entirely — the sample dashboard and the real app both have a
+   *  Recommendations tab to jump to, but a caller with no such next step (if one ever exists)
+   *  isn't forced to invent one. */
+  onViewRecommendations?: () => void;
 }
 
-export function ReportPage({ session, equipment, handedness, units, fittingFocus, handicapIndex }: ReportPageProps) {
+export function ReportPage({ session, equipment, handedness, units, fittingFocus, handicapIndex, onViewRecommendations }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   // Scope the dashboard to the golfer's chosen fitting focus — falls back to the full bag if
@@ -112,7 +116,7 @@ export function ReportPage({ session, equipment, handedness, units, fittingFocus
 
   return (
     <div className="space-y-5 p-3 sm:p-4">
-      <div className="no-print flex justify-end">
+      <div className="no-print flex items-center justify-end gap-2.5">
         <button
           type="button"
           onClick={() => window.print()}
@@ -120,6 +124,16 @@ export function ReportPage({ session, equipment, handedness, units, fittingFocus
         >
           Export PDF
         </button>
+        {onViewRecommendations && (
+          <button
+            type="button"
+            onClick={onViewRecommendations}
+            className="rounded px-3 py-1.5 text-xs font-semibold text-white"
+            style={{ background: "var(--cat-driver)" }}
+          >
+            View Recommendations →
+          </button>
+        )}
       </div>
 
       <div className="printable-report space-y-5">
