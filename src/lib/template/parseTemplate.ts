@@ -100,8 +100,9 @@ function parseEquipmentSheet(rows: Row[], warnings: string[], sheetLabel: string
     const flexRaw = cellToString(row[4]);
     const weight = cellToNumber(row[5]);
     const loft = cellToNumber(row[6]);
+    const lie = cellToNumber(row[7]);
 
-    if (!headLabel && !shaftLabelStr && !flexRaw && Number.isNaN(weight) && Number.isNaN(loft)) continue;
+    if (!headLabel && !shaftLabelStr && !flexRaw && Number.isNaN(weight) && Number.isNaN(loft) && Number.isNaN(lie)) continue;
 
     const category = categoryOf(club);
     const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
@@ -124,6 +125,7 @@ function parseEquipmentSheet(rows: Row[], warnings: string[], sheetLabel: string
     }
     if (Number.isFinite(weight)) build.shaftWeightGrams = weight;
     if (Number.isFinite(loft)) build.loftDeg = loft;
+    if (Number.isFinite(lie)) build.lieDeg = lie;
 
     if (Object.keys(build).length > 0) bag.builds[club] = build;
   }

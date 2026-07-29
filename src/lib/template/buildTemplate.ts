@@ -66,14 +66,16 @@ function shotDataSheet(): Sheet {
  * slots from a dropdown, same as a real bag setup. Because the club isn't known until that pick is
  * made, the Head/Shaft dropdowns can't be narrowed to one category ahead of time the way a fixed
  * per-club row could — every slot offers the full catalog (grouped by category within the list) —
- * and Loft is left blank rather than pre-filled with a nominal value, for the same reason. Ball
- * selection isn't part of this sheet — it's a single bag-wide pick already handled in the app itself.
+ * and Loft is left blank rather than pre-filled with a nominal value, for the same reason. Lie is
+ * blank too — unlike loft it has no absolute nominal value at all, only a bend-from-standard.
+ * Ball selection isn't part of this sheet — it's a single bag-wide pick already handled in the
+ * app itself.
  */
 function equipmentSheet(name: string): Sheet {
-  const headers = ["Slot", "Club", "Head", "Shaft", "Flex", "Weight (g)", "Loft (°)"];
+  const headers = ["Slot", "Club", "Head", "Shaft", "Flex", "Weight (g)", "Loft (°)", "Lie (° from std)"];
   const rows: unknown[][] = [
     headers.map((h) => ({ value: h, fontWeight: "bold" as const })),
-    ...Array.from({ length: BAG_SLOTS }, (_, i) => [i + 1, null, null, null, null, null, null]),
+    ...Array.from({ length: BAG_SLOTS }, (_, i) => [i + 1, null, null, null, null, null, null, null]),
   ];
 
   const lastRow = 1 + BAG_SLOTS;

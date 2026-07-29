@@ -83,6 +83,12 @@ export interface ClubBuild {
    *  `NOMINAL_LOFT` in types/club.ts) — set explicitly to override, most commonly for wedges
    *  bent to a non-standard loft. */
   loftDeg?: number;
+  /** Lie angle, in degrees *from standard* (not absolute) — undefined/0 = standard, positive =
+   *  bent upright, negative = bent flat. Standard lie itself varies by club length/manufacturer
+   *  and isn't tracked in this catalog, so unlike loft there's no absolute nominal value to fall
+   *  back to; only the bend-from-standard is meaningful, matching how fitters actually talk about
+   *  lie ("standard", "+1° upright"). */
+  lieDeg?: number;
 }
 
 export interface BagEquipment {
