@@ -104,25 +104,69 @@ function ballFromRow(r: BallRow): BallSpec {
   };
 }
 
+const CACHE_KEY = "tinker-tool-equipment-catalog-cache";
+
+interface CatalogCache {
+  heads: HeadSpec[];
+  shafts: ShaftSpec[];
+  balls: BallSpec[];
+  cachedAt: string;
+}
+
+function writeCache() {
+  try {
+    const cache: CatalogCache = { heads: HEADS, shafts: SHAFTS, balls: BALLS, cachedAt: new Date().toISOString() };
+    localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+  } catch {
+    // ignore write failures (private browsing, storage full) — the cache is a nice-to-have
+    // fallback, not something the fetch itself depends on.
+  }
+}
+
+function readCache(): CatalogCache | null {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as CatalogCache;
+    return Array.isArray(parsed.heads) && Array.isArray(parsed.shafts) && Array.isArray(parsed.balls) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Fetches the equipment catalog from Supabase and populates HEADS/SHAFTS/BALLS in place — called
- *  once at app startup (see App.tsx), which gates rendering until this resolves. Throws on failure
- *  rather than silently falling back to an empty catalog, since every recommendation/template/
- *  analysis feature depends on this data being real. */
-export async function loadEquipmentCatalog(): Promise<void> {
-  const supabase = getSupabaseClient();
-  const [headsRes, shaftsRes, ballsRes] = await Promise.all([
-    supabase.from("heads").select("*").order("brand").order("model"),
-    supabase.from("shafts").select("*").order("brand").order("model"),
-    supabase.from("balls").select("*").order("brand").order("model"),
-  ]);
+ *  once at app startup (see App.tsx), which gates rendering until this resolves. On a successful
+ *  fetch, also caches the result to localStorage; on a failed fetch, falls back to that cache
+ *  instead of blocking the whole app on a flaky connection (returning `usingCache: true` so the
+ *  caller can show a "may be out of date" notice rather than pretending it's live data). Only
+ *  throws when the fetch fails AND there's no cache to fall back to — every recommendation/
+ *  template/analysis feature genuinely needs this data to be real, cached or not. */
+export async function loadEquipmentCatalog(): Promise<{ usingCache: boolean; cachedAt?: string }> {
+  try {
+    const supabase = getSupabaseClient();
+    const [headsRes, shaftsRes, ballsRes] = await Promise.all([
+      supabase.from("heads").select("*").order("brand").order("model"),
+      supabase.from("shafts").select("*").order("brand").order("model"),
+      supabase.from("balls").select("*").order("brand").order("model"),
+    ]);
 
-  if (headsRes.error) throw new Error(`Loading heads: ${headsRes.error.message}`);
-  if (shaftsRes.error) throw new Error(`Loading shafts: ${shaftsRes.error.message}`);
-  if (ballsRes.error) throw new Error(`Loading balls: ${ballsRes.error.message}`);
+    if (headsRes.error) throw new Error(`Loading heads: ${headsRes.error.message}`);
+    if (shaftsRes.error) throw new Error(`Loading shafts: ${shaftsRes.error.message}`);
+    if (ballsRes.error) throw new Error(`Loading balls: ${ballsRes.error.message}`);
 
-  HEADS = (headsRes.data as HeadRow[]).map(headFromRow);
-  SHAFTS = (shaftsRes.data as ShaftRow[]).map(shaftFromRow);
-  BALLS = (ballsRes.data as BallRow[]).map(ballFromRow);
+    HEADS = (headsRes.data as HeadRow[]).map(headFromRow);
+    SHAFTS = (shaftsRes.data as ShaftRow[]).map(shaftFromRow);
+    BALLS = (ballsRes.data as BallRow[]).map(ballFromRow);
+    writeCache();
+    return { usingCache: false };
+  } catch (e) {
+    const cache = readCache();
+    if (!cache) throw e;
+    HEADS = cache.heads;
+    SHAFTS = cache.shafts;
+    BALLS = cache.balls;
+    return { usingCache: true, cachedAt: cache.cachedAt };
+  }
 }
 
 export function findHead(id?: string): HeadSpec | undefined {
