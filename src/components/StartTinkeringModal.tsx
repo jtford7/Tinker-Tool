@@ -13,6 +13,10 @@ interface StartTinkeringModalProps {
   onChangeBall: (id: string | undefined) => void;
   handicapIndex: number | undefined;
   onChangeHandicapIndex: (n: number | undefined) => void;
+  heightIn: number | undefined;
+  onChangeHeightIn: (n: number | undefined) => void;
+  wristToFloorIn: number | undefined;
+  onChangeWristToFloorIn: (n: number | undefined) => void;
   budgetUSD: number | undefined;
   onChangeBudget: (n: number | undefined) => void;
   units: UnitSystem;
@@ -35,6 +39,10 @@ export function StartTinkeringModal({
   onChangeBall,
   handicapIndex,
   onChangeHandicapIndex,
+  heightIn,
+  onChangeHeightIn,
+  wristToFloorIn,
+  onChangeWristToFloorIn,
   budgetUSD,
   onChangeBudget,
   units,
@@ -46,6 +54,8 @@ export function StartTinkeringModal({
 }: StartTinkeringModalProps) {
   const [budgetInput, setBudgetInput] = useState(budgetUSD !== undefined ? String(budgetUSD) : "");
   const [handicapInput, setHandicapInput] = useState(handicapIndex !== undefined ? String(handicapIndex) : "");
+  const [heightInput, setHeightInput] = useState(heightIn !== undefined ? String(heightIn) : "");
+  const [wristToFloorInput, setWristToFloorInput] = useState(wristToFloorIn !== undefined ? String(wristToFloorIn) : "");
   // Computed on every render rather than at module load — BALLS starts empty and is only filled in
   // once loadEquipmentCatalog() resolves (see data/equipment.ts); a module-level snapshot would
   // have frozen this list at empty forever, since reassigning the exported `BALLS` binding later
@@ -65,6 +75,10 @@ export function StartTinkeringModal({
     onChangeBudget(budgetInput.trim() !== "" && Number.isFinite(n) && n >= 0 ? n : undefined);
     const h = Number(handicapInput);
     onChangeHandicapIndex(handicapInput.trim() !== "" && Number.isFinite(h) ? h : undefined);
+    const height = Number(heightInput);
+    onChangeHeightIn(heightInput.trim() !== "" && Number.isFinite(height) ? height : undefined);
+    const wtf = Number(wristToFloorInput);
+    onChangeWristToFloorIn(wristToFloorInput.trim() !== "" && Number.isFinite(wtf) ? wtf : undefined);
     onSubmit();
   }
 
@@ -122,6 +136,42 @@ export function StartTinkeringModal({
               placeholder="Optional"
               className="w-32 rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-sm text-[#1c1b18] focus:border-[#1e4d36] focus:outline-none"
             />
+          </div>
+
+          <div>
+            <div className="mb-2.5 text-sm font-semibold text-[#1c1b18]">
+              Height and wrist-to-floor (optional)
+            </div>
+            <p className="mb-2 text-xs text-[rgba(28,27,24,0.5)]">
+              Used only for a rough club length/lie starting point before you have shot data —
+              wrist-to-floor is more reliable than height alone if you have it.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-1.5 text-sm text-[#1c1b18]">
+                Height
+                <input
+                  type="number"
+                  step={0.5}
+                  value={heightInput}
+                  onChange={(e) => setHeightInput(e.target.value)}
+                  placeholder="in"
+                  className="w-20 rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-sm text-[#1c1b18] focus:border-[#1e4d36] focus:outline-none"
+                />
+                in
+              </label>
+              <label className="flex items-center gap-1.5 text-sm text-[#1c1b18]">
+                Wrist-to-floor
+                <input
+                  type="number"
+                  step={0.5}
+                  value={wristToFloorInput}
+                  onChange={(e) => setWristToFloorInput(e.target.value)}
+                  placeholder="in"
+                  className="w-20 rounded border border-[#e5e2dc] bg-white px-2 py-1.5 text-sm text-[#1c1b18] focus:border-[#1e4d36] focus:outline-none"
+                />
+                in
+              </label>
+            </div>
           </div>
 
           <div>

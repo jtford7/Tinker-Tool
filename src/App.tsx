@@ -13,6 +13,7 @@ import { useBudget } from "./hooks/useBudget";
 import { useHandicapIndex } from "./hooks/useHandicapIndex";
 import { useAuth } from "./hooks/useAuth";
 import { useSavedSessions } from "./hooks/useSavedSessions";
+import { useStaticFitInputs } from "./hooks/useStaticFitInputs";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { buildSampleSession } from "./lib/sampleSession";
@@ -71,6 +72,7 @@ function App() {
   const { fittingFocus, setFittingFocus } = useFittingFocus();
   const { budgetUSD, setBudget } = useBudget();
   const { handicapIndex, setHandicapIndex } = useHandicapIndex();
+  const { heightIn, setHeightIn, wristToFloorIn, setWristToFloorIn } = useStaticFitInputs();
   const [showIntake, setShowIntake] = useState(false);
   const auth = useAuth();
   const savedSessionsApi = useSavedSessions(auth.user?.id ?? null);
@@ -257,6 +259,8 @@ function App() {
             handedness={handedness}
             fittingFocus={fittingFocus}
             budgetUSD={budgetUSD}
+            heightIn={heightIn}
+            wristToFloorIn={wristToFloorIn}
           />
         )}
         {tab === "Dashboard" && (
@@ -294,6 +298,10 @@ function App() {
           onChangeBall={(id) => equipmentApi.setBall("current", id ?? "")}
           handicapIndex={handicapIndex}
           onChangeHandicapIndex={setHandicapIndex}
+          heightIn={heightIn}
+          onChangeHeightIn={setHeightIn}
+          wristToFloorIn={wristToFloorIn}
+          onChangeWristToFloorIn={setWristToFloorIn}
           budgetUSD={budgetUSD}
           onChangeBudget={setBudget}
           units={units}

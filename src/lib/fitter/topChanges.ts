@@ -9,6 +9,7 @@ import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
 import { estimateBallPriceUSD, estimateHeadPriceUSD, estimateShaftPriceUSD, INSTALL_LABOR_USD } from "../pricing";
 import { judgeValue, type CostCategory, type ImpactMetric } from "./valueJudgment";
 import { diagnoseDirectionalMiss } from "./lieDiagnosis";
+import { staticFitEstimate } from "./staticFit";
 
 /** Cost of a shop adjustment (loft bend, lie bend) that doesn't involve buying new equipment —
  *  a flat estimate, not derived from the equipment catalog like head/shaft/ball costs are. */
@@ -150,6 +151,7 @@ export function deriveTopChanges(
   _handedness: Handedness = "right",
   currentHead?: HeadSpec,
   groupShaftTarget?: GroupShaftTarget,
+  staticFitInputs?: { heightIn?: number; wristToFloorIn?: number },
 ): TopChange[] {
   const category = categoryOf(club);
   const changes: TopChange[] = [];
@@ -306,9 +308,11 @@ export function deriveTopChanges(
   //    (not just net dispersion) to separate a real lie/face-bias fit issue from a swing-path shot
   //    shape or plain shot-to-shot inconsistency — see lib/fitter/lieDiagnosis.ts for the physics
   //    reasoning and the handedness-agnostic sign convention.
+  let dynamicLieCallMade = false;
   if ((category === "iron" || category === "wedge") && stats) {
     const diagnosis = diagnoseDirectionalMiss(stats);
     if (diagnosis.attribution === "lie" && diagnosis.lieDeltaDeg !== undefined) {
+      dynamicLieCallMade = true;
       const currentLie = currentBuild?.lieDeg ?? 0;
       const newLie = round1(currentLie + diagnosis.lieDeltaDeg);
       const lieChange: TopChange = {
@@ -338,6 +342,32 @@ export function deriveTopChanges(
         specFrom: "Standard",
         specTo: "Fitting session recommended",
       });
+    }
+  }
+
+  // 4. Static fit (length/lie from height/wrist-to-floor) — irons/wedges only, same as the dynamic
+  //    lie diagnosis above. Only surfaces when the dynamic diagnosis hasn't already made a
+  //    confident "lie" call from real shot data — dynamic data is always the better source once it
+  //    exists, so this is strictly a starting point for before that data is there, not a competing
+  //    second opinion. See lib/fitter/staticFit.ts.
+  if ((category === "iron" || category === "wedge") && !dynamicLieCallMade && staticFitInputs) {
+    const estimate = staticFitEstimate(staticFitInputs.heightIn, staticFitInputs.wristToFloorIn);
+    if (estimate) {
+      const currentLength = currentBuild?.lengthDeltaIn ?? 0;
+      const newLength = round1(currentLength + estimate.lengthDeltaIn);
+      const currentLie = currentBuild?.lieDeg ?? 0;
+      const newLie = round1(currentLie + estimate.lieDeltaDeg);
+      const staticChange: TopChange = {
+        // Always "low" here regardless of staticFitEstimate's own medium/low confidence — a body-
+        // measurement starting point should never rank above a card backed by real shot data.
+        confidence: "low",
+        title: estimate.lengthDeltaIn > 0 ? "Try building longer, more upright" : "Try building shorter, flatter",
+        description: estimate.rationale,
+        specFrom: `${currentLength === 0 ? "Standard length" : `${currentLength > 0 ? "+" : ""}${currentLength}in`}, ${currentLie === 0 ? "standard lie" : `${currentLie > 0 ? "+" : ""}${currentLie}° lie`}`,
+        specTo: `${newLength > 0 ? "+" : ""}${newLength}in, ${newLie > 0 ? "+" : ""}${newLie}° lie`,
+        improvement: "Starting point — confirm with shot data",
+      };
+      changes.push(attachValueJudgment(staticChange, 3, "dispersionYds", SHOP_ADJUSTMENT_COST_USD, "adjustment"));
     }
   }
 

@@ -89,6 +89,10 @@ export interface ClubBuild {
    *  back to; only the bend-from-standard is meaningful, matching how fitters actually talk about
    *  lie ("standard", "+1° upright"). */
   lieDeg?: number;
+  /** Club length, in inches *from standard* (not absolute) — undefined/0 = standard, positive =
+   *  built longer, negative = built shorter. Same bend-from-standard convention as lieDeg, for the
+   *  same reason: standard length varies by manufacturer/club, so only the delta is meaningful. */
+  lengthDeltaIn?: number;
 }
 
 export interface BagEquipment {
