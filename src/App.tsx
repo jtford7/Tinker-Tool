@@ -1,10 +1,6 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useSession } from "./hooks/useSession";
 import { LandingPage } from "./pages/LandingPage";
-import { DataEntryPage } from "./pages/DataEntryPage";
-import { ReportPage } from "./pages/ReportPage";
-import { SessionsPage } from "./pages/SessionsPage";
-import { FitterPage } from "./pages/FitterPage";
 import { useEquipmentSet } from "./hooks/useEquipmentSet";
 import { useHandedness } from "./hooks/useHandedness";
 import { useUnits } from "./hooks/useUnits";
@@ -18,9 +14,24 @@ import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { buildSampleSession } from "./lib/sampleSession";
 import { loadEquipmentCatalog } from "./data/equipment";
-import { StartTinkeringModal } from "./components/StartTinkeringModal";
-import { SampleDashboardModal } from "./components/SampleDashboardModal";
-import { AuthModal } from "./components/AuthModal";
+
+// Lazy-loaded — every one of these pulls in its own chunk of business logic (analysis, template/
+// XLSX libraries, the fitter recommendation engine) that only matters once a golfer actually
+// reaches that tab or opens that modal. Landing stays eager since it's the first thing rendered;
+// splitting the rest keeps the initial bundle to what a first-time visitor's landing view needs.
+const DataEntryPage = lazy(() => import("./pages/DataEntryPage").then((m) => ({ default: m.DataEntryPage })));
+const ReportPage = lazy(() => import("./pages/ReportPage").then((m) => ({ default: m.ReportPage })));
+const FitterPage = lazy(() => import("./pages/FitterPage").then((m) => ({ default: m.FitterPage })));
+const SessionsPage = lazy(() => import("./pages/SessionsPage").then((m) => ({ default: m.SessionsPage })));
+const StartTinkeringModal = lazy(() => import("./components/StartTinkeringModal").then((m) => ({ default: m.StartTinkeringModal })));
+const SampleDashboardModal = lazy(() => import("./components/SampleDashboardModal").then((m) => ({ default: m.SampleDashboardModal })));
+const AuthModal = lazy(() => import("./components/AuthModal").then((m) => ({ default: m.AuthModal })));
+
+function PageLoading() {
+  return (
+    <div className="p-4 text-sm text-[rgba(28,27,24,0.5)]">Loading…</div>
+  );
+}
 
 /** Flat tab bar, not numbered wizard steps — but not every tab is reachable at every point either.
  *  Data/Dashboard/Recommendations only earn a spot in the nav once there's a session (Data) or real
@@ -83,9 +94,19 @@ function App() {
   // arrays are consumed synchronously all over (analysis, template, fitter code), so gating the
   // whole app behind one fetch here is simpler than threading a loading state through every caller.
   const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
+  // Set when a live fetch failed but a previously cached catalog (see data/equipment.ts) covered
+  // for it — the app still works, but the equipment list may be missing recent additions, so a
+  // small dismissible notice says so instead of silently pretending the data is current.
+  const [staleCatalogNotice, setStaleCatalogNotice] = useState<string | null>(null);
   useEffect(() => {
     loadEquipmentCatalog()
-      .then(() => setCatalogStatus("ready"))
+      .then(({ usingCache, cachedAt }) => {
+        setCatalogStatus("ready");
+        if (usingCache) {
+          const when = cachedAt ? new Date(cachedAt).toLocaleDateString() : "an earlier session";
+          setStaleCatalogNotice(`Couldn't reach the equipment database — showing a cached copy from ${when}. Some recent additions may be missing.`);
+        }
+      })
       .catch((e) => {
         console.error(e);
         setCatalogStatus("error");
@@ -232,97 +253,115 @@ function App() {
         </div>
       </header>
 
+      {staleCatalogNotice && (
+        <div className="no-print flex items-center justify-between gap-3 border-b border-[rgba(184,134,11,0.35)] bg-[rgba(184,134,11,0.08)] px-3 py-1.5 text-xs text-[#8a6508] sm:px-4">
+          <span>{staleCatalogNotice}</span>
+          <button
+            type="button"
+            onClick={() => setStaleCatalogNotice(null)}
+            aria-label="Dismiss"
+            className="shrink-0 text-[#8a6508] hover:opacity-70"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       <main className="flex-1 bg-[#faf9f6]">
-        {tab === "Landing" && (
-          <LandingPage
-            session={sessionApi.session}
-            handedness={handedness}
-            onStartTinkering={handleOpenIntake}
-            onSeeSample={handleSeeSample}
-          />
-        )}
-        {tab === "Data" && (
-          <DataEntryPage
-            session={sessionApi.session}
-            sessionApi={sessionApi}
-            equipmentApi={equipmentApi}
-            savedSessionsApi={savedSessionsApi}
-            units={units}
-            fittingFocus={fittingFocus}
-            onRunAnalysis={() => setTab("Dashboard")}
-          />
-        )}
-        {tab === "Recommendations" && (
-          <FitterPage
-            session={sessionApi.session}
-            equipment={equipmentApi.equipment}
-            handedness={handedness}
-            fittingFocus={fittingFocus}
-            budgetUSD={budgetUSD}
-            heightIn={heightIn}
-            wristToFloorIn={wristToFloorIn}
-          />
-        )}
-        {tab === "Dashboard" && (
-          <ReportPage
-            session={sessionApi.session}
-            equipment={equipmentApi.equipment}
-            handedness={handedness}
-            units={units}
-            fittingFocus={fittingFocus}
-            handicapIndex={handicapIndex}
-            onViewRecommendations={() => setTab("Recommendations")}
-          />
-        )}
-        {tab === "History" && (
-          <SessionsPage
-            session={sessionApi.session}
-            onLoad={(s) => {
-              sessionApi.setSession(s);
-              setTab("Data");
-            }}
-            onStartNew={sessionApi.startNewSession}
-            units={units}
-            savedSessionsApi={savedSessionsApi}
-          />
-        )}
+        <Suspense fallback={<PageLoading />}>
+          {tab === "Landing" && (
+            <LandingPage
+              session={sessionApi.session}
+              handedness={handedness}
+              onStartTinkering={handleOpenIntake}
+              onSeeSample={handleSeeSample}
+            />
+          )}
+          {tab === "Data" && (
+            <DataEntryPage
+              session={sessionApi.session}
+              sessionApi={sessionApi}
+              equipmentApi={equipmentApi}
+              savedSessionsApi={savedSessionsApi}
+              units={units}
+              fittingFocus={fittingFocus}
+              onRunAnalysis={() => setTab("Dashboard")}
+            />
+          )}
+          {tab === "Recommendations" && (
+            <FitterPage
+              session={sessionApi.session}
+              equipment={equipmentApi.equipment}
+              handedness={handedness}
+              fittingFocus={fittingFocus}
+              budgetUSD={budgetUSD}
+              heightIn={heightIn}
+              wristToFloorIn={wristToFloorIn}
+            />
+          )}
+          {tab === "Dashboard" && (
+            <ReportPage
+              session={sessionApi.session}
+              equipment={equipmentApi.equipment}
+              handedness={handedness}
+              units={units}
+              fittingFocus={fittingFocus}
+              handicapIndex={handicapIndex}
+              onViewRecommendations={() => setTab("Recommendations")}
+            />
+          )}
+          {tab === "History" && (
+            <SessionsPage
+              session={sessionApi.session}
+              onLoad={(s) => {
+                sessionApi.setSession(s);
+                setTab("Data");
+              }}
+              onStartNew={sessionApi.startNewSession}
+              units={units}
+              savedSessionsApi={savedSessionsApi}
+            />
+          )}
+        </Suspense>
       </main>
 
-      {showAuth && <AuthModal auth={auth} onClose={() => setShowAuth(false)} />}
+      <Suspense fallback={null}>
+        {showAuth && <AuthModal auth={auth} onClose={() => setShowAuth(false)} />}
 
-      {showIntake && (
-        <StartTinkeringModal
-          fittingFocus={fittingFocus}
-          onChangeFittingFocus={setFittingFocus}
-          ballId={equipmentApi.equipment.current.ballId}
-          onChangeBall={(id) => equipmentApi.setBall("current", id ?? "")}
-          handicapIndex={handicapIndex}
-          onChangeHandicapIndex={setHandicapIndex}
-          heightIn={heightIn}
-          onChangeHeightIn={setHeightIn}
-          wristToFloorIn={wristToFloorIn}
-          onChangeWristToFloorIn={setWristToFloorIn}
-          budgetUSD={budgetUSD}
-          onChangeBudget={setBudget}
-          units={units}
-          onChangeUnits={setUnits}
-          handedness={handedness}
-          onChangeHandedness={setHandedness}
-          onClose={() => setShowIntake(false)}
-          onSubmit={handleStartAnalysis}
-        />
-      )}
+        {showIntake && (
+          <StartTinkeringModal
+            fittingFocus={fittingFocus}
+            onChangeFittingFocus={setFittingFocus}
+            ballId={equipmentApi.equipment.current.ballId}
+            onChangeBall={(id) => equipmentApi.setBall("current", id ?? "")}
+            handicapIndex={handicapIndex}
+            onChangeHandicapIndex={setHandicapIndex}
+            heightIn={heightIn}
+            onChangeHeightIn={setHeightIn}
+            wristToFloorIn={wristToFloorIn}
+            onChangeWristToFloorIn={setWristToFloorIn}
+            budgetUSD={budgetUSD}
+            onChangeBudget={setBudget}
+            units={units}
+            onChangeUnits={setUnits}
+            handedness={handedness}
+            onChangeHandedness={setHandedness}
+            onClose={() => setShowIntake(false)}
+            onSubmit={handleStartAnalysis}
+          />
+        )}
 
-      {showSampleModal && sampleSession && (
-        <SampleDashboardModal
-          session={sampleSession}
-          equipment={equipmentApi.equipment}
-          handedness={handedness}
-          units={units}
-          fittingFocus={fittingFocus}
-          onClose={() => setShowSampleModal(false)}
-        />
-      )}
+        {showSampleModal && sampleSession && (
+          <SampleDashboardModal
+            session={sampleSession}
+            equipment={equipmentApi.equipment}
+            handedness={handedness}
+            units={units}
+            fittingFocus={fittingFocus}
+            onClose={() => setShowSampleModal(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

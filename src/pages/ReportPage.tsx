@@ -43,6 +43,7 @@ export function ReportPage({
 }: ReportPageProps) {
   const analysis = useMemo(() => analyzeBag(session, equipment), [session, equipment]);
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
+  const [exporting, setExporting] = useState(false);
   // Scope the dashboard to the golfer's chosen fitting focus — falls back to the full bag if
   // nothing in the session actually falls inside the focus (e.g. they picked "Wedges" but only
   // logged irons), so a mismatched focus never leaves the page looking empty.
@@ -132,10 +133,21 @@ export function ReportPage({
         {showExportPdf && (
           <button
             type="button"
-            onClick={() => window.print()}
-            className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9]"
+            onClick={async () => {
+              setExporting(true);
+              try {
+                // Lazy-loaded — jsPDF/autotable only need to load once someone actually clicks
+                // this, not on every visit to the Dashboard tab.
+                const { exportReportPdf } = await import("../lib/exportReportPdf");
+                exportReportPdf(session, equipment, units);
+              } finally {
+                setExporting(false);
+              }
+            }}
+            disabled={exporting}
+            className="rounded border border-[#e5e2dc] px-3 py-1.5 text-xs text-[rgba(28,27,24,0.7)] hover:bg-[#f1efe9] disabled:opacity-50"
           >
-            Export PDF
+            {exporting ? "Preparing…" : "Export PDF"}
           </button>
         )}
         {onViewRecommendations && (
