@@ -12,7 +12,7 @@ interface ImportSectionProps {
   equipmentApi: ReturnType<typeof useEquipmentSet>;
   /** Returns whether the save actually persisted — the "Saved ✓" label should only show on a real
    *  success, not just because the button was clicked. */
-  onSaveSession: () => boolean;
+  onSaveSession: () => Promise<boolean>;
 }
 
 /** Single "Import shot data" card fronting the two genuinely different import workflows — a raw

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSession } from "../hooks/useSession";
 import type { useEquipmentSet } from "../hooks/useEquipmentSet";
-import { useSavedSessions } from "../hooks/useSavedSessions";
+import type { useSavedSessions } from "../hooks/useSavedSessions";
 import type { UnitSystem } from "../hooks/useUnits";
 import { ClubPicker } from "../components/ClubPicker";
 import { ClubEntryPanel } from "../components/ClubEntryPanel";
@@ -25,6 +25,7 @@ interface DataEntryPageProps {
   session: Session;
   sessionApi: ReturnType<typeof useSession>;
   equipmentApi: ReturnType<typeof useEquipmentSet>;
+  savedSessionsApi: ReturnType<typeof useSavedSessions>;
   units: UnitSystem;
   fittingFocus: FittingFocus;
   onRunAnalysis: () => void;
@@ -34,6 +35,7 @@ export function DataEntryPage({
   session,
   sessionApi,
   equipmentApi,
+  savedSessionsApi,
   units,
   fittingFocus,
   onRunAnalysis,
@@ -50,7 +52,7 @@ export function DataEntryPage({
     addShotsToClub,
     setManualShotCount,
   } = sessionApi;
-  const { save } = useSavedSessions();
+  const { save } = savedSessionsApi;
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
   const [addingClub, setAddingClub] = useState(false);
   const [showImport, setShowImport] = useState(false);

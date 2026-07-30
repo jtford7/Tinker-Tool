@@ -11,12 +11,15 @@ import { useUnits } from "./hooks/useUnits";
 import { useFittingFocus } from "./hooks/useFittingFocus";
 import { useBudget } from "./hooks/useBudget";
 import { useHandicapIndex } from "./hooks/useHandicapIndex";
+import { useAuth } from "./hooks/useAuth";
+import { useSavedSessions } from "./hooks/useSavedSessions";
 import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { buildSampleSession } from "./lib/sampleSession";
 import { loadEquipmentCatalog } from "./data/equipment";
 import { StartTinkeringModal } from "./components/StartTinkeringModal";
 import { SampleDashboardModal } from "./components/SampleDashboardModal";
+import { AuthModal } from "./components/AuthModal";
 
 /** Flat tab bar, not numbered wizard steps — but not every tab is reachable at every point either.
  *  Data/Dashboard/Recommendations only earn a spot in the nav once there's a session (Data) or real
@@ -69,6 +72,9 @@ function App() {
   const { budgetUSD, setBudget } = useBudget();
   const { handicapIndex, setHandicapIndex } = useHandicapIndex();
   const [showIntake, setShowIntake] = useState(false);
+  const auth = useAuth();
+  const savedSessionsApi = useSavedSessions(auth.user?.id ?? null);
+  const [showAuth, setShowAuth] = useState(false);
 
   // Equipment catalog (heads/shafts/balls) now lives in Supabase instead of bundled JSON, so it
   // has to be fetched before anything that reads HEADS/SHAFTS/BALLS can safely render — those
@@ -197,6 +203,30 @@ function App() {
               );
             })}
           </nav>
+          <div className="order-3 flex shrink-0 items-center gap-2 sm:order-none">
+            {auth.user ? (
+              <>
+                <span className="hidden max-w-[140px] truncate text-xs text-[rgba(28,27,24,0.55)] sm:inline">
+                  {auth.user.email}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => auth.signOut()}
+                  className="whitespace-nowrap rounded-md border border-[#e5e2dc] px-2.5 py-1.5 text-xs font-medium text-[#1c1b18] hover:bg-[#f1efe9]"
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowAuth(true)}
+                className="whitespace-nowrap rounded-md border border-[#e5e2dc] px-2.5 py-1.5 text-xs font-medium text-[#1c1b18] hover:bg-[#f1efe9]"
+              >
+                Sign in
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
@@ -214,6 +244,7 @@ function App() {
             session={sessionApi.session}
             sessionApi={sessionApi}
             equipmentApi={equipmentApi}
+            savedSessionsApi={savedSessionsApi}
             units={units}
             fittingFocus={fittingFocus}
             onRunAnalysis={() => setTab("Dashboard")}
@@ -248,9 +279,12 @@ function App() {
             }}
             onStartNew={sessionApi.startNewSession}
             units={units}
+            savedSessionsApi={savedSessionsApi}
           />
         )}
       </main>
+
+      {showAuth && <AuthModal auth={auth} onClose={() => setShowAuth(false)} />}
 
       {showIntake && (
         <StartTinkeringModal
