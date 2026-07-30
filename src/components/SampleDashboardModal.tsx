@@ -6,6 +6,7 @@ import type { Handedness } from "../hooks/useHandedness";
 import type { UnitSystem } from "../hooks/useUnits";
 import { ReportPage } from "../pages/ReportPage";
 import { FitterPage } from "../pages/FitterPage";
+import { useEscapeKey } from "../hooks/useEscapeKey";
 
 interface SampleDashboardModalProps {
   session: Session;
@@ -33,6 +34,7 @@ export function SampleDashboardModal({
   onClose,
 }: SampleDashboardModalProps) {
   const [tab, setTab] = useState<Tab>("Dashboard");
+  useEscapeKey(onClose);
 
   return (
     <div
@@ -40,13 +42,16 @@ export function SampleDashboardModal({
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sample-dashboard-heading"
         className="flex max-h-full w-full max-w-[1200px] flex-col overflow-hidden rounded-lg bg-[#faf9f6] shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="border-b border-[#e5e2dc] bg-white px-4 py-3 sm:px-6">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-4">
-              <span className="font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
+              <span id="sample-dashboard-heading" className="font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
                 Sample dashboard
               </span>
               <nav className="hidden gap-1 sm:flex">
