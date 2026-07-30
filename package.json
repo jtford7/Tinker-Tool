@@ -15,6 +15,8 @@
   "dependencies": {
     "@onparallel/write-excel-file-data-validation": "^1.0.0",
     "@supabase/supabase-js": "^2.111.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
     "pdfjs-dist": "^4.10.38",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
