@@ -118,6 +118,19 @@ function bestLowSpinBall(): BallSpec | undefined {
   return finalPool.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
 }
 
+/** Picks a real high-greenside-spin ball for the wedge-only ball-switch card — the counterpart to
+ *  bestLowSpinBall's driver trigger, but optimizing for the opposite end of the bag (checking up
+ *  around the green, not carrying off the tee). Same tour-caliber restriction and lowest-compression
+ *  tiebreak, since a soft, spinny tour ball is what actually delivers more greenside spin, not a
+ *  hard distance ball that happens to be labeled high-spin. */
+function bestHighGreensideSpinBall(): BallSpec | undefined {
+  const highSpin = BALLS.filter((b) => b.shortGameSpinTendency === "high");
+  const tourCaliber = highSpin.filter((b) => TOUR_BALL_PATTERNS.some((re) => re.test(b.model)));
+  const pool = tourCaliber.length > 0 ? tourCaliber : highSpin;
+  if (pool.length === 0) return undefined;
+  return pool.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
+}
+
 /** Picks the catalog head in this category that best matches the desired spin/launch tendency
  *  (whichever the swing needs actually call for — an undefined desired value doesn't score), for
  *  the head-swap card's product pick. Excludes the current head so it never "recommends" the same
@@ -236,6 +249,34 @@ export function deriveTopChanges(
       // refund on the balls already in your bag, so this isn't a net-of-current delta either.
       const ballCost = estimateBallPriceUSD(lowSpinBall);
       changes.push(attachValueJudgment(ballChange, 200, "spinRpm", ballCost, "ball"));
+    }
+  }
+
+  // 1b-ii. Ball switch — wedge-only trigger, the short-game counterpart to the driver trigger
+  //        above. needs.spinDelta already flags "more spin needed" for a wedge whose measured
+  //        descent angle is too shallow to hold greens (see needs.ts) — a real, physics-grounded
+  //        signal that a low-greenside-spin ball is part of why shots aren't checking up, distinct
+  //        from the driver trigger's off-the-tee spin reading. Same bag-wide-pick reasoning as the
+  //        driver card: only ever surfaces from a wedge tab, not duplicated across every wedge.
+  if (category === "wedge" && needs.spinDelta === 1 && currentBall?.shortGameSpinTendency !== "high") {
+    const highSpinBall = bestHighGreensideSpinBall();
+    if (highSpinBall) {
+      const currentBallLabel = currentBall ? `${currentBall.brand} ${currentBall.model}` : "current ball";
+      const ballChange: TopChange = {
+        confidence: stats && stats.descentAngle.n > 0 ? "medium" : "low",
+        title: "Switch to a higher-spin ball around the greens",
+        description: currentBall
+          ? `You're currently gaming a ${currentBallLabel} — shots aren't checking up the way a higher-greenside-spin construction would help with.`
+          : `Descent angle looks shallow for this wedge — no current ball is logged, but a softer, higher-greenside-spin construction would help shots hold the green.`,
+        specFrom: currentBallLabel,
+        specTo: `${highSpinBall.brand} ${highSpinBall.model}`,
+        improvement: "+300 to +500 RPM greenside spin",
+        product: `${highSpinBall.brand} ${highSpinBall.model}`,
+      };
+      // Full dozen price, same reasoning as the driver ball card — no trade-in credit for the
+      // current sleeve.
+      const ballCost = estimateBallPriceUSD(highSpinBall);
+      changes.push(attachValueJudgment(ballChange, 400, "spinRpm", ballCost, "ball"));
     }
   }
 
