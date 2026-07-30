@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { useAuth } from "../hooks/useAuth";
+import { useEscapeKey } from "../hooks/useEscapeKey";
 
 interface AuthModalProps {
   auth: ReturnType<typeof useAuth>;
@@ -16,6 +17,7 @@ export function AuthModal({ auth, onClose }: AuthModalProps) {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  useEscapeKey(onClose);
 
   async function handleSubmit() {
     setError(null);
@@ -45,13 +47,16 @@ export function AuthModal({ auth, onClose }: AuthModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-heading"
         className="w-full max-w-[400px] rounded-lg bg-[#faf9f6] p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-1 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
           {mode === "sign-in" ? "Welcome back" : "Create an account"}
         </div>
-        <h2 className="mb-6 text-[22px] font-bold leading-tight tracking-tight text-[#1c1b18]">
+        <h2 id="auth-modal-heading" className="mb-6 text-[22px] font-bold leading-tight tracking-tight text-[#1c1b18]">
           {mode === "sign-in" ? "Sign in" : "Sign up"} to save your sessions
         </h2>
 

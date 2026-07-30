@@ -14,6 +14,7 @@ import type { Session } from "./types/shot";
 import { computeClubStats, flagOutliers } from "./lib/aggregate";
 import { buildSampleSession } from "./lib/sampleSession";
 import { loadEquipmentCatalog } from "./data/equipment";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 
 // Lazy-loaded — every one of these pulls in its own chunk of business logic (analysis, template/
 // XLSX libraries, the fitter recommendation engine) that only matters once a golfer actually
@@ -268,6 +269,7 @@ function App() {
       )}
 
       <main className="flex-1 bg-[#faf9f6]">
+        <ErrorBoundary>
         <Suspense fallback={<PageLoading />}>
           {tab === "Landing" && (
             <LandingPage
@@ -323,8 +325,10 @@ function App() {
             />
           )}
         </Suspense>
+        </ErrorBoundary>
       </main>
 
+      <ErrorBoundary>
       <Suspense fallback={null}>
         {showAuth && <AuthModal auth={auth} onClose={() => setShowAuth(false)} />}
 
@@ -362,6 +366,7 @@ function App() {
           />
         )}
       </Suspense>
+      </ErrorBoundary>
     </div>
   );
 }

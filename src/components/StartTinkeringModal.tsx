@@ -5,6 +5,7 @@ import { SegmentedToggle } from "./SegmentedToggle";
 import { FITTING_FOCUS_OPTIONS, type FittingFocus } from "../types/club";
 import type { Handedness } from "../hooks/useHandedness";
 import type { UnitSystem } from "../hooks/useUnits";
+import { useEscapeKey } from "../hooks/useEscapeKey";
 
 interface StartTinkeringModalProps {
   fittingFocus: FittingFocus;
@@ -56,6 +57,7 @@ export function StartTinkeringModal({
   const [handicapInput, setHandicapInput] = useState(handicapIndex !== undefined ? String(handicapIndex) : "");
   const [heightInput, setHeightInput] = useState(heightIn !== undefined ? String(heightIn) : "");
   const [wristToFloorInput, setWristToFloorInput] = useState(wristToFloorIn !== undefined ? String(wristToFloorIn) : "");
+  useEscapeKey(onClose);
   // Computed on every render rather than at module load — BALLS starts empty and is only filled in
   // once loadEquipmentCatalog() resolves (see data/equipment.ts); a module-level snapshot would
   // have frozen this list at empty forever, since reassigning the exported `BALLS` binding later
@@ -85,13 +87,16 @@ export function StartTinkeringModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="start-tinkering-heading"
         className="max-h-[90vh] w-full max-w-[560px] overflow-y-auto rounded-lg bg-[#faf9f6] p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-1 font-mono text-xs font-semibold uppercase tracking-wide text-[#1e4d36]">
           Let's get set up
         </div>
-        <h2 className="mb-6 text-[24px] font-bold leading-tight tracking-tight text-[#1c1b18]">
+        <h2 id="start-tinkering-heading" className="mb-6 text-[24px] font-bold leading-tight tracking-tight text-[#1c1b18]">
           A few quick questions before you start tinkering
         </h2>
 

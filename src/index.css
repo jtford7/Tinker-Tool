@@ -60,22 +60,3 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-@media print {
-  .no-print {
-    display: none !important;
-  }
-  html {
-    background-image: none;
-  }
-  body {
-    background: white;
-    color: black;
-  }
-  .printable-report,
-  .printable-report * {
-    color: #111 !important;
-    background: transparent !important;
-    border-color: #ccc !important;
-    box-shadow: none !important;
-  }
-}
