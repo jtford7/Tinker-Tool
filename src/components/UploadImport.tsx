@@ -21,7 +21,7 @@ interface UploadImportProps {
   onImport: (imports: { club: ClubType; shots: ShotEntry[] }[]) => void;
   /** Returns whether the save actually persisted — the "Saved ✓" label should only show on a real
    *  success, not just because the button was clicked. */
-  onSaveSession: () => boolean;
+  onSaveSession: () => Promise<boolean>;
   /** When nested inside ImportSection's own card/heading (the normal case now), skip this
    *  component's own outer border and "Import shot data" heading so the two don't double up. */
   embedded?: boolean;
@@ -183,8 +183,8 @@ export function UploadImport({ onImport, onSaveSession, embedded }: UploadImport
           <p className="text-xs text-[#1e4d36]">Imported into the session below.</p>
           <button
             type="button"
-            onClick={() => {
-              const ok = onSaveSession();
+            onClick={async () => {
+              const ok = await onSaveSession();
               setSaved(ok);
               setSaveFailed(!ok);
             }}

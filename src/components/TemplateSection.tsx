@@ -10,7 +10,7 @@ interface TemplateSectionProps {
   equipmentApi: ReturnType<typeof useEquipmentSet>;
   /** Returns whether the save actually persisted — the "Saved ✓" label should only show on a real
    *  success, not just because the button was clicked. */
-  onSaveSession: () => boolean;
+  onSaveSession: () => Promise<boolean>;
   /** When nested inside ImportSection's own card/heading (the normal case now), skip this
    *  component's own outer spacing so the two don't double up. */
   embedded?: boolean;
@@ -120,8 +120,8 @@ export function TemplateSection({ onImportShots, equipmentApi, onSaveSession, em
           <p className="text-xs text-[#1e4d36]">{summary}</p>
           <button
             type="button"
-            onClick={() => {
-              const ok = onSaveSession();
+            onClick={async () => {
+              const ok = await onSaveSession();
               setSaved(ok);
               setSaveFailed(!ok);
             }}

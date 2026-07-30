@@ -3,7 +3,7 @@ import type { ClubType } from "../types/club";
 import { byClubOrder, categoryOf } from "../types/club";
 import type { Session } from "../types/shot";
 import type { UnitSystem } from "../hooks/useUnits";
-import { useSavedSessions } from "../hooks/useSavedSessions";
+import type { useSavedSessions } from "../hooks/useSavedSessions";
 import { computeClubStats, flagOutliers } from "../lib/aggregate";
 import { analyzeBag } from "../lib/analysis";
 import { formatDistance, distanceUnitLabel } from "../lib/units";
@@ -52,10 +52,11 @@ interface SessionsPageProps {
   onLoad: (session: Session) => void;
   onStartNew: () => void;
   units: UnitSystem;
+  savedSessionsApi: ReturnType<typeof useSavedSessions>;
 }
 
-export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPageProps) {
-  const { sessions, save, remove } = useSavedSessions();
+export function SessionsPage({ session, onLoad, onStartNew, units, savedSessionsApi }: SessionsPageProps) {
+  const { sessions, save, remove, loading } = savedSessionsApi;
   const [selectedClub, setSelectedClub] = useState<ClubType | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   // Without visible feedback, a successful save looked identical to a no-op click, which is
@@ -123,8 +124,8 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => {
-                const ok = save(session);
+              onClick={async () => {
+                const ok = await save(session);
                 setJustSaved(ok);
                 setSaveFailed(!ok);
               }}
@@ -174,7 +175,9 @@ export function SessionsPage({ session, onLoad, onStartNew, units }: SessionsPag
             </span>
           )}
         </div>
-        {sessions.length === 0 ? (
+        {loading ? (
+          <p className="text-xs text-[rgba(28,27,24,0.5)]">Loading saved sessions…</p>
+        ) : sessions.length === 0 ? (
           <p className="text-xs text-[rgba(28,27,24,0.5)]">No saved sessions yet.</p>
         ) : (
           <div className="overflow-x-auto rounded-lg border border-[#e5e2dc] bg-white">
