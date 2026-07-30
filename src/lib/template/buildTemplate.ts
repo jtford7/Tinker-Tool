@@ -72,10 +72,10 @@ function shotDataSheet(): Sheet {
  * app itself.
  */
 function equipmentSheet(name: string): Sheet {
-  const headers = ["Slot", "Club", "Head", "Shaft", "Flex", "Weight (g)", "Loft (°)", "Lie (° from std)"];
+  const headers = ["Slot", "Club", "Head", "Shaft", "Flex", "Weight (g)", "Loft (°)", "Lie (° from std)", "Length (in from std)"];
   const rows: unknown[][] = [
     headers.map((h) => ({ value: h, fontWeight: "bold" as const })),
-    ...Array.from({ length: BAG_SLOTS }, (_, i) => [i + 1, null, null, null, null, null, null, null]),
+    ...Array.from({ length: BAG_SLOTS }, (_, i) => [i + 1, null, null, null, null, null, null, null, null]),
   ];
 
   const lastRow = 1 + BAG_SLOTS;

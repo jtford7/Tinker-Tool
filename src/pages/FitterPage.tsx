@@ -18,6 +18,10 @@ interface FitterPageProps {
   handedness: Handedness;
   fittingFocus: FittingFocus;
   budgetUSD?: number;
+  /** Optional body measurements for the static-fit length/lie starting point — see
+   *  lib/fitter/staticFit.ts. Undefined fields simply skip that card. */
+  heightIn?: number;
+  wristToFloorIn?: number;
 }
 
 // No questionnaire UI anymore (see the stripped-down Recommendations page) — computeFittingNeeds
@@ -25,7 +29,7 @@ interface FitterPageProps {
 // default stands in rather than asking the golfer to fill out a form.
 const INTAKE = DEFAULT_INTAKE;
 
-export function FitterPage({ session, equipment, handedness, fittingFocus, budgetUSD }: FitterPageProps) {
+export function FitterPage({ session, equipment, handedness, fittingFocus, budgetUSD, heightIn, wristToFloorIn }: FitterPageProps) {
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
   // Scope the club tabs to the golfer's chosen fitting focus — falls back to the full bag if
   // nothing logged actually falls inside the focus, so a mismatched focus doesn't leave this
@@ -74,9 +78,20 @@ export function FitterPage({ session, equipment, handedness, fittingFocus, budge
   const topChanges = useMemo(
     () =>
       selectedClub && needs
-        ? deriveTopChanges(selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead, groupShaftTarget)
+        ? deriveTopChanges(
+            selectedClub,
+            needs,
+            stats,
+            currentBuild,
+            currentShaft,
+            currentBall,
+            handedness,
+            currentHead,
+            groupShaftTarget,
+            { heightIn, wristToFloorIn },
+          )
         : [],
-    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead, groupShaftTarget],
+    [selectedClub, needs, stats, currentBuild, currentShaft, currentBall, handedness, currentHead, groupShaftTarget, heightIn, wristToFloorIn],
   );
 
   if (!activeEntry || !selectedClub) {
