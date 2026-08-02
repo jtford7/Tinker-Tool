@@ -61,7 +61,29 @@ export function TopChangesList({ changes, budgetUSD }: TopChangesListProps) {
                   )}
                 </div>
                 <div className="mb-1 text-[19px] font-semibold tracking-tight text-[#1c1b18]">{c.title}</div>
-                {c.product && <div className="mb-2.5 font-mono text-[12.5px] font-semibold text-[#1e4d36]">{c.product}</div>}
+                {c.product && (
+                  <div className="flex items-center gap-1.5">
+                    <div className="font-mono text-[12.5px] font-semibold text-[#1e4d36]">{c.product}</div>
+                    <span
+                      className="inline-block rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide"
+                      title={
+                        c.productDataConfidence === "sourced"
+                          ? "Backed by published or measured spin/launch data"
+                          : "Estimated from brand/model reputation, not a cited measurement"
+                      }
+                      style={
+                        c.productDataConfidence === "sourced"
+                          ? { background: "rgba(30,77,54,0.1)", color: "#1e4d36" }
+                          : { background: "rgba(28,27,24,0.08)", color: "rgba(28,27,24,0.5)" }
+                      }
+                    >
+                      {c.productDataConfidence === "sourced" ? "Sourced" : "Estimated"}
+                    </span>
+                  </div>
+                )}
+                {c.productRationale && (
+                  <p className="mb-2.5 mt-1 text-xs italic leading-relaxed text-[rgba(28,27,24,0.55)]">{c.productRationale}</p>
+                )}
                 <p className="mt-2.5 text-sm leading-relaxed text-[rgba(28,27,24,0.62)]">{c.description}</p>
               </div>
               <div>

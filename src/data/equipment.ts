@@ -1,5 +1,5 @@
 import { getSupabaseClient } from "../lib/supabaseClient";
-import type { BallSpec, HeadSpec, ShaftSpec } from "../types/equipment";
+import { spinProfileFromTorque, type BallSpec, type HeadSpec, type ShaftSpec } from "../types/equipment";
 
 // Populated once by loadEquipmentCatalog() before the app renders (see App.tsx) — every consumer
 // of these arrays (analysis, template, and fitter code, none of which is async-aware) assumes
@@ -23,6 +23,7 @@ interface HeadRow {
   forgiveness: HeadSpec["forgiveness"] | null;
   workability: HeadSpec["workability"] | null;
   description: string | null;
+  data_confidence: HeadSpec["dataConfidence"] | null;
 }
 
 interface ShaftRow {
@@ -41,6 +42,7 @@ interface ShaftRow {
   spin_profile: ShaftSpec["spinProfile"];
   image: string | null;
   description: string | null;
+  data_confidence: ShaftSpec["dataConfidence"] | null;
 }
 
 interface BallRow {
@@ -52,6 +54,7 @@ interface BallRow {
   short_game_spin_tendency: BallSpec["shortGameSpinTendency"];
   image: string | null;
   description: string | null;
+  data_confidence: BallSpec["dataConfidence"] | null;
 }
 
 function headFromRow(r: HeadRow): HeadSpec {
@@ -70,10 +73,12 @@ function headFromRow(r: HeadRow): HeadSpec {
     forgiveness: r.forgiveness ?? undefined,
     workability: r.workability ?? undefined,
     description: r.description ?? undefined,
+    dataConfidence: r.data_confidence ?? undefined,
   };
 }
 
 function shaftFromRow(r: ShaftRow): ShaftSpec {
+  const torqueRangeDeg: [number, number] = [r.torque_min_deg, r.torque_max_deg];
   return {
     id: r.id,
     brand: r.brand,
@@ -83,11 +88,15 @@ function shaftFromRow(r: ShaftRow): ShaftSpec {
     msrpUSD: r.msrp_usd ?? undefined,
     flexOptions: r.flex_options,
     weightRangeGrams: [r.weight_min_g, r.weight_max_g],
-    torqueRangeDeg: [r.torque_min_deg, r.torque_max_deg],
+    torqueRangeDeg,
     launchProfile: r.launch_profile,
-    spinProfile: r.spin_profile,
+    // Derived from torque, not read off the row — see spinProfileFromTorque for why: a hand-set
+    // column can silently disagree with the torque spec sitting right next to it, a derived value
+    // never can.
+    spinProfile: spinProfileFromTorque(r.category, torqueRangeDeg),
     image: r.image ?? undefined,
     description: r.description ?? undefined,
+    dataConfidence: r.data_confidence ?? undefined,
   };
 }
 
@@ -101,6 +110,7 @@ function ballFromRow(r: BallRow): BallSpec {
     shortGameSpinTendency: r.short_game_spin_tendency,
     image: r.image ?? undefined,
     description: r.description ?? undefined,
+    dataConfidence: r.data_confidence ?? undefined,
   };
 }
 
