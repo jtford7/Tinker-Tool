@@ -15,7 +15,11 @@ create table if not exists heads (
   launch_tendency text,
   forgiveness text,
   workability text,
-  description text
+  description text,
+  -- 'sourced' (published/measured data backs the tendency tags) or 'estimated' (reputation/
+  -- positioning-based) — see DataConfidence in src/types/equipment.ts. Every current row is
+  -- 'estimated'; the default lets a row be upgraded later without a schema change.
+  data_confidence text not null default 'estimated'
 );
 
 create table if not exists shafts (
@@ -33,7 +37,9 @@ create table if not exists shafts (
   launch_profile text not null,
   spin_profile text not null,
   image text,
-  description text
+  description text,
+  -- Covers launch_profile only — spin_profile is derived client-side from torque, not tagged here.
+  data_confidence text not null default 'estimated'
 );
 
 create table if not exists balls (
@@ -44,7 +50,8 @@ create table if not exists balls (
   driver_spin_tendency text not null,
   short_game_spin_tendency text not null,
   image text,
-  description text
+  description text,
+  data_confidence text not null default 'estimated'
 );
 
 alter table heads enable row level security;

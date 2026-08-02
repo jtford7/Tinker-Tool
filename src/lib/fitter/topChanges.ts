@@ -1,7 +1,7 @@
 import type { ClubStats } from "../../types/shot";
 import type { ClubType } from "../../types/club";
 import { categoryOf, NOMINAL_LOFT } from "../../types/club";
-import type { BallSpec, HeadSpec, ClubBuild, LaunchSpinProfile, ShaftFlex, ShaftSpec } from "../../types/equipment";
+import type { BallSpec, HeadSpec, ClubBuild, DataConfidence, LaunchSpinProfile, ShaftFlex, ShaftSpec } from "../../types/equipment";
 import type { Handedness } from "../../hooks/useHandedness";
 import type { FittingNeeds } from "./needs";
 import { computeShaftDeltaImpact, describeHeadChange, projectShaftChange, PROFILE_STEP } from "../analysis/impact";
@@ -63,6 +63,15 @@ export interface TopChange {
   /** A specific real catalog product this change points toward, e.g. "Fujikura Ventus Red 5R" —
    *  shown as a small label under the title, distinct from the generic spec-change column. */
   product?: string;
+  /** The matched catalog product's own researched fitting rationale (its `description` field on
+   *  HeadSpec/ShaftSpec/BallSpec), shown alongside `product` so a recommendation explains *why*
+   *  that specific part was picked, not just that it was. Undefined whenever no product matched. */
+  productRationale?: string;
+  /** Whether the matched product's tendency tags (spinTendency/launchTendency/launchProfile/
+   *  driverSpinTendency/etc — whichever the match was scored on) are "sourced" from published/
+   *  measured data or "estimated" from reputation — see DataConfidence. Undefined is treated as
+   *  "estimated", same as an undefined dataConfidence on the underlying spec. */
+  productDataConfidence?: DataConfidence;
   /** Estimated USD cost of making this change (catalog MSRP estimate, or a flat shop-adjustment
    *  fee) — the other half of "is this worth it," alongside the improvement above. */
   costUSD?: number;
@@ -213,6 +222,8 @@ export function deriveTopChanges(
       specTo,
       improvement,
       product: matchedShaft ? `${matchedShaft.brand} ${matchedShaft.model}` : undefined,
+      productRationale: matchedShaft?.description,
+      productDataConfidence: matchedShaft?.dataConfidence,
     };
     if (matchedShaft && carryLo !== undefined && carryHi !== undefined) {
       // Full price of the new shaft(s) plus labor — there's no trade-in credit for the shaft
@@ -244,6 +255,8 @@ export function deriveTopChanges(
         specTo: `${lowSpinBall.brand} ${lowSpinBall.model}`,
         improvement: "-150 to -250 RPM driver spin",
         product: `${lowSpinBall.brand} ${lowSpinBall.model}`,
+        productRationale: lowSpinBall.description,
+        productDataConfidence: lowSpinBall.dataConfidence,
       };
       // Full dozen price of the new ball — you buy a new sleeve/dozen outright, you don't get a
       // refund on the balls already in your bag, so this isn't a net-of-current delta either.
@@ -272,6 +285,8 @@ export function deriveTopChanges(
         specTo: `${highSpinBall.brand} ${highSpinBall.model}`,
         improvement: "+300 to +500 RPM greenside spin",
         product: `${highSpinBall.brand} ${highSpinBall.model}`,
+        productRationale: highSpinBall.description,
+        productDataConfidence: highSpinBall.dataConfidence,
       };
       // Full dozen price, same reasoning as the driver ball card — no trade-in credit for the
       // current sleeve.
@@ -308,6 +323,8 @@ export function deriveTopChanges(
           specTo: `${matchedHead.brand} ${matchedHead.model}`,
           improvement: carryLo > 0 || carryHi > 0 ? `~${carryLo}-${carryHi}yds carry` : undefined,
           product: `${matchedHead.brand} ${matchedHead.model}`,
+          productRationale: matchedHead.description,
+          productDataConfidence: matchedHead.dataConfidence,
         };
         // Full price of the new head plus labor, same reasoning as the shaft cost above — no
         // trade-in credit for the head being replaced, so this shouldn't net against its value.
