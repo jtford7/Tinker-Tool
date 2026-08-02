@@ -4,7 +4,7 @@ import { categoryOf, NOMINAL_LOFT } from "../../types/club";
 import type { BallSpec, HeadSpec, ClubBuild, DataConfidence, LaunchSpinProfile, ShaftFlex, ShaftSpec } from "../../types/equipment";
 import type { Handedness } from "../../hooks/useHandedness";
 import type { FittingNeeds } from "./needs";
-import { computeShaftDeltaImpact, describeHeadChange, projectShaftChange, PROFILE_STEP } from "../analysis/impact";
+import { computeShaftDeltaImpact, projectShaftChange, PROFILE_STEP } from "../analysis/impact";
 import { HEADS, SHAFTS, BALLS } from "../../data/equipment";
 import { estimateBallPriceUSD, estimateHeadPriceUSD, estimateShaftPriceUSD, INSTALL_LABOR_USD } from "../pricing";
 import { judgeValue, type CostCategory, type ImpactMetric } from "./valueJudgment";
@@ -60,20 +60,15 @@ export interface TopChange {
   specFrom?: string;
   specTo: string;
   improvement?: string;
-  /** A specific real catalog product this change points toward, e.g. "Fujikura Ventus Red 5R" —
-   *  shown as a small label under the title, distinct from the generic spec-change column. */
-  product?: string;
-  /** The matched catalog product's own researched fitting rationale (its `description` field on
-   *  HeadSpec/ShaftSpec/BallSpec), shown alongside `product` so a recommendation explains *why*
-   *  that specific part was picked, not just that it was. Undefined whenever no product matched. */
-  productRationale?: string;
-  /** Whether the matched product's tendency tags (spinTendency/launchTendency/launchProfile/
-   *  driverSpinTendency/etc — whichever the match was scored on) are "sourced" from published/
-   *  measured data or "estimated" from reputation — see DataConfidence. Undefined is treated as
-   *  "estimated", same as an undefined dataConfidence on the underlying spec. */
-  productDataConfidence?: DataConfidence;
+  /** Real catalog products that satisfy the attribute-level fix described by specFrom/specTo (e.g.
+   *  specTo "Stiff / 70g" gets a handful of real stiff, ~70g shafts here) — up to 3, ranked best
+   *  match first, each independently priced so the golfer sees choices instead of one silent
+   *  best-guess pick. Undefined whenever nothing in the catalog matches. */
+  productOptions?: ProductOption[];
   /** Estimated USD cost of making this change (catalog MSRP estimate, or a flat shop-adjustment
-   *  fee) — the other half of "is this worth it," alongside the improvement above. */
+   *  fee) — the other half of "is this worth it," alongside the improvement above. When
+   *  productOptions is set, this is the cheapest option's cost (the value verdict judges "is this
+   *  worth it at minimum entry price," while the card lists every option's own price). */
   costUSD?: number;
   /** Whether costUSD bundles a shop install-labor charge on top of the part's MSRP (a shaft/head
    *  swap always does; a ball purchase or a loft/lie bend never does) — drives the "(+install)"
@@ -93,20 +88,42 @@ export interface TopChange {
   attribution?: "equipment" | "swing";
 }
 
-/** Picks the closest real shaft in the catalog to a flex/weight target, for the shaft-change
- *  card's "product" line — a single best-guess pick, not the old full scored catalog list. */
-function bestShaftMatch(category: "wood" | "iron", flexTarget: ShaftFlex, weightTargetGrams: number): ShaftSpec | undefined {
-  const candidates = SHAFTS.filter((s) => s.category === category && s.flexOptions.includes(flexTarget));
-  if (candidates.length === 0) return undefined;
-  return candidates.reduce((best, s) => {
-    const mid = (s.weightRangeGrams[0] + s.weightRangeGrams[1]) / 2;
-    const bestMid = (best.weightRangeGrams[0] + best.weightRangeGrams[1]) / 2;
-    return Math.abs(mid - weightTargetGrams) < Math.abs(bestMid - weightTargetGrams) ? s : best;
-  });
+/** A single real catalog product satisfying a TopChange's attribute-level fix, with its own price
+ *  and rationale — a card shows several of these side by side instead of one silent best pick. */
+export interface ProductOption {
+  /** "Brand Model", e.g. "Fujikura Ventus Red 5R". */
+  label: string;
+  /** The catalog product's own researched fitting rationale (its `description` field), explaining
+   *  *why* this specific part fits — undefined only if the catalog entry has none on file. */
+  rationale?: string;
+  /** Full price of this option (catalog MSRP estimate, or a flat shop fee), already scaled by
+   *  club count and including install labor where applicable — same cost semantics the old
+   *  single-product `costUSD` used. */
+  costUSD: number;
+  /** Whether costUSD bundles shop install labor on top of the part's MSRP. */
+  costIncludesInstall?: boolean;
+  /** See DataConfidence — undefined is treated as "estimated". */
+  dataConfidence?: DataConfidence;
 }
 
-/** Picks a real lower-spin ball for the ball-switch card — any catalog ball whose driver spin
- *  tendency reads "low", preferring the lowest compression as a (rough) tiebreak. */
+/** How many real products to surface per attribute-level fix — enough to feel like a real choice
+ *  (budget vs. premium, brand preference) without turning a card into a full catalog browse. */
+const MAX_PRODUCT_OPTIONS = 3;
+
+/** Ranks the real shafts in the catalog against a flex/weight target, closest-weight-first, for
+ *  the shaft-change card's product options. */
+function topShaftMatches(category: "wood" | "iron", flexTarget: ShaftFlex, weightTargetGrams: number): ShaftSpec[] {
+  const candidates = SHAFTS.filter((s) => s.category === category && s.flexOptions.includes(flexTarget));
+  return candidates
+    .slice()
+    .sort((a, b) => {
+      const aMid = (a.weightRangeGrams[0] + a.weightRangeGrams[1]) / 2;
+      const bMid = (b.weightRangeGrams[0] + b.weightRangeGrams[1]) / 2;
+      return Math.abs(aMid - weightTargetGrams) - Math.abs(bMid - weightTargetGrams);
+    })
+    .slice(0, MAX_PRODUCT_OPTIONS);
+}
+
 /** Tour-caliber lines only — Titleist Pro V1/Pro V1x/Left Dash/AVX, TaylorMade TP5/TP5x, Srixon
  *  Z-Star family, Callaway Chrome Tour/Chrome Soft family. A plain "lowest compression among
  *  low-spin balls" pick keeps surfacing bargain-bin distance balls (Wilson Duo Soft+, Callaway
@@ -114,47 +131,54 @@ function bestShaftMatch(category: "wood" | "iron", flexTarget: ShaftFlex, weight
  *  tour-caliber, and this app shouldn't default-recommend a ball nobody actually wants fit into. */
 const TOUR_BALL_PATTERNS: RegExp[] = [/^Pro V1/, /^AVX$/, /^TP5/, /^Z-Star/, /^Chrome Tour/, /^Chrome Soft/];
 
-function bestLowSpinBall(): BallSpec | undefined {
+/** Ranks real lower-spin balls for the driver ball-switch card's product options — softest
+ *  (lowest compression) first among tour-caliber, low-driver-spin balls, preferring ones that also
+ *  read high-greenside-spin (the low-off-the-tee/checks-up-around-the-green combination real tour
+ *  balls are built for) before falling back to compression alone as the ranking. */
+function topLowSpinBalls(): BallSpec[] {
   const lowSpin = BALLS.filter((b) => b.driverSpinTendency === "low");
   const tourCaliber = lowSpin.filter((b) => TOUR_BALL_PATTERNS.some((re) => re.test(b.model)));
   const pool = tourCaliber.length > 0 ? tourCaliber : lowSpin;
-  if (pool.length === 0) return undefined;
-  // Within the tour-caliber pool, prefer the low-driver-spin/high-greenside-spin combination that
-  // real tour balls are built for (low off the tee, still checks up around the green) before
-  // falling back to compression as the tiebreak.
   const withGreenSpin = pool.filter((b) => b.shortGameSpinTendency === "high");
   const finalPool = withGreenSpin.length > 0 ? withGreenSpin : pool;
-  return finalPool.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
+  return finalPool
+    .slice()
+    .sort((a, b) => (a.compression ?? 100) - (b.compression ?? 100))
+    .slice(0, MAX_PRODUCT_OPTIONS);
 }
 
-/** Picks a real high-greenside-spin ball for the wedge-only ball-switch card — the counterpart to
- *  bestLowSpinBall's driver trigger, but optimizing for the opposite end of the bag (checking up
- *  around the green, not carrying off the tee). Same tour-caliber restriction and lowest-compression
- *  tiebreak, since a soft, spinny tour ball is what actually delivers more greenside spin, not a
- *  hard distance ball that happens to be labeled high-spin. */
-function bestHighGreensideSpinBall(): BallSpec | undefined {
+/** Ranks real high-greenside-spin balls for the wedge-only ball-switch card's product options —
+ *  the counterpart to topLowSpinBalls's driver trigger, optimizing for the opposite end of the bag
+ *  (checking up around the green, not carrying off the tee). Same tour-caliber restriction and
+ *  lowest-compression-first ranking, since a soft, spinny tour ball is what actually delivers more
+ *  greenside spin, not a hard distance ball that happens to be labeled high-spin. */
+function topHighGreensideSpinBalls(): BallSpec[] {
   const highSpin = BALLS.filter((b) => b.shortGameSpinTendency === "high");
   const tourCaliber = highSpin.filter((b) => TOUR_BALL_PATTERNS.some((re) => re.test(b.model)));
   const pool = tourCaliber.length > 0 ? tourCaliber : highSpin;
-  if (pool.length === 0) return undefined;
-  return pool.reduce((best, b) => ((b.compression ?? 100) < (best.compression ?? 100) ? b : best));
+  return pool
+    .slice()
+    .sort((a, b) => (a.compression ?? 100) - (b.compression ?? 100))
+    .slice(0, MAX_PRODUCT_OPTIONS);
 }
 
-/** Picks the catalog head in this category that best matches the desired spin/launch tendency
- *  (whichever the swing needs actually call for — an undefined desired value doesn't score), for
- *  the head-swap card's product pick. Excludes the current head so it never "recommends" the same
- *  head the golfer is already gaming. */
-function bestHeadMatch(
+/** Ranks the catalog heads in this category against the desired spin/launch tendency (whichever
+ *  the swing needs actually call for — an undefined desired value doesn't score), best-match-first,
+ *  for the head-swap card's product options. Excludes the current head so it never "recommends" the
+ *  same head the golfer is already gaming. */
+function topHeadMatches(
   category: "driver" | "wood" | "hybrid",
   desiredSpin: LaunchSpinProfile | undefined,
   desiredLaunch: LaunchSpinProfile | undefined,
   excludeId: string | undefined,
-): HeadSpec | undefined {
+): HeadSpec[] {
   const candidates = HEADS.filter((h) => h.category === category && h.id !== excludeId && h.spinTendency && h.launchTendency);
-  if (candidates.length === 0) return undefined;
   const score = (h: HeadSpec) =>
     (desiredSpin && h.spinTendency === desiredSpin ? 1 : 0) + (desiredLaunch && h.launchTendency === desiredLaunch ? 1 : 0);
-  return candidates.reduce((best, h) => (score(h) > score(best) ? h : best));
+  return candidates
+    .slice()
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, MAX_PRODUCT_OPTIONS);
 }
 
 /** Distills the Fitter's shaft/head math into up to three plain "change this" cards, ranked by how
@@ -196,18 +220,30 @@ export function deriveTopChanges(
       currentFlex || currentWeight ? `${currentFlex ? FLEX_LABEL[currentFlex] : "?"} / ${currentWeight ?? "?"}g` : undefined;
     const specTo = `${targetLabel} / ${weightTargetGrams}g`;
     const shaftCategory = category === "iron" || category === "wedge" ? "iron" : "wood";
-    const matchedShaft = bestShaftMatch(shaftCategory, flexTarget, weightTargetGrams);
+    const matchedShafts = topShaftMatches(shaftCategory, flexTarget, weightTargetGrams);
+    const primaryShaft = matchedShafts[0];
     // Quantify the change the same way the shaft-vs-shaft what-if comparison does, so this card
     // isn't left with a blank "Expected improvement" whenever a current shaft is on file. Falls
     // back to a weight-only estimate when a shaft weight is logged but not matched to a real
     // catalog shaft (no flex/launch/spin profile to project from in that case).
-    const projection = matchedShaft ? projectShaftChange(currentShaft, matchedShaft) : null;
+    const projection = primaryShaft ? projectShaftChange(currentShaft, primaryShaft) : null;
     const weightOnlyImpact =
       !projection && currentWeight !== undefined ? computeShaftDeltaImpact(weightTargetGrams - currentWeight, 0, 0) : null;
     const carryLo = projection?.carryLo ?? weightOnlyImpact?.carryLo;
     const carryHi = projection?.carryHi ?? weightOnlyImpact?.carryHi;
     const improvement = carryLo !== undefined && carryHi !== undefined ? `~${carryLo}-${carryHi}yds carry` : undefined;
     const setNote = isSetShaft && clubCount > 1 ? ` This is a set-level call across all ${clubCount} of your irons/wedges, not a per-club pick.` : "";
+    // Full price of the new shaft(s) plus labor — there's no trade-in credit for the shaft being
+    // replaced at a real fitting shop, so this shouldn't net against what the old one is
+    // separately worth. That undercounted the true cost whenever the old shaft happened to be
+    // similarly priced to the new one.
+    const shaftOptions: ProductOption[] = matchedShafts.map((s) => ({
+      label: `${s.brand} ${s.model}`,
+      rationale: s.description,
+      costUSD: Math.round((estimateShaftPriceUSD(s) + INSTALL_LABOR_USD) * clubCount),
+      costIncludesInstall: true,
+      dataConfidence: s.dataConfidence,
+    }));
     const shaftChange: TopChange = {
       confidence: hasMeasuredClubSpeed ? "high" : "low",
       title: flexMismatch || weightMismatch ? "Adjust shaft flex and weight" : "Confirm shaft flex and weight",
@@ -221,17 +257,11 @@ export function deriveTopChanges(
       specFrom,
       specTo,
       improvement,
-      product: matchedShaft ? `${matchedShaft.brand} ${matchedShaft.model}` : undefined,
-      productRationale: matchedShaft?.description,
-      productDataConfidence: matchedShaft?.dataConfidence,
+      productOptions: shaftOptions.length > 0 ? shaftOptions : undefined,
     };
-    if (matchedShaft && carryLo !== undefined && carryHi !== undefined) {
-      // Full price of the new shaft(s) plus labor — there's no trade-in credit for the shaft
-      // being replaced at a real fitting shop, so this shouldn't net against what the old one is
-      // separately worth. That undercounted the true cost whenever the old shaft happened to be
-      // similarly priced to the new one.
-      const cost = (estimateShaftPriceUSD(matchedShaft) + INSTALL_LABOR_USD) * clubCount;
-      changes.push(attachValueJudgment(shaftChange, (carryLo + carryHi) / 2, "carryYds", cost, "shaft", true));
+    if (shaftOptions.length > 0 && carryLo !== undefined && carryHi !== undefined) {
+      const cheapest = Math.min(...shaftOptions.map((o) => o.costUSD));
+      changes.push(attachValueJudgment(shaftChange, (carryLo + carryHi) / 2, "carryYds", cheapest, "shaft", true));
     } else {
       changes.push(shaftChange);
     }
@@ -242,9 +272,17 @@ export function deriveTopChanges(
   //     this card should only ever surface from the driver tab, not be duplicated across every
   //     wood in the bag.
   if (category === "driver" && needs.spinDelta === -1 && currentBall?.driverSpinTendency !== "low") {
-    const lowSpinBall = bestLowSpinBall();
-    if (lowSpinBall) {
+    const lowSpinBalls = topLowSpinBalls();
+    if (lowSpinBalls.length > 0) {
       const currentBallLabel = currentBall ? `${currentBall.brand} ${currentBall.model}` : "current ball";
+      // Full dozen price per option — you buy a new sleeve/dozen outright, you don't get a refund
+      // on the balls already in your bag, so this isn't a net-of-current delta either.
+      const ballOptions: ProductOption[] = lowSpinBalls.map((b) => ({
+        label: `${b.brand} ${b.model}`,
+        rationale: b.description,
+        costUSD: Math.round(estimateBallPriceUSD(b)),
+        dataConfidence: b.dataConfidence,
+      }));
       const ballChange: TopChange = {
         confidence: hasMeasuredClubSpeed && stats && stats.spinRate.n > 0 ? "medium" : "low",
         title: "Switch to a lower-spin ball",
@@ -252,16 +290,12 @@ export function deriveTopChanges(
           ? `You're currently gaming a ${currentBallLabel} — with spin already running high off the driver, a firmer, lower-spin ball compounds the issue rather than correcting it.`
           : `Spin is running high off the driver — no current ball is logged, but a firmer, lower-spin construction would help rather than compound the issue.`,
         specFrom: currentBallLabel,
-        specTo: `${lowSpinBall.brand} ${lowSpinBall.model}`,
+        specTo: "Firmer, lower-spin ball",
         improvement: "-150 to -250 RPM driver spin",
-        product: `${lowSpinBall.brand} ${lowSpinBall.model}`,
-        productRationale: lowSpinBall.description,
-        productDataConfidence: lowSpinBall.dataConfidence,
+        productOptions: ballOptions,
       };
-      // Full dozen price of the new ball — you buy a new sleeve/dozen outright, you don't get a
-      // refund on the balls already in your bag, so this isn't a net-of-current delta either.
-      const ballCost = estimateBallPriceUSD(lowSpinBall);
-      changes.push(attachValueJudgment(ballChange, 200, "spinRpm", ballCost, "ball"));
+      const cheapest = Math.min(...ballOptions.map((o) => o.costUSD));
+      changes.push(attachValueJudgment(ballChange, 200, "spinRpm", cheapest, "ball"));
     }
   }
 
@@ -272,9 +306,17 @@ export function deriveTopChanges(
   //        from the driver trigger's off-the-tee spin reading. Same bag-wide-pick reasoning as the
   //        driver card: only ever surfaces from a wedge tab, not duplicated across every wedge.
   if (category === "wedge" && needs.spinDelta === 1 && currentBall?.shortGameSpinTendency !== "high") {
-    const highSpinBall = bestHighGreensideSpinBall();
-    if (highSpinBall) {
+    const highSpinBalls = topHighGreensideSpinBalls();
+    if (highSpinBalls.length > 0) {
       const currentBallLabel = currentBall ? `${currentBall.brand} ${currentBall.model}` : "current ball";
+      // Full dozen price per option, same reasoning as the driver ball card — no trade-in credit
+      // for the current sleeve.
+      const ballOptions: ProductOption[] = highSpinBalls.map((b) => ({
+        label: `${b.brand} ${b.model}`,
+        rationale: b.description,
+        costUSD: Math.round(estimateBallPriceUSD(b)),
+        dataConfidence: b.dataConfidence,
+      }));
       const ballChange: TopChange = {
         confidence: stats && stats.descentAngle.n > 0 ? "medium" : "low",
         title: "Switch to a higher-spin ball around the greens",
@@ -282,16 +324,12 @@ export function deriveTopChanges(
           ? `You're currently gaming a ${currentBallLabel} — shots aren't checking up the way a higher-greenside-spin construction would help with.`
           : `Descent angle looks shallow for this wedge — no current ball is logged, but a softer, higher-greenside-spin construction would help shots hold the green.`,
         specFrom: currentBallLabel,
-        specTo: `${highSpinBall.brand} ${highSpinBall.model}`,
+        specTo: "Softer, higher-spin ball",
         improvement: "+300 to +500 RPM greenside spin",
-        product: `${highSpinBall.brand} ${highSpinBall.model}`,
-        productRationale: highSpinBall.description,
-        productDataConfidence: highSpinBall.dataConfidence,
+        productOptions: ballOptions,
       };
-      // Full dozen price, same reasoning as the driver ball card — no trade-in credit for the
-      // current sleeve.
-      const ballCost = estimateBallPriceUSD(highSpinBall);
-      changes.push(attachValueJudgment(ballChange, 400, "spinRpm", ballCost, "ball"));
+      const cheapest = Math.min(...ballOptions.map((o) => o.costUSD));
+      changes.push(attachValueJudgment(ballChange, 400, "spinRpm", cheapest, "ball"));
     }
   }
 
@@ -307,29 +345,39 @@ export function deriveTopChanges(
       (desiredSpin === undefined || currentHead.spinTendency === desiredSpin) &&
       (desiredLaunch === undefined || currentHead.launchTendency === desiredLaunch);
     if ((desiredSpin || desiredLaunch) && !currentMatches) {
-      const matchedHead = bestHeadMatch(category, desiredSpin, desiredLaunch, currentHead?.id);
-      if (matchedHead) {
-        const launchStepDelta = PROFILE_STEP[matchedHead.launchTendency ?? "mid"] - PROFILE_STEP[currentHead?.launchTendency ?? "mid"];
-        const spinStepDelta = PROFILE_STEP[matchedHead.spinTendency ?? "mid"] - PROFILE_STEP[currentHead?.spinTendency ?? "mid"];
+      const matchedHeads = topHeadMatches(category, desiredSpin, desiredLaunch, currentHead?.id);
+      const primaryHead = matchedHeads[0];
+      if (primaryHead) {
+        const launchStepDelta = PROFILE_STEP[primaryHead.launchTendency ?? "mid"] - PROFILE_STEP[currentHead?.launchTendency ?? "mid"];
+        const spinStepDelta = PROFILE_STEP[primaryHead.spinTendency ?? "mid"] - PROFILE_STEP[currentHead?.spinTendency ?? "mid"];
         const { carryLo, carryHi } = computeShaftDeltaImpact(0, launchStepDelta, spinStepDelta);
         const currentHeadLabel = currentHead ? `${currentHead.brand} ${currentHead.model}` : "current head";
+        const attributeLabel = [desiredSpin ? `${desiredSpin}-spin` : null, desiredLaunch ? `${desiredLaunch}-launch` : null]
+          .filter(Boolean)
+          .join("/");
+        // Full price of the new head plus labor per option, same reasoning as the shaft cost
+        // above — no trade-in credit for the head being replaced, so this shouldn't net against
+        // its value.
+        const headOptions: ProductOption[] = matchedHeads.map((h) => ({
+          label: `${h.brand} ${h.model}`,
+          rationale: h.description,
+          costUSD: Math.round(estimateHeadPriceUSD(h) + INSTALL_LABOR_USD),
+          costIncludesInstall: true,
+          dataConfidence: h.dataConfidence,
+        }));
         const headChange: TopChange = {
           confidence: hasMeasuredClubSpeed && stats && (stats.spinRate.n > 0 || stats.launchAngle.n > 0) ? "medium" : "low",
-          title: currentHead ? "Consider a different head" : "Confirm head fits your numbers",
-          description:
-            describeHeadChange(currentHead, matchedHead) ??
-            `No current head is logged for ${club} — based on your numbers, a ${matchedHead.spinTendency}-spin/${matchedHead.launchTendency}-launch head like this fits better than a generic pick.`,
+          title: currentHead ? `Move to a ${attributeLabel} head` : "Confirm head fits your numbers",
+          description: currentHead
+            ? `Your current ${currentHeadLabel} reads ${currentHead.spinTendency ?? "?"}-spin/${currentHead.launchTendency ?? "?"}-launch — your numbers point toward a ${attributeLabel} head instead. Head changes mainly move spin (via CG/loft) and forgiveness — pair with the shaft comparison above for the fuller picture.`
+            : `No current head is logged for ${club} — based on your numbers, a ${attributeLabel} head fits better than a generic pick.`,
           specFrom: currentHeadLabel,
-          specTo: `${matchedHead.brand} ${matchedHead.model}`,
+          specTo: `${attributeLabel} head`,
           improvement: carryLo > 0 || carryHi > 0 ? `~${carryLo}-${carryHi}yds carry` : undefined,
-          product: `${matchedHead.brand} ${matchedHead.model}`,
-          productRationale: matchedHead.description,
-          productDataConfidence: matchedHead.dataConfidence,
+          productOptions: headOptions,
         };
-        // Full price of the new head plus labor, same reasoning as the shaft cost above — no
-        // trade-in credit for the head being replaced, so this shouldn't net against its value.
-        const headCost = estimateHeadPriceUSD(matchedHead) + INSTALL_LABOR_USD;
-        changes.push(attachValueJudgment(headChange, (carryLo + carryHi) / 2, "carryYds", headCost, "head", true));
+        const cheapest = Math.min(...headOptions.map((o) => o.costUSD));
+        changes.push(attachValueJudgment(headChange, (carryLo + carryHi) / 2, "carryYds", cheapest, "head", true));
       }
     }
   }

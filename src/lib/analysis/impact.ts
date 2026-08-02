@@ -1,4 +1,4 @@
-import type { ShaftSpec, HeadSpec } from "../../types/equipment";
+import type { ShaftSpec } from "../../types/equipment";
 import type { ProjectedImpact } from "../../types/analysis";
 
 export const PROFILE_STEP: Record<string, number> = { low: 0, mid: 1, high: 2 };
@@ -85,11 +85,6 @@ export function projectShaftChange(
     carryHi,
     caveat: CAVEAT,
   };
-}
-
-export function describeHeadChange(current: HeadSpec | undefined, candidate: HeadSpec | undefined): string | null {
-  if (!current || !candidate) return null;
-  return `${current.brand} ${current.model} → ${candidate.brand} ${candidate.model}. Head changes mainly move spin (via CG/loft) and forgiveness — pair with the shaft comparison above for the fuller picture. ${CAVEAT}`;
 }
 
 function round1(n: number): number {

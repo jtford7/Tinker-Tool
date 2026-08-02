@@ -61,29 +61,6 @@ export function TopChangesList({ changes, budgetUSD }: TopChangesListProps) {
                   )}
                 </div>
                 <div className="mb-1 text-[19px] font-semibold tracking-tight text-[#1c1b18]">{c.title}</div>
-                {c.product && (
-                  <div className="flex items-center gap-1.5">
-                    <div className="font-mono text-[12.5px] font-semibold text-[#1e4d36]">{c.product}</div>
-                    <span
-                      className="inline-block rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide"
-                      title={
-                        c.productDataConfidence === "sourced"
-                          ? "Backed by published or measured spin/launch data"
-                          : "Estimated from brand/model reputation, not a cited measurement"
-                      }
-                      style={
-                        c.productDataConfidence === "sourced"
-                          ? { background: "rgba(30,77,54,0.1)", color: "#1e4d36" }
-                          : { background: "rgba(28,27,24,0.08)", color: "rgba(28,27,24,0.5)" }
-                      }
-                    >
-                      {c.productDataConfidence === "sourced" ? "Sourced" : "Estimated"}
-                    </span>
-                  </div>
-                )}
-                {c.productRationale && (
-                  <p className="mb-2.5 mt-1 text-xs italic leading-relaxed text-[rgba(28,27,24,0.55)]">{c.productRationale}</p>
-                )}
                 <p className="mt-2.5 text-sm leading-relaxed text-[rgba(28,27,24,0.62)]">{c.description}</p>
               </div>
               <div>
@@ -107,7 +84,7 @@ export function TopChangesList({ changes, budgetUSD }: TopChangesListProps) {
                 <div className="font-numeric text-[15px] font-semibold text-[#1e4d36]">{c.improvement ?? "—"}</div>
                 {c.costUSD !== undefined && (
                   <div className="mt-1 font-numeric text-[12px] text-[rgba(28,27,24,0.5)]">
-                    Est. cost{" "}
+                    {c.productOptions && c.productOptions.length > 1 ? "Starting at " : "Est. cost "}
                     {c.costUSD <= 0
                       ? "—"
                       : `~$${Math.round(c.costUSD)}${c.costIncludesInstall ? " (+install)" : ""}`}
@@ -123,6 +100,39 @@ export function TopChangesList({ changes, budgetUSD }: TopChangesListProps) {
                 )}
               </div>
             </div>
+            {c.productOptions && c.productOptions.length > 0 && (
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {c.productOptions.map((opt, oi) => (
+                  <div key={oi} className="rounded-md border border-[#e5e2dc] bg-[rgba(250,249,246,0.6)] p-3.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="font-mono text-[12px] font-semibold text-[#1e4d36]">{opt.label}</div>
+                      <span
+                        className="inline-block shrink-0 rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide"
+                        title={
+                          opt.dataConfidence === "sourced"
+                            ? "Backed by published or measured spin/launch data"
+                            : "Estimated from brand/model reputation, not a cited measurement"
+                        }
+                        style={
+                          opt.dataConfidence === "sourced"
+                            ? { background: "rgba(30,77,54,0.1)", color: "#1e4d36" }
+                            : { background: "rgba(28,27,24,0.08)", color: "rgba(28,27,24,0.5)" }
+                        }
+                      >
+                        {opt.dataConfidence === "sourced" ? "Sourced" : "Estimated"}
+                      </span>
+                    </div>
+                    {opt.rationale && (
+                      <p className="mt-1.5 text-xs italic leading-relaxed text-[rgba(28,27,24,0.55)]">{opt.rationale}</p>
+                    )}
+                    <div className="mt-2 font-numeric text-[13px] font-semibold text-[#1c1b18]">
+                      ~${Math.round(opt.costUSD)}
+                      {opt.costIncludesInstall && <span className="ml-1 font-normal text-[rgba(28,27,24,0.5)]">(+install)</span>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
             {c.valueTier && c.valueVerdict && c.valueRationale && (
               <div
                 className="mt-5 rounded-md border px-3.5 py-2.5"
